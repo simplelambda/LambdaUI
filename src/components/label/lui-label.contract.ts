@@ -1,0 +1,75 @@
+import { defineContract, CONTRACT_VERSION } from '../../contract/types.js';
+
+export const contract = defineContract({
+  identity: {
+    id: 'lui.label',
+    name: 'Label',
+    description: 'Accessible form control label with optional required indicator.',
+    category: 'forms',
+    contractVersion: CONTRACT_VERSION,
+    package: '@simplelambda/lambdaui',
+    tagName: 'lui-label',
+    entrypoint: '@simplelambda/lambdaui/label',
+    kind: 'primitive',
+    stability: 'beta',
+  },
+  properties: [
+    {
+      name: 'for',
+      concept: 'config',
+      type: 'string',
+      description: 'ID of the associated form control in the same root.',
+      default: '',
+      reflectsAttribute: true,
+    },
+    {
+      name: 'required',
+      concept: 'state',
+      type: 'boolean',
+      description: 'Displays a visual required asterisk.',
+      default: false,
+      reflectsAttribute: true,
+      visuallyEditable: true,
+    },
+    {
+      name: 'disabled',
+      concept: 'state',
+      type: 'boolean',
+      description: 'Renders the label in disabled text colour.',
+      default: false,
+      reflectsAttribute: true,
+      visuallyEditable: true,
+    },
+  ],
+  states: [
+    {
+      name: 'disabled',
+      kind: 'functional',
+      description: 'Label is dimmed for a disabled control.',
+      controllable: true,
+      observable: true,
+      previewable: true,
+      property: 'disabled',
+    },
+  ],
+  events: [],
+  slots: [{ name: '', description: 'Label text.', cardinality: 'multiple' }],
+  styles: {
+    hostDisplay: 'inline-block',
+    tokens: [
+      { name: '--lui-text-primary', layer: 'semantic', description: 'Label text colour.' },
+      { name: '--lui-danger', layer: 'semantic', description: 'Required indicator colour.' },
+    ],
+    parts: [{ name: 'base', description: 'The <label> element.' }],
+  },
+  layout: {
+    intrinsicSize: 'content',
+    sizingModes: ['auto'],
+    canGrow: false,
+    canShrink: true,
+    flexGridBehavior: 'Inline-block label.',
+    multiline: true,
+    resizable: false,
+    overflow: 'wrap',
+  },
+});

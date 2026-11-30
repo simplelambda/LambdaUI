@@ -1,0 +1,86 @@
+import { defineContract, CONTRACT_VERSION } from '../../contract/types.js';
+
+export const contract = defineContract({
+  identity: {
+    id: 'lui.sidebar',
+    name: 'Sidebar',
+    description: 'Composable navigation sidebar supporting header, scrollable content, footer, compact collapse mode, and keyboard navigation without built-in routing or persistence.',
+    category: 'navigation',
+    contractVersion: CONTRACT_VERSION,
+    package: '@simplelambda/lambdaui',
+    tagName: 'lui-sidebar',
+    entrypoint: '@simplelambda/lambdaui/sidebar',
+    kind: 'composite',
+    stability: 'beta',
+  },
+  properties: [
+    { name: 'value', concept: 'state', type: 'string', description: 'Currently selected item value.', default: '', reflectsAttribute: true, bindable: true },
+    { name: 'collapsed', concept: 'state', type: 'boolean', description: 'Compact icon-only mode.', default: false, reflectsAttribute: true, bindable: true, visuallyEditable: true },
+    { name: 'collapsible', concept: 'config', type: 'boolean', description: 'Renders a collapse/expand toggle button in the header.', default: false, reflectsAttribute: true, visuallyEditable: true },
+    { name: 'resizable', concept: 'config', type: 'boolean', description: 'Enables drag and keyboard resizing of the expanded sidebar width.', default: false, reflectsAttribute: true, visuallyEditable: true },
+    { name: 'expandedWidth', concept: 'layout', type: 'number', description: 'Expanded width in pixels.', default: 248, min: 120, max: 600, unit: 'px', attribute: 'expanded-width', bindable: true, visuallyEditable: true },
+    { name: 'collapsedWidth', concept: 'layout', type: 'number', description: 'Collapsed width in pixels.', default: 60, min: 44, max: 120, unit: 'px', attribute: 'collapsed-width', visuallyEditable: true },
+    { name: 'minWidth', concept: 'layout', type: 'number', description: 'Minimum resizable width in pixels.', default: 180, min: 120, unit: 'px', attribute: 'min-width', visuallyEditable: true, editor: { control: 'number', constraints: { lteProperty: 'maxWidth' } } },
+    { name: 'maxWidth', concept: 'layout', type: 'number', description: 'Maximum resizable width in pixels.', default: 420, max: 800, unit: 'px', attribute: 'max-width', visuallyEditable: true, editor: { control: 'number', constraints: { gteProperty: 'minWidth' } } },
+    { name: 'width', label: 'Current width', concept: 'state', group: 'state', exposure: 'observable', type: 'number', description: 'Observable current width in pixels (equals collapsedWidth when collapsed, expandedWidth otherwise).', unit: 'px', readonly: true, mutableAtRuntime: false, visuallyEditable: false, bindable: true },
+    { name: 'label', concept: 'content', type: 'string', description: 'Accessible navigation landmark label.', default: 'Sidebar navigation', reflectsAttribute: true, translatable: true },
+    { name: 'collapseLabel', concept: 'content', type: 'string', description: 'Accessible label for collapsing.', default: 'Collapse sidebar', attribute: 'collapse-label', translatable: true },
+    { name: 'expandLabel', concept: 'content', type: 'string', description: 'Accessible label for expanding.', default: 'Expand sidebar', attribute: 'expand-label', translatable: true },
+    { name: 'resizeLabel', concept: 'content', type: 'string', description: 'Accessible label for the resize handle.', default: 'Resize sidebar', attribute: 'resize-label', translatable: true },
+  ],
+  states: [
+    { name: 'collapsed', kind: 'functional', description: 'Sidebar is in compact mode.', controllable: true, observable: true, previewable: true, property: 'collapsed' },
+  ],
+  events: [
+    { name: 'lui-change', standard: false, description: 'Fired when the user selects a sidebar item.', when: 'User clicks or activates an item.', type: 'CustomEvent<{ value: string }>', payloadSchema: { type: 'object', properties: { value: { type: 'string' } }, required: ['value'] }, bubbles: true, composed: true, cancelable: false, updatesProperty: 'value', userInitiatedOnly: true, whenDisabledOrReadonly: 'suppressed' },
+    { name: 'lui-collapse', standard: false, description: 'Fired when the user toggles collapsed state.', when: 'User clicks the collapse toggle.', type: 'CustomEvent<{ collapsed: boolean }>', payloadSchema: { type: 'object', properties: { collapsed: { type: 'boolean' } }, required: ['collapsed'] }, bubbles: true, composed: true, cancelable: false, updatesProperty: 'collapsed', userInitiatedOnly: true, whenDisabledOrReadonly: 'suppressed' },
+    { name: 'lui-resize', standard: false, description: 'Fired while resizing the sidebar width.', when: 'User drags or adjusts the resize separator.', type: 'CustomEvent<{ width: number }>', payloadSchema: { type: 'object', properties: { width: { type: 'number' } }, required: ['width'] }, bubbles: true, composed: true, cancelable: false, updatesProperty: 'expandedWidth', payloadProperty: 'width', userInitiatedOnly: true, whenDisabledOrReadonly: 'suppressed' },
+  ],
+  slots: [
+    { name: 'header', description: 'Top brand or workspace header.', cardinality: 'optional' },
+    { name: 'header-compact', description: 'Optional compact header shown when collapsed.', cardinality: 'optional' },
+    {
+      name: '',
+      description: 'Scrollable <lui-sidebar-group> and <lui-sidebar-item> navigation content.',
+      allowedContent: '<lui-sidebar-group>, <lui-sidebar-item>',
+      allowedContentTypes: ['element'],
+      allowsText: false,
+      allowsElements: true,
+      allowedElements: ['lui-sidebar-group', 'lui-sidebar-item', 'lui-divider'],
+      cardinality: 'multiple',
+    },
+    { name: 'footer', description: 'Bottom actions or profile summary.', cardinality: 'optional' },
+  ],
+  styles: {
+    hostDisplay: 'flex',
+    tokens: [
+      { name: '--lui-sidebar-width', layer: 'component', description: 'Expanded sidebar width.', default: '15.5rem' },
+      { name: '--lui-sidebar-collapsed-width', layer: 'component', description: 'Collapsed sidebar width.', default: '3.75rem' },
+      { name: '--lui-surface', layer: 'semantic', description: 'Sidebar background.' },
+    ],
+    parts: [
+      { name: 'base', description: 'Outer <aside> landmark.' },
+      { name: 'header', description: 'Header region.' },
+      { name: 'content', description: 'Scrollable nav region.' },
+      { name: 'indicator', description: 'Sliding selection indicator.' },
+      { name: 'footer', description: 'Footer region.' },
+      { name: 'resizer', description: 'Drag/keyboard resize separator.' },
+    ],
+  },
+  composition: { components: ['lui-sidebar-group', 'lui-sidebar-item', 'lui-icon-button'], replaceableRegions: ['header', '', 'footer'] },
+  layout: { intrinsicSize: 'fixed', sizingModes: ['fixed'], canGrow: false, canShrink: false, flexGridBehavior: 'Fixed inline-size sidebar with independent vertical scroll.', multiline: false, resizable: true, interactiveResizable: true, editorResizable: true, overflow: 'scroll' },
+  editor: {
+    category: 'navigation',
+    icon: 'panel-left',
+    description: 'Composable navigation sidebar with collapsible and resizable modes.',
+    defaultInsertProps: { value: 'dashboard', label: 'Primary navigation', collapsible: true },
+    defaultInsertSlots: {
+      '': [
+        { tagName: 'lui-sidebar-item', properties: { value: 'dashboard', icon: 'home' }, slots: { '': 'Dashboard' } },
+        { tagName: 'lui-sidebar-item', properties: { value: 'projects', icon: 'folder' }, slots: { '': 'Projects' } },
+        { tagName: 'lui-sidebar-item', properties: { value: 'settings', icon: 'settings' }, slots: { '': 'Settings' } },
+      ],
+    },
+    previewStates: ['collapsed'],
+  },
+});

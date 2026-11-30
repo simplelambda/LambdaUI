@@ -1,0 +1,60 @@
+import { defineContract, CONTRACT_VERSION } from '../../contract/types.js';
+
+export const contract = defineContract({
+  identity: {
+    id: 'lui.spinner',
+    name: 'Spinner',
+    description: 'Indeterminate circular loading indicator.',
+    category: 'feedback',
+    contractVersion: CONTRACT_VERSION,
+    package: '@simplelambda/lambdaui',
+    tagName: 'lui-spinner',
+    entrypoint: '@simplelambda/lambdaui/spinner',
+    kind: 'primitive',
+    stability: 'beta',
+  },
+  properties: [
+    {
+      name: 'size',
+      concept: 'size',
+      type: 'enum',
+      description: 'Spinner diameter.',
+      default: 'md',
+      allowedValues: ['xs', 'sm', 'md', 'lg'],
+      reflectsAttribute: true,
+      visuallyEditable: true,
+    },
+    {
+      name: 'label',
+      concept: 'content',
+      type: 'string',
+      description: 'Accessible loading announcement. Defaults to "Loading…".',
+      default: 'Loading…',
+      reflectsAttribute: true,
+      translatable: true,
+      visuallyEditable: true,
+    },
+  ],
+  states: [],
+  events: [],
+  slots: [],
+  styles: {
+    hostDisplay: 'inline-flex',
+    tokens: [
+      { name: '--lui-spinner-size', layer: 'component', description: 'Diameter override.' },
+      { name: '--lui-spinner-track', layer: 'component', description: 'Track stroke colour.' },
+      { name: '--lui-spinner-indicator', layer: 'component', description: 'Active arc colour.' },
+    ],
+    parts: [{ name: 'base', description: 'The SVG spinner element.' }],
+  },
+  layout: {
+    intrinsicSize: 'fixed',
+    sizingModes: ['auto', 'fixed'],
+    canGrow: false,
+    canShrink: false,
+    flexGridBehavior: 'Fixed square inline-flex box.',
+    multiline: false,
+    resizable: false,
+    overflow: 'visible',
+  },
+});
