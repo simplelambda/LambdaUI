@@ -1,0 +1,12 @@
+dist/
+dist-examples/
+node_modules/
+.agents/
+coverage/
+playwright-report/
+test-results/
+custom-elements.json
+package-lock.json
+skills-lock.json
+src/styles/
+src/index.ts

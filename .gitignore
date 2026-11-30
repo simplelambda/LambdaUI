@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-examples/
+storybook-static/
+coverage/
+playwright-report/
+test-results/
+.vitest/
+.cache/
+custom-elements.json
+*.tsbuildinfo
+*.tgz
+*.zip
+.DS_Store

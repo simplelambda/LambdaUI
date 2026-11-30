@@ -1,0 +1,153 @@
+{
+  "name": "@simplelambda/lambdaui",
+  "version": "0.5.0",
+  "description": "Contract-first, accessible, themeable Web Components for code, visual editors and AI agents.",
+  "license": "MIT",
+  "author": "SimpleLambda",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SimpleLambda/LambdaUI.git"
+  },
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "design-system",
+    "lit",
+    "accessibility",
+    "ui",
+    "components"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "contract/schemas",
+    "contract/specification",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/bundle/lambdaui.js",
+    "./dist/foundations/icons/builtins.js",
+    "./dist/components/*/index.js",
+    "./dist/components/*/lui-*.js",
+    "./dist/**/*.css",
+    "./src/index.ts",
+    "./src/foundations/icons/builtins.ts",
+    "./src/components/*/index.ts",
+    "./src/components/*/lui-*.ts",
+    "./src/**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "customElements": "./dist/custom-elements.json",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./icons": {
+      "types": "./dist/foundations/icons/index.d.ts",
+      "default": "./dist/foundations/icons/index.js"
+    },
+    "./theme": {
+      "types": "./dist/foundations/tokens/theme-utils.d.ts",
+      "default": "./dist/foundations/tokens/theme-utils.js"
+    },
+    "./contract": {
+      "types": "./dist/contract/index.d.ts",
+      "default": "./dist/contract/index.js"
+    },
+    "./contract/validator": {
+      "types": "./dist/contract/validator.d.ts",
+      "default": "./dist/contract/validator.js"
+    },
+    "./primitives/*": {
+      "types": "./dist/primitives/*/index.d.ts",
+      "default": "./dist/primitives/*/index.js"
+    },
+    "./styles.css": "./dist/styles/lambdaui.css",
+    "./fonts.css": "./dist/styles/fonts.css",
+    "./themes/*": "./dist/styles/themes/*",
+    "./tokens.json": "./dist/tokens.json",
+    "./custom-elements.json": "./dist/custom-elements.json",
+    "./contract/schema.json": "./contract/schemas/lui-manifest-extension.schema.json",
+    "./bundle": "./dist/bundle/lambdaui.js",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/components/*/index.d.ts",
+      "default": "./dist/components/*/index.js"
+    }
+  },
+  "scripts": {
+    "generate": "node tooling/run.mjs tooling/tokens/generate-tokens.ts && node tooling/run.mjs tooling/codegen/generate-index.ts",
+    "dev": "npm run generate && vite --config vite.config.ts --open /examples/index.html",
+    "gallery": "npm run generate && vite --config vite.config.ts --port 5173",
+    "build": "npm run clean && npm run generate && npm run build:lib && npm run manifest && npm run build:bundle && node tooling/run.mjs tooling/build/copy-assets.ts && npm run contract:validate",
+    "build:lib": "tsc -p tsconfig.build.json",
+    "build:bundle": "vite build --config vite.bundle.config.ts",
+    "build:examples": "npm run generate && node tooling/run.mjs tooling/build/build-examples.ts",
+    "clean": "node tooling/run.mjs tooling/build/clean.ts",
+    "manifest": "custom-elements-manifest analyze --config custom-elements-manifest.config.mjs",
+    "contract:validate": "node tooling/run.mjs tooling/contract/validate-contract.ts",
+    "audit:examples": "node tooling/run.mjs tooling/contract/audit-examples.ts",
+    "create-component": "node tooling/run.mjs tooling/create-component/create-component.ts",
+    "export-template": "node tooling/run.mjs tooling/templates/export-template.ts",
+    "lint": "eslint . && prettier --check \"**/*.{json,md,yml}\" --log-level warn",
+    "format": "prettier --write .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run generate && npm run manifest && vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:browser": "vitest run --project browser",
+    "test:e2e": "playwright test --project=e2e-chromium --project=e2e-firefox",
+    "test:visual": "playwright test --project=visual",
+    "test:visual:update": "playwright test --project=visual --update-snapshots",
+    "check": "npm run lint && npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource/atkinson-hyperlegible-mono": "^5.3.0",
+    "@playwright/test": "^1.65.1",
+    "@types/culori": "^4.0.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitest/browser-playwright": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "culori": "^4.0.2",
+    "custom-elements-manifest": "^2.1.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-lit": "^2.3.1",
+    "eslint-plugin-wc": "^3.1.0",
+    "globals": "^17.14.0",
+    "lucide": "^1.84.0",
+    "playwright": "^1.65.1",
+    "prettier": "^3.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.46"
+  }
+}
