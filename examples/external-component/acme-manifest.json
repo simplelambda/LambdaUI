@@ -1,0 +1,356 @@
+{
+  "schemaVersion": "1.0.0",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "/examples/external-component/acme-kpi-board.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "AcmeKpiBoard",
+          "tagName": "acme-kpi-board",
+          "customElement": true,
+          "description": "External third-party KPI board widget discovered purely through its x-lui manifest.",
+          "x-lui": {
+            "identity": {
+              "id": "acme.kpi-board",
+              "name": "Acme KPI Board",
+              "description": "External third-party KPI board widget discovered purely through its x-lui manifest.",
+              "category": "data",
+              "contractVersion": "1.1.0",
+              "package": "acme-widgets",
+              "tagName": "acme-kpi-board",
+              "entrypoint": "/examples/external-component/acme-kpi-board.js",
+              "kind": "component",
+              "stability": "stable"
+            },
+            "properties": [
+              {
+                "name": "heading",
+                "label": "Board heading",
+                "concept": "content",
+                "group": "content",
+                "exposure": "configurable",
+                "type": "string",
+                "description": "Visible board title.",
+                "default": "Service Health",
+                "required": false,
+                "nullable": false,
+                "readonly": false,
+                "mutableAtRuntime": true,
+                "visuallyEditable": true,
+                "bindable": true,
+                "serializable": true,
+                "programmaticOnly": false,
+                "reflectsAttribute": true,
+                "translatable": true,
+                "editor": { "control": "text", "order": 0 }
+              },
+              {
+                "name": "compact",
+                "label": "Compact padding",
+                "concept": "appearance",
+                "group": "appearance",
+                "exposure": "configurable",
+                "type": "boolean",
+                "description": "Reduces internal padding.",
+                "default": false,
+                "required": false,
+                "nullable": false,
+                "readonly": false,
+                "mutableAtRuntime": true,
+                "visuallyEditable": true,
+                "bindable": true,
+                "serializable": true,
+                "programmaticOnly": false,
+                "reflectsAttribute": true,
+                "translatable": false,
+                "editor": { "control": "boolean", "order": 1 }
+              },
+              {
+                "name": "status",
+                "label": "Health status",
+                "concept": "tone",
+                "group": "appearance",
+                "exposure": "configurable",
+                "type": "enum",
+                "allowedValues": ["healthy", "warning", "critical"],
+                "description": "Overall health indicator state.",
+                "default": "healthy",
+                "required": false,
+                "nullable": false,
+                "readonly": false,
+                "mutableAtRuntime": true,
+                "visuallyEditable": true,
+                "bindable": true,
+                "serializable": true,
+                "programmaticOnly": false,
+                "reflectsAttribute": true,
+                "translatable": false,
+                "editor": {
+                  "control": "segmented",
+                  "optionLabels": {
+                    "healthy": "Healthy",
+                    "warning": "Warning",
+                    "critical": "Critical"
+                  },
+                  "order": 2
+                }
+              },
+              {
+                "name": "refreshSeconds",
+                "label": "Refresh interval",
+                "concept": "config",
+                "group": "behavior",
+                "exposure": "configurable",
+                "type": "number",
+                "description": "Display refresh interval in seconds.",
+                "default": 30,
+                "min": 5,
+                "max": 300,
+                "step": 5,
+                "unit": "s",
+                "attribute": "refresh-seconds",
+                "required": false,
+                "nullable": false,
+                "readonly": false,
+                "mutableAtRuntime": true,
+                "visuallyEditable": true,
+                "bindable": true,
+                "serializable": true,
+                "programmaticOnly": false,
+                "reflectsAttribute": true,
+                "translatable": false,
+                "editor": { "control": "number", "order": 3 }
+              },
+              {
+                "name": "metrics",
+                "label": "Metrics",
+                "concept": "content",
+                "group": "data",
+                "exposure": "configurable",
+                "type": "array",
+                "description": "Array of KPI metric tiles.",
+                "default": [],
+                "required": false,
+                "nullable": false,
+                "readonly": false,
+                "mutableAtRuntime": true,
+                "visuallyEditable": true,
+                "bindable": true,
+                "serializable": true,
+                "programmaticOnly": false,
+                "reflectsAttribute": false,
+                "translatable": false,
+                "schema": {
+                  "type": "array",
+                  "title": "Metrics",
+                  "items": {
+                    "type": "object",
+                    "title": "Metric",
+                    "additionalProperties": false,
+                    "required": ["id", "label", "value"],
+                    "properties": {
+                      "id": { "type": "string", "title": "ID", "minLength": 1 },
+                      "label": {
+                        "type": "string",
+                        "title": "Label",
+                        "minLength": 1,
+                        "x-translatable": true
+                      },
+                      "value": { "type": "number", "title": "Value" },
+                      "trend": { "type": "string", "title": "Trend" }
+                    }
+                  }
+                },
+                "editor": { "control": "array", "order": 4 }
+              },
+              {
+                "name": "sections",
+                "label": "Threshold sections",
+                "concept": "content",
+                "group": "data",
+                "exposure": "configurable",
+                "type": "array",
+                "description": "Array of monitoring sections containing nested threshold objects, nested tag arrays, and optional notes.",
+                "default": [],
+                "required": false,
+                "nullable": false,
+                "readonly": false,
+                "mutableAtRuntime": true,
+                "visuallyEditable": true,
+                "bindable": true,
+                "serializable": true,
+                "programmaticOnly": false,
+                "reflectsAttribute": false,
+                "translatable": false,
+                "schema": {
+                  "type": "array",
+                  "title": "Sections",
+                  "items": {
+                    "type": "object",
+                    "title": "Section",
+                    "additionalProperties": false,
+                    "required": ["id", "title", "threshold"],
+                    "properties": {
+                      "id": { "type": "string", "title": "Section ID", "minLength": 1 },
+                      "title": {
+                        "type": "string",
+                        "title": "Title",
+                        "minLength": 1,
+                        "x-translatable": true
+                      },
+                      "threshold": {
+                        "type": "object",
+                        "title": "Thresholds",
+                        "additionalProperties": false,
+                        "required": ["warn", "critical"],
+                        "properties": {
+                          "warn": {
+                            "type": "number",
+                            "title": "Warn",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "critical": {
+                            "type": "number",
+                            "title": "Critical",
+                            "minimum": 0,
+                            "maximum": 100
+                          }
+                        }
+                      },
+                      "tags": {
+                        "type": "array",
+                        "title": "Tags",
+                        "items": { "type": "string", "title": "Tag", "minLength": 1 }
+                      },
+                      "note": { "type": "string", "title": "Optional note", "x-translatable": true }
+                    }
+                  }
+                },
+                "editor": { "control": "array", "order": 5 }
+              },
+              {
+                "name": "metricCount",
+                "label": "Metric count",
+                "concept": "state",
+                "group": "state",
+                "exposure": "observable",
+                "type": "number",
+                "description": "Read-only count of currently rendered metric tiles.",
+                "required": false,
+                "nullable": false,
+                "readonly": true,
+                "mutableAtRuntime": false,
+                "visuallyEditable": false,
+                "bindable": true,
+                "serializable": false,
+                "programmaticOnly": false,
+                "reflectsAttribute": false,
+                "translatable": false,
+                "editor": { "control": "number", "order": 5 }
+              }
+            ],
+            "states": [],
+            "events": [
+              {
+                "name": "acme-metric-click",
+                "label": "Metric click",
+                "standard": false,
+                "description": "Fired when a metric tile is activated.",
+                "when": "User clicks a KPI tile.",
+                "type": "CustomEvent<{ id: string; label: string; value: number }>",
+                "hasPayload": true,
+                "payloadSchema": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "label": { "type": "string" },
+                    "value": { "type": "number" }
+                  },
+                  "required": ["id", "label", "value"]
+                },
+                "bubbles": true,
+                "composed": true,
+                "cancelable": false,
+                "userInitiatedOnly": true,
+                "whenDisabledOrReadonly": "allowed"
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "label": "Footnote",
+                "description": "Optional footer note below the metrics grid.",
+                "cardinality": "optional",
+                "allowsText": true,
+                "allowsElements": true,
+                "required": false
+              },
+              {
+                "name": "header-actions",
+                "label": "Header actions",
+                "description": "Optional trailing actions in the board header.",
+                "cardinality": "optional",
+                "allowsText": true,
+                "allowsElements": true,
+                "required": false
+              }
+            ],
+            "styles": {
+              "hostDisplay": "block",
+              "tokens": [
+                {
+                  "name": "--acme-card-accent",
+                  "label": "Card top accent",
+                  "layer": "component",
+                  "type": "color",
+                  "description": "Top accent border color.",
+                  "default": "#6366f1",
+                  "localOverride": true
+                }
+              ],
+              "parts": [{ "name": "base", "description": "Outer KPI card." }]
+            },
+            "layout": {
+              "intrinsicSize": "fill-inline",
+              "sizingModes": ["fill", "fixed"],
+              "canGrow": true,
+              "canShrink": true,
+              "flexGridBehavior": "Responsive KPI card.",
+              "multiline": true,
+              "resizable": false,
+              "interactiveResizable": false,
+              "editorResizable": true,
+              "overflow": "visible"
+            },
+            "editor": {
+              "category": "data",
+              "icon": "activity",
+              "description": "External third-party KPI board widget.",
+              "defaultInsertProps": {
+                "heading": "External Cluster KPIs",
+                "status": "healthy",
+                "refreshSeconds": 30,
+                "metrics": [
+                  { "id": "rps", "label": "Requests/s", "value": 1420, "trend": "+6%" },
+                  { "id": "p95", "label": "P95 Latency", "value": 42, "trend": "-3ms" }
+                ],
+                "sections": [
+                  {
+                    "id": "edge",
+                    "title": "Edge Nodes",
+                    "threshold": { "warn": 80, "critical": 95 },
+                    "tags": ["eu-west", "us-east"]
+                  }
+                ]
+              },
+              "defaultSlotContent": "Loaded dynamically from external manifest."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

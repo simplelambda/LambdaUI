@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Questionnaire &amp; Survey — LambdaUI Page Template</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+  </head>
+  <body class="tpl-page-pad">
+    <lui-page-layout max-width="md">
+      <lui-page-header
+        slot="header"
+        heading="Product Experience Survey"
+        description="Reusable questionnaire pattern built with Rating, RadioGroup, CheckboxGroup, Textarea, and live completion progress."
+      >
+        <lui-badge slot="actions" id="q-progress-badge" tone="info">0 / 4 answered</lui-badge>
+      </lui-page-header>
+
+      <lui-progress-bar id="q-progress" value="0" max="100" label="Survey completion"></lui-progress-bar>
+
+      <lui-card>
+        <lui-stack gap="5">
+          <lui-form-field label="1. Overall satisfaction with the workflow">
+            <lui-rating id="q-rating" value="0" max="5" label="Overall satisfaction"></lui-rating>
+          </lui-form-field>
+
+          <lui-divider></lui-divider>
+
+          <lui-form-field label="2. Primary usage environment">
+            <lui-radio-group id="q-env" name="env" label="Primary usage environment">
+              <lui-radio value="web">Web application</lui-radio>
+              <lui-radio value="desktop">Desktop WebView</lui-radio>
+              <lui-radio value="both">Both web and desktop</lui-radio>
+            </lui-radio-group>
+          </lui-form-field>
+
+          <lui-divider></lui-divider>
+
+          <lui-form-field label="3. Which features matter most to your team?">
+            <lui-checkbox-group id="q-features" label="Important features">
+              <lui-checkbox value="a11y">WCAG 2.2 AA accessibility</lui-checkbox>
+              <lui-checkbox value="themes">Multi-theme &amp; density tokens</lui-checkbox>
+              <lui-checkbox value="contracts">Machine-readable component contracts</lui-checkbox>
+              <lui-checkbox value="perf">Zero-framework Web Components</lui-checkbox>
+            </lui-checkbox-group>
+          </lui-form-field>
+
+          <lui-divider></lui-divider>
+
+          <lui-form-field label="4. Additional feedback (optional)">
+            <lui-textarea id="q-notes" rows="4" placeholder="Share suggestions or edge cases..."></lui-textarea>
+          </lui-form-field>
+        </lui-stack>
+
+        <lui-button slot="footer" variant="ghost" tone="neutral" id="q-reset">Clear</lui-button>
+        <lui-button slot="footer" variant="solid" id="q-submit">Submit Survey</lui-button>
+      </lui-card>
+
+      <lui-toast id="q-toast"></lui-toast>
+    </lui-page-layout>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      const rating = document.getElementById('q-rating');
+      const env = document.getElementById('q-env');
+      const features = document.getElementById('q-features');
+      const notes = document.getElementById('q-notes');
+      const progress = document.getElementById('q-progress');
+      const badge = document.getElementById('q-progress-badge');
+      const toast = document.getElementById('q-toast');
+
+      function updateProgress() {
+        let count = 0;
+        if (rating.value > 0) count += 1;
+        if (env.value) count += 1;
+        if (Array.isArray(features.value) && features.value.length > 0) count += 1;
+        if ((notes.value || '').trim().length > 0) count += 1;
+        progress.value = Math.round((count / 4) * 100);
+        badge.textContent = `${count} / 4 answered`;
+      }
+
+      rating.addEventListener('lui-change', updateProgress);
+      env.addEventListener('lui-change', updateProgress);
+      features.addEventListener('lui-change', updateProgress);
+      notes.addEventListener('lui-input', updateProgress);
+
+      document.getElementById('q-reset').addEventListener('click', () => {
+        rating.value = 0;
+        env.value = '';
+        features.value = [];
+        notes.value = '';
+        updateProgress();
+      });
+
+      document.getElementById('q-submit').addEventListener('click', () => {
+        toast.heading = 'Response recorded';
+        toast.textContent = `Rated ${rating.value || 0}/5 (${badge.textContent}).`;
+        toast.tone = 'success';
+        toast.open = true;
+      });
+    </script>
+  </body>
+</html>

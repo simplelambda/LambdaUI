@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics &amp; Telemetry — LambdaUI Page Template</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+  </head>
+  <body class="tpl-page-pad">
+    <lui-page-layout max-width="xl">
+      <lui-page-header
+        slot="header"
+        heading="Analytics &amp; SLA Telemetry"
+        description="Distinct dashboard composition featuring ProgressRing gauges, variance bar charts (positive &amp; negative), and sticky-header SLA breakdown."
+      ></lui-page-header>
+
+      <lui-grid columns="3" gap="4">
+        <lui-card>
+          <lui-stack direction="row" align="center" gap="4">
+            <lui-progress-ring value="99" size="56" tone="success" show-value label="API Uptime"></lui-progress-ring>
+            <lui-stack gap="1">
+              <lui-text weight="semibold">API Uptime</lui-text>
+              <lui-text size="xs" tone="muted">30-day rolling SLA target 99.5%</lui-text>
+            </lui-stack>
+          </lui-stack>
+        </lui-card>
+        <lui-card>
+          <lui-stack direction="row" align="center" gap="4">
+            <lui-progress-ring value="74" size="56" tone="primary" show-value label="Cache Hit Ratio"></lui-progress-ring>
+            <lui-stack gap="1">
+              <lui-text weight="semibold">Edge Cache Hit</lui-text>
+              <lui-text size="xs" tone="muted">+4.2% vs previous sprint</lui-text>
+            </lui-stack>
+          </lui-stack>
+        </lui-card>
+        <lui-card>
+          <lui-stack direction="row" align="center" gap="4">
+            <lui-progress-ring value="86" size="56" tone="warning" show-value label="Quota Utilization"></lui-progress-ring>
+            <lui-stack gap="1">
+              <lui-text weight="semibold">Compute Quota</lui-text>
+              <lui-text size="xs" tone="muted">Autoscale triggers at 90%</lui-text>
+            </lui-stack>
+          </lui-stack>
+        </lui-card>
+      </lui-grid>
+
+      <lui-grid columns="2" gap="4">
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Latency Variance vs Target (ms)</lui-text>
+          <lui-chart id="an-variance" type="bar" label="Latency variance"></lui-chart>
+        </lui-card>
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Active Sessions Trend</lui-text>
+          <lui-chart id="an-line" type="line" label="Active sessions"></lui-chart>
+        </lui-card>
+      </lui-grid>
+
+      <lui-data-table id="an-table" caption="Regional SLA breakdown" sticky-header></lui-data-table>
+    </lui-page-layout>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      document.getElementById('an-variance').data = [
+        { label: 'Auth', value: -12 },
+        { label: 'Billing', value: 8 },
+        { label: 'Search', value: 24 },
+        { label: 'Media', value: -5 },
+        { label: 'Relay', value: 3 },
+      ];
+      document.getElementById('an-line').data = [
+        { label: '08h', value: 1240 },
+        { label: '10h', value: 1890 },
+        { label: '12h', value: 2410 },
+        { label: '14h', value: 2290 },
+        { label: '16h', value: 2680 },
+      ];
+
+      const tbl = document.getElementById('an-table');
+      tbl.columns = [
+        { key: 'region', label: 'Region', sortable: true },
+        { key: 'uptime', label: 'Uptime', align: 'end' },
+        { key: 'p95', label: 'P95 Latency', align: 'end' },
+        { key: 'incidents', label: 'Incidents', align: 'end' },
+      ];
+      tbl.rows = [
+        { id: 'eu', region: 'EU-West', uptime: '99.98%', p95: '34 ms', incidents: '0' },
+        { id: 'us', region: 'US-East', uptime: '99.94%', p95: '42 ms', incidents: '1' },
+        { id: 'ap', region: 'AP-South', uptime: '99.99%', p95: '51 ms', incidents: '0' },
+      ];
+    </script>
+  </body>
+</html>

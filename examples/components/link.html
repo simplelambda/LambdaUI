@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Link (<code>&lt;lui-link&gt;</code>)</h1>
+            <p>Semantic anchor with tones, underline modes, disabled state, and safe external target defaults.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Tones & Underline Modes</h2>
+            <div class="demo-canvas">
+              <div class="demo-row">
+                <lui-link href="#accent">Accent (hover underline)</lui-link>
+                <lui-link href="#always" underline="always">Always underlined</lui-link>
+                <lui-link href="#neutral" tone="neutral">Neutral link</lui-link>
+                <lui-link href="#danger" tone="danger">Destructive link</lui-link>
+                <lui-link href="https://example.com" target="_blank">
+                  External docs
+                  <lui-icon slot="end" name="external-link" size="xs"></lui-icon>
+                </lui-link>
+                <lui-link href="#disabled" disabled>Disabled link</lui-link>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/link/index.ts';
+      import '../../src/components/icon/index.ts';
+    </script>
+  </body>
+</html>

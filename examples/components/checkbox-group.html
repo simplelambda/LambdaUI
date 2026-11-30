@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CheckboxGroup — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>CheckboxGroup (<code>&lt;lui-checkbox-group&gt;</code>)</h1>
+            <p>Semantic group container for multiple checkboxes in vertical or horizontal layout.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Orientations</h2>
+            <div class="demo-canvas">
+              <lui-checkbox-group label="Notifications">
+                <lui-checkbox checked>Email updates</lui-checkbox>
+                <lui-checkbox>Desktop alerts</lui-checkbox>
+                <lui-checkbox>Weekly digest</lui-checkbox>
+              </lui-checkbox-group>
+              <lui-divider></lui-divider>
+              <lui-checkbox-group label="Channels" orientation="horizontal">
+                <lui-checkbox checked>Web</lui-checkbox>
+                <lui-checkbox checked>Desktop</lui-checkbox>
+                <lui-checkbox>CLI</lui-checkbox>
+              </lui-checkbox-group>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/checkbox/index.ts';
+      import '../../src/components/checkbox-group/index.ts';
+      import '../../src/components/divider/index.ts';
+    </script>
+  </body>
+</html>

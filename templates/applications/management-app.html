@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Management Application — LambdaUI Model App</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+    <style>
+      .app-view {
+        display: none;
+      }
+      .app-view[data-active='true'] {
+        display: block;
+      }
+      .app-main-pad {
+        padding: var(--lui-space-6, 1.5rem);
+      }
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: var(--lui-space-2, 0.5rem);
+        font-weight: 600;
+        color: var(--lui-text-primary);
+      }
+      .mobile-menu-btn {
+        display: none;
+      }
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+        gap: var(--lui-space-4, 1rem);
+        margin: 0;
+      }
+      .meta-grid dt {
+        font-size: var(--lui-text-xs, 0.75rem);
+        color: var(--lui-text-muted);
+      }
+      .meta-grid dd {
+        margin: var(--lui-space-1, 0.25rem) 0 0;
+        font-weight: 500;
+        color: var(--lui-text-primary);
+      }
+      .search-row-btn {
+        all: unset;
+        box-sizing: border-box;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--lui-space-3, 0.75rem) var(--lui-space-4, 1rem);
+        border: 1px solid var(--lui-border-subtle);
+        border-radius: var(--lui-radius-md, 0.5rem);
+        background: var(--lui-surface);
+        cursor: pointer;
+      }
+      .search-row-btn:hover {
+        background: var(--lui-surface-hover);
+      }
+      @media (max-width: 48rem) {
+        .mobile-menu-btn {
+          display: inline-flex;
+        }
+      }
+    </style>
+  </head>
+  <body class="tpl-viewport">
+    <lui-app-shell id="app-shell" padding="none">
+      <!-- Persistent Header -->
+      <lui-toolbar slot="header" label="Application top bar">
+        <lui-icon-button
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          icon="menu"
+          label="Toggle navigation menu"
+          variant="ghost"
+          size="sm"
+        ></lui-icon-button>
+        <lui-breadcrumbs id="topbar-crumbs" label="Current location"></lui-breadcrumbs>
+        <lui-button slot="end" id="theme-toggle" size="sm" variant="ghost" tone="neutral">Dark mode</lui-button>
+        <lui-dropdown-menu slot="end" id="user-menu" placement="bottom-end" label="User menu">
+          <lui-button slot="trigger" size="sm" variant="outline" tone="neutral">
+            <lui-avatar slot="prefix" initials="AD" size="xs"></lui-avatar>
+            Alex Diaz
+          </lui-button>
+          <lui-menu-item value="settings">Preferences</lui-menu-item>
+          <lui-menu-item value="search">Global Search</lui-menu-item>
+          <lui-divider></lui-divider>
+          <lui-menu-item value="reset" tone="danger">Reset Demo Data</lui-menu-item>
+        </lui-dropdown-menu>
+      </lui-toolbar>
+
+      <!-- Persistent Sidebar -->
+      <lui-sidebar id="app-sidebar" slot="sidebar" value="dashboard" collapsible resizable label="Primary navigation">
+        <div slot="header" class="brand-lockup">
+          <lui-badge tone="primary" size="sm">LO</lui-badge>
+          <span>LambdaOps</span>
+        </div>
+        <lui-badge slot="header-compact" tone="primary" size="sm">LO</lui-badge>
+
+        <lui-sidebar-group heading="Overview">
+          <lui-sidebar-item value="dashboard" icon="home" selected>Dashboard</lui-sidebar-item>
+          <lui-sidebar-item value="records" icon="folder">Records</lui-sidebar-item>
+          <lui-sidebar-item value="search" icon="search">Search</lui-sidebar-item>
+        </lui-sidebar-group>
+
+        <lui-sidebar-group heading="Administration">
+          <lui-sidebar-item value="settings" icon="settings">Settings</lui-sidebar-item>
+        </lui-sidebar-group>
+      </lui-sidebar>
+
+      <!-- Main content area: views swap without moving shared chrome -->
+      <div class="app-main-pad">
+        <!-- VIEW: Dashboard -->
+        <section class="app-view" id="view-dashboard" data-view="dashboard" data-active="true">
+          <lui-page-layout max-width="xl">
+            <lui-page-header
+              slot="header"
+              heading="Operations Overview"
+              description="Live summary of active accounts, throughput, and pending tasks."
+            >
+              <lui-button slot="actions" size="sm" variant="solid" id="dash-new-record">New Record</lui-button>
+            </lui-page-header>
+
+            <lui-grid columns="auto" min-item-width="13rem" gap="4">
+              <lui-metric-card id="kpi-total" label="Total Records" value="5" delta="+12%" tone="success" caption="Active directory"></lui-metric-card>
+              <lui-metric-card id="kpi-active" label="Healthy Services" value="3" delta="60%" tone="info" caption="In production"></lui-metric-card>
+              <lui-metric-card label="Monthly Revenue" value="$84,200" delta="+6.4%" tone="success" caption="Recurring"></lui-metric-card>
+              <lui-metric-card label="Open Alerts" value="1" delta="-2" tone="warning" caption="Needs review"></lui-metric-card>
+            </lui-grid>
+
+            <lui-grid columns="2" gap="4">
+              <lui-card>
+                <lui-text slot="header" weight="semibold">Weekly Activity</lui-text>
+                <lui-chart id="dash-chart-area" type="area" label="Weekly activity"></lui-chart>
+              </lui-card>
+              <lui-card>
+                <lui-text slot="header" weight="semibold">Records by Status</lui-text>
+                <lui-chart id="dash-chart-donut" type="donut" label="Records by status" show-legend></lui-chart>
+              </lui-card>
+            </lui-grid>
+          </lui-page-layout>
+        </section>
+
+        <!-- VIEW: Records CRUD -->
+        <section class="app-view" id="view-records" data-view="records">
+          <lui-page-layout max-width="xl">
+            <lui-page-header
+              slot="header"
+              heading="Service Records"
+              description="Browse, filter, sort, inspect, or remove managed service records."
+            >
+              <lui-button slot="actions" size="sm" variant="solid" id="records-new-btn">New Record</lui-button>
+            </lui-page-header>
+
+            <lui-surface padding="sm">
+              <lui-stack direction="row" gap="3" align="center" wrap>
+                <lui-search-input id="records-search" placeholder="Filter by name or owner..."></lui-search-input>
+                <lui-select id="records-status" placeholder="All statuses" size="md"></lui-select>
+                <lui-spacer></lui-spacer>
+                <lui-button id="records-clear" size="sm" variant="ghost" tone="neutral">Reset</lui-button>
+              </lui-stack>
+            </lui-surface>
+
+            <lui-data-table id="records-table" caption="Service records" selectable></lui-data-table>
+          </lui-page-layout>
+        </section>
+
+        <!-- VIEW: Search -->
+        <section class="app-view" id="view-search" data-view="search">
+          <lui-page-layout max-width="lg">
+            <lui-page-header
+              slot="header"
+              heading="Global Search"
+              description="Search across all service records and jump straight to their detail view."
+            ></lui-page-header>
+
+            <lui-search-input id="global-search-input" placeholder="Search services, owners, regions..."></lui-search-input>
+            <lui-segmented-control id="search-status-filter" size="sm" label="Filter by status"></lui-segmented-control>
+
+            <lui-stack id="search-results-list" gap="2"></lui-stack>
+            <lui-empty-state
+              id="search-empty"
+              heading="No matching records"
+              description="Try a different keyword or clear the status filter."
+              hidden
+            ></lui-empty-state>
+          </lui-page-layout>
+        </section>
+
+        <!-- VIEW: Record Detail -->
+        <section class="app-view" id="view-detail" data-view="detail">
+          <lui-page-layout max-width="lg">
+            <lui-page-header slot="header" id="detail-header" heading="Record Detail" description="Service metadata and audit log.">
+              <lui-button slot="actions" size="sm" variant="outline" tone="neutral" id="detail-back-btn">Back to Records</lui-button>
+              <lui-button slot="actions" size="sm" variant="solid" tone="danger" id="detail-delete-btn">Delete</lui-button>
+            </lui-page-header>
+
+            <lui-tabs id="detail-tabs" value="overview" label="Record sections">
+              <lui-tab-panel value="overview" label="Overview">
+                <lui-card>
+                  <dl id="detail-meta" class="meta-grid"></dl>
+                </lui-card>
+              </lui-tab-panel>
+              <lui-tab-panel value="activity" label="Activity">
+                <lui-card>
+                  <lui-stack gap="3">
+                    <lui-text size="sm">Configuration verified — 2 hours ago</lui-text>
+                    <lui-divider></lui-divider>
+                    <lui-text size="sm">Health check passed (99.98% uptime) — Yesterday</lui-text>
+                  </lui-stack>
+                </lui-card>
+              </lui-tab-panel>
+            </lui-tabs>
+          </lui-page-layout>
+        </section>
+
+        <!-- VIEW: Settings -->
+        <section class="app-view" id="view-settings" data-view="settings">
+          <lui-page-layout max-width="md">
+            <lui-page-header
+              slot="header"
+              heading="Workspace Settings"
+              description="Configure appearance, density, and notification defaults."
+            >
+              <lui-button slot="actions" size="sm" variant="solid" id="settings-save-btn">Save Changes</lui-button>
+            </lui-page-header>
+
+            <lui-card>
+              <lui-stack gap="4">
+                <lui-form-field label="Theme">
+                  <lui-segmented-control id="settings-theme" label="Theme"></lui-segmented-control>
+                </lui-form-field>
+                <lui-form-field label="Density">
+                  <lui-segmented-control id="settings-density" label="Density"></lui-segmented-control>
+                </lui-form-field>
+                <lui-divider></lui-divider>
+                <lui-switch id="settings-alerts" checked>Enable live alert notifications</lui-switch>
+                <lui-switch id="settings-audit" checked>Record audit trail on record deletion</lui-switch>
+              </lui-stack>
+            </lui-card>
+          </lui-page-layout>
+        </section>
+      </div>
+    </lui-app-shell>
+
+    <!-- Create Record Dialog -->
+    <lui-dialog id="create-dialog" heading="Create Service Record" close-label="Close dialog">
+      <lui-stack gap="3">
+        <lui-form-field label="Service Name" required>
+          <lui-input id="new-name" placeholder="e.g. Payments API"></lui-input>
+        </lui-form-field>
+        <lui-form-field label="Owner">
+          <lui-input id="new-owner" placeholder="e.g. Core Platform"></lui-input>
+        </lui-form-field>
+        <lui-form-field label="Region">
+          <lui-select id="new-region" value="EU-West"></lui-select>
+        </lui-form-field>
+      </lui-stack>
+      <lui-button slot="footer" variant="ghost" tone="neutral" id="create-cancel">Cancel</lui-button>
+      <lui-button slot="footer" variant="solid" id="create-submit">Create</lui-button>
+    </lui-dialog>
+
+    <!-- Delete Confirmation -->
+    <lui-confirm-dialog
+      id="delete-confirm"
+      heading="Delete record?"
+      message="This removes the selected service record from the current session."
+      confirm-label="Delete"
+      cancel-label="Cancel"
+      tone="danger"
+    ></lui-confirm-dialog>
+
+    <!-- Toast Feedback -->
+    <lui-toast id="app-toast"></lui-toast>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      const initialRecords = [
+        { id: 'SVC-101', name: 'Auth Gateway', owner: 'Identity', region: 'EU-West', status: 'Active', latency: '28 ms' },
+        { id: 'SVC-102', name: 'Billing Engine', owner: 'Commerce', region: 'US-East', status: 'Active', latency: '42 ms' },
+        { id: 'SVC-103', name: 'Search Indexer', owner: 'Discovery', region: 'EU-West', status: 'Degraded', latency: '148 ms' },
+        { id: 'SVC-104', name: 'Webhook Relay', owner: 'Platform', region: 'AP-South', status: 'Active', latency: '36 ms' },
+        { id: 'SVC-105', name: 'Archive Worker', owner: 'Storage', region: 'US-East', status: 'Paused', latency: '—' },
+      ];
+
+      let records = initialRecords.map((r) => ({ ...r }));
+      let currentView = 'dashboard';
+      let activeRecordId = records[0].id;
+      let pendingDeleteId = null;
+      let searchChip = 'All';
+
+      const shell = document.getElementById('app-shell');
+      const sidebar = document.getElementById('app-sidebar');
+      const crumbs = document.getElementById('topbar-crumbs');
+      const toast = document.getElementById('app-toast');
+      const table = document.getElementById('records-table');
+      const statusSelect = document.getElementById('records-status');
+      const regionSelect = document.getElementById('new-region');
+      const searchInput = document.getElementById('records-search');
+      const globalSearch = document.getElementById('global-search-input');
+      const createDialog = document.getElementById('create-dialog');
+      const deleteConfirm = document.getElementById('delete-confirm');
+      const settingsTheme = document.getElementById('settings-theme');
+      const settingsDensity = document.getElementById('settings-density');
+
+      const notify = (heading, message, tone = 'success') => {
+        toast.heading = heading;
+        toast.textContent = message;
+        toast.tone = tone;
+        toast.open = true;
+      };
+
+      const viewLabels = {
+        dashboard: 'Dashboard',
+        records: 'Records',
+        search: 'Search',
+        detail: 'Record Detail',
+        settings: 'Settings',
+      };
+
+      function navigate(view, recordId) {
+        currentView = view;
+        if (recordId) activeRecordId = recordId;
+
+        document.querySelectorAll('.app-view').forEach((el) => {
+          el.setAttribute('data-active', el.dataset.view === view ? 'true' : 'false');
+        });
+
+        const target = view === 'detail' ? 'records' : view;
+        sidebar.value = target;
+
+        const crumbItems = [{ label: 'LambdaOps', href: '#dashboard' }];
+        if (view === 'detail') {
+          crumbItems.push({ label: 'Records', href: '#records' });
+          const rec = records.find((r) => r.id === activeRecordId);
+          crumbItems.push({ label: rec ? rec.name : activeRecordId });
+        } else {
+          crumbItems.push({ label: viewLabels[view] || view });
+        }
+        crumbs.items = crumbItems;
+        shell.sidebarOpen = false;
+
+        if (view === 'detail') renderDetail();
+        if (view === 'search') renderSearch();
+      }
+
+      // Configure selects & segmented controls
+      statusSelect.options = [
+        { value: '', label: 'All statuses' },
+        { value: 'Active', label: 'Active' },
+        { value: 'Degraded', label: 'Degraded' },
+        { value: 'Paused', label: 'Paused' },
+      ];
+      regionSelect.options = [
+        { value: 'EU-West', label: 'EU-West' },
+        { value: 'US-East', label: 'US-East' },
+        { value: 'AP-South', label: 'AP-South' },
+      ];
+      settingsTheme.options = [
+        { value: 'light', label: 'Light' },
+        { value: 'dark', label: 'Dark' },
+      ];
+      settingsTheme.value = document.documentElement.getAttribute('data-lui-theme') || 'light';
+      settingsDensity.options = [
+        { value: 'compact', label: 'Compact' },
+        { value: 'comfortable', label: 'Comfortable' },
+        { value: 'spacious', label: 'Spacious' },
+      ];
+      settingsDensity.value = document.documentElement.getAttribute('data-lui-density') || 'comfortable';
+
+      // Configure DataTable
+      table.columns = [
+        { key: 'id', label: 'ID', sortable: true },
+        { key: 'name', label: 'Service', sortable: true },
+        { key: 'owner', label: 'Owner', sortable: true },
+        { key: 'region', label: 'Region', sortable: true },
+        { key: 'status', label: 'Status', sortable: true },
+        { key: 'latency', label: 'Latency', align: 'end' },
+      ];
+      table.actions = [
+        { id: 'view', label: 'Inspect', icon: 'eye' },
+        { id: 'delete', label: 'Delete', icon: 'trash', tone: 'danger' },
+      ];
+
+      function syncData() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const st = statusSelect.value || '';
+        const filtered = records.filter((r) => {
+          const matchQ = !q || r.name.toLowerCase().includes(q) || r.owner.toLowerCase().includes(q) || r.id.toLowerCase().includes(q);
+          const matchSt = !st || r.status === st;
+          return matchQ && matchSt;
+        });
+        table.rows = filtered;
+
+        const activeCount = records.filter((r) => r.status === 'Active').length;
+        const degradedCount = records.filter((r) => r.status === 'Degraded').length;
+        const pausedCount = records.filter((r) => r.status === 'Paused').length;
+
+        document.getElementById('kpi-total').value = String(records.length);
+        document.getElementById('kpi-active').value = String(activeCount);
+        document.getElementById('dash-chart-area').data = [
+          { label: 'Mon', value: 140 },
+          { label: 'Tue', value: 185 },
+          { label: 'Wed', value: 172 },
+          { label: 'Thu', value: 224 },
+          { label: 'Fri', value: 210 },
+          { label: 'Sat', value: 165 },
+        ];
+        document.getElementById('dash-chart-donut').data = [
+          { label: 'Active', value: activeCount },
+          { label: 'Degraded', value: degradedCount },
+          { label: 'Paused', value: pausedCount },
+        ];
+        renderSearch();
+      }
+
+      function renderDetail() {
+        const rec = records.find((r) => r.id === activeRecordId) || records[0];
+        if (!rec) return;
+        const header = document.getElementById('detail-header');
+        header.heading = `${rec.name} (${rec.id})`;
+        header.description = `Owned by ${rec.owner} · Region ${rec.region}`;
+        const meta = document.getElementById('detail-meta');
+        const entries = [
+          ['Record ID', rec.id],
+          ['Service Name', rec.name],
+          ['Owner Team', rec.owner],
+          ['Region', rec.region],
+          ['Status', rec.status],
+          ['P95 Latency', rec.latency],
+        ];
+        meta.innerHTML = entries
+          .map(([term, detail]) => `<div><dt>${term}</dt><dd>${detail}</dd></div>`)
+          .join('');
+      }
+
+      function renderSearch() {
+        const list = document.getElementById('search-results-list');
+        const empty = document.getElementById('search-empty');
+        const q = (globalSearch.value || '').trim().toLowerCase();
+        const matches = records.filter((r) => {
+          const matchChip = searchChip === 'All' || r.status === searchChip;
+          const matchQ = !q || r.name.toLowerCase().includes(q) || r.owner.toLowerCase().includes(q) || r.region.toLowerCase().includes(q);
+          return matchChip && matchQ;
+        });
+
+        list.innerHTML = '';
+        if (matches.length === 0) {
+          list.hidden = true;
+          empty.hidden = false;
+          return;
+        }
+        list.hidden = false;
+        empty.hidden = true;
+        for (const r of matches) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'search-row-btn';
+          btn.innerHTML = `<span><strong>${r.name}</strong> — ${r.owner} (${r.region})</span><span>${r.status}</span>`;
+          btn.addEventListener('click', () => navigate('detail', r.id));
+          list.appendChild(btn);
+        }
+      }
+
+      // Navigation events
+      sidebar.addEventListener('lui-change', (e) => {
+        if (e.detail?.value) navigate(e.detail.value);
+      });
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        shell.sidebarOpen = !shell.sidebarOpen;
+      });
+      shell.addEventListener('lui-sidebar-close', () => {
+        shell.sidebarOpen = false;
+      });
+
+      // Theme toggle
+      const themeToggle = document.getElementById('theme-toggle');
+      const syncThemeLabel = () => {
+        const isDark = document.documentElement.getAttribute('data-lui-theme') === 'dark';
+        themeToggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+        settingsTheme.value = isDark ? 'dark' : 'light';
+      };
+      syncThemeLabel();
+      themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-lui-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-lui-theme', next);
+        syncThemeLabel();
+      });
+
+      // User menu
+      document.getElementById('user-menu').addEventListener('lui-select', (e) => {
+        const val = e.detail?.value;
+        if (val === 'settings') navigate('settings');
+        else if (val === 'search') navigate('search');
+        else if (val === 'reset') {
+          records = initialRecords.map((r) => ({ ...r }));
+          syncData();
+          notify('Demo data reset', 'Restored the default 5 service records.', 'info');
+        }
+      });
+
+      // Records interactions
+      searchInput.addEventListener('lui-input', syncData);
+      searchInput.addEventListener('lui-clear', syncData);
+      statusSelect.addEventListener('lui-change', syncData);
+      document.getElementById('records-clear').addEventListener('click', () => {
+        searchInput.value = '';
+        statusSelect.value = '';
+        syncData();
+      });
+
+      table.addEventListener('lui-row-action', (e) => {
+        const { actionId, row } = e.detail;
+        if (actionId === 'view') navigate('detail', row.id);
+        if (actionId === 'delete') {
+          pendingDeleteId = row.id;
+          deleteConfirm.heading = `Delete ${row.name}?`;
+          deleteConfirm.open = true;
+        }
+      });
+
+      const openCreate = () => {
+        document.getElementById('new-name').value = '';
+        document.getElementById('new-owner').value = '';
+        createDialog.open = true;
+      };
+      document.getElementById('dash-new-record').addEventListener('click', openCreate);
+      document.getElementById('records-new-btn').addEventListener('click', openCreate);
+      document.getElementById('create-cancel').addEventListener('click', () => {
+        createDialog.open = false;
+      });
+      document.getElementById('create-submit').addEventListener('click', () => {
+        const name = (document.getElementById('new-name').value || '').trim();
+        if (!name) return;
+        const owner = (document.getElementById('new-owner').value || '').trim() || 'Platform';
+        const region = regionSelect.value || 'EU-West';
+        const id = `SVC-${100 + records.length + 1}`;
+        records = [{ id, name, owner, region, status: 'Active', latency: '31 ms' }, ...records];
+        createDialog.open = false;
+        syncData();
+        notify('Record created', `${name} (${id}) added to service catalog.`);
+      });
+
+      deleteConfirm.addEventListener('lui-confirm', () => {
+        if (pendingDeleteId) {
+          records = records.filter((r) => r.id !== pendingDeleteId);
+          pendingDeleteId = null;
+          syncData();
+          if (currentView === 'detail') navigate('records');
+          notify('Record deleted', 'The service record was removed.', 'warning');
+        }
+      });
+
+      // Detail interactions
+      document.getElementById('detail-back-btn').addEventListener('click', () => navigate('records'));
+      document.getElementById('detail-delete-btn').addEventListener('click', () => {
+        pendingDeleteId = activeRecordId;
+        deleteConfirm.heading = `Delete ${activeRecordId}?`;
+        deleteConfirm.open = true;
+      });
+
+      // Search interactions
+      globalSearch.addEventListener('lui-input', renderSearch);
+      globalSearch.addEventListener('lui-clear', renderSearch);
+      const searchFilter = document.getElementById('search-status-filter');
+      searchFilter.options = [
+        { value: 'All', label: 'All' },
+        { value: 'Active', label: 'Active' },
+        { value: 'Degraded', label: 'Degraded' },
+        { value: 'Paused', label: 'Paused' },
+      ];
+      searchFilter.value = 'All';
+      searchFilter.addEventListener('lui-change', (e) => {
+        searchChip = e.detail.value || 'All';
+        renderSearch();
+      });
+
+      // Settings interactions
+      settingsTheme.addEventListener('lui-change', (e) => {
+        document.documentElement.setAttribute('data-lui-theme', e.detail.value);
+        syncThemeLabel();
+      });
+      settingsDensity.addEventListener('lui-change', (e) => {
+        document.documentElement.setAttribute('data-lui-density', e.detail.value);
+      });
+      document.getElementById('settings-save-btn').addEventListener('click', () => {
+        notify('Settings saved', 'Workspace preferences have been updated.');
+      });
+
+      syncData();
+      navigate('dashboard');
+    </script>
+  </body>
+</html>

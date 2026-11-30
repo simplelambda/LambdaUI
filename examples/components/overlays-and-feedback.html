@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Overlays, Dialog &amp; Cards — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Overlays, Dialog, Alert &amp; Cards</h1>
+            <p>Native top-layer <code>&lt;lui-dialog&gt;</code>, floating <code>&lt;lui-tooltip&gt;</code>, <code>&lt;lui-alert&gt;</code>, <code>&lt;lui-collapsible&gt;</code>, <code>&lt;lui-card&gt;</code>, <code>&lt;lui-avatar&gt;</code>, and <code>&lt;lui-kbd&gt;</code>.</p>
+          </div>
+
+          <section class="demo-section">
+            <h2>Dialog &amp; Tooltip</h2>
+            <div class="demo-canvas">
+              <div class="demo-row">
+                <lui-button id="open-dialog-btn">Open confirmation dialog</lui-button>
+                <lui-tooltip text="Press Ctrl+K to open quick search" placement="top">
+                  <lui-button variant="outline" tone="neutral">Hover or focus for tooltip</lui-button>
+                </lui-tooltip>
+                <lui-avatar initials="AL" size="md"></lui-avatar>
+                <lui-kbd>Ctrl</lui-kbd><lui-kbd>K</lui-kbd>
+              </div>
+              <lui-dialog id="demo-dialog" heading="Delete deployment?">
+                <lui-text size="sm" tone="secondary">
+                  This removes the staging deployment and its preview URL. You can redeploy anytime.
+                </lui-text>
+                <lui-button slot="footer" variant="outline" tone="neutral" id="dlg-cancel">Cancel</lui-button>
+                <lui-button slot="footer" tone="danger" id="dlg-confirm">Delete</lui-button>
+              </lui-dialog>
+              <pre id="ov-log" class="event-log" aria-live="polite">Interact with the dialog above…</pre>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <h2>Alerts, Collapsible &amp; Cards</h2>
+            <lui-stack gap="3">
+              <lui-alert tone="info" heading="Scheduled maintenance">Region EU-West upgrades on Sunday at 02:00 UTC.</lui-alert>
+              <lui-alert tone="success" heading="Build succeeded" dismissible>All 56 component contracts verified.</lui-alert>
+              <lui-collapsible heading="Advanced build options">
+                <lui-text size="sm" tone="secondary">Tree-shaking is enabled automatically when importing individual subpaths.</lui-text>
+              </lui-collapsible>
+              <lui-grid columns="2" gap="4">
+                <lui-card>
+                  <lui-text slot="header" weight="semibold">Standard Card</lui-text>
+                  <lui-text size="sm" tone="secondary">Clean bordered surface adapting to every theme.</lui-text>
+                  <lui-button slot="footer" size="sm" variant="outline" tone="neutral">Inspect</lui-button>
+                </lui-card>
+                <lui-card elevated>
+                  <lui-text slot="header" weight="semibold">Elevated Card</lui-text>
+                  <lui-text size="sm" tone="secondary">Subtle shadow token for elevated containers.</lui-text>
+                </lui-card>
+              </lui-grid>
+            </lui-stack>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/index.ts';
+
+      const dlg = document.getElementById('demo-dialog');
+      const log = document.getElementById('ov-log');
+      document.getElementById('open-dialog-btn').addEventListener('click', () => dlg.show());
+      document.getElementById('dlg-cancel').addEventListener('click', () => dlg.hide('cancel'));
+      document.getElementById('dlg-confirm').addEventListener('click', () => dlg.hide('confirm'));
+      dlg.addEventListener('lui-close', (e) => appendEventLog(log, 'dialog lui-close', e.detail));
+    </script>
+  </body>
+</html>

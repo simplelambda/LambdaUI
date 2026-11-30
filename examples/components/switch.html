@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Switch — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Switch (<code>&lt;lui-switch&gt;</code>)</h1>
+            <p>Form-associated binary toggle switch with RTL-aware thumb animation.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Sizes & States</h2>
+            <div class="demo-canvas">
+              <div class="demo-row">
+                <lui-switch id="sw-live">Auto-save</lui-switch>
+                <lui-switch size="sm" checked>Small</lui-switch>
+                <lui-switch size="md" checked>Medium</lui-switch>
+                <lui-switch size="lg" checked>Large</lui-switch>
+                <lui-switch disabled>Disabled</lui-switch>
+                <lui-switch checked disabled>Checked & disabled</lui-switch>
+              </div>
+              <pre id="sw-log" class="event-log" aria-live="polite">Toggle the first switch…</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/components/switch/index.ts';
+      const sw = document.getElementById('sw-live');
+      const log = document.getElementById('sw-log');
+      sw.addEventListener('lui-change', (e) => appendEventLog(log, 'lui-change', e.detail));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProgressBar — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>ProgressBar (<code>&lt;lui-progress-bar&gt;</code>)</h1>
+            <p>Determinate and indeterminate linear progress indicator with semantic tones.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Determinate, Tones & Indeterminate</h2>
+            <div class="demo-canvas">
+              <lui-progress-bar value="35" label="Upload progress"></lui-progress-bar>
+              <lui-progress-bar value="75" tone="success" size="lg" label="Completed"></lui-progress-bar>
+              <lui-progress-bar value="60" tone="warning" size="sm" label="Quota"></lui-progress-bar>
+              <lui-progress-bar value="90" tone="danger" label="Storage critical"></lui-progress-bar>
+              <lui-progress-bar indeterminate label="Syncing…"></lui-progress-bar>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/progress-bar/index.ts';
+    </script>
+  </body>
+</html>

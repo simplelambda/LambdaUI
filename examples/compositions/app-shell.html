@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AppShell &amp; Sidebar Workspace — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+    <style>
+      .app-frame {
+        height: 36rem;
+        border: 1px solid var(--lui-border);
+        border-radius: var(--lui-radius-lg);
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>AppShell &amp; Collapsible Sidebar Workspace</h1>
+            <p>
+              Demonstrates a complete multi-view application shell built exclusively with public
+              LambdaUI components (<code>&lt;lui-app-shell&gt;</code>, <code>&lt;lui-sidebar&gt;</code>,
+              <code>&lt;lui-page-header&gt;</code>, <code>&lt;lui-metric-card&gt;</code>,
+              <code>&lt;lui-tabs&gt;</code>, <code>&lt;lui-toolbar&gt;</code>) where shared chrome
+              stays completely stable across view switches.
+            </p>
+          </div>
+
+          <div class="app-frame">
+            <lui-app-shell>
+              <lui-sidebar id="ws-sidebar" slot="sidebar" collapsible value="overview" label="Workspace navigation">
+                <lui-text slot="header" weight="semibold" size="md">Acme Console</lui-text>
+                <lui-sidebar-group heading="Workspace">
+                  <lui-sidebar-item value="overview" icon="home">Overview</lui-sidebar-item>
+                  <lui-sidebar-item value="projects" icon="folder">Projects</lui-sidebar-item>
+                  <lui-sidebar-item value="alerts" icon="bell">Alerts</lui-sidebar-item>
+                </lui-sidebar-group>
+                <lui-sidebar-group heading="System">
+                  <lui-sidebar-item value="settings" icon="settings">Settings</lui-sidebar-item>
+                </lui-sidebar-group>
+                <lui-stack slot="footer" direction="row" align="center" gap="2">
+                  <lui-avatar initials="AD" size="sm"></lui-avatar>
+                  <lui-text size="xs" tone="secondary" truncate>Ada Lovelace</lui-text>
+                </lui-stack>
+              </lui-sidebar>
+
+              <div slot="header" style="padding: var(--lui-space-2) var(--lui-space-4);">
+                <lui-toolbar label="Workspace actions">
+                  <lui-search-input style="width: 15rem" size="sm" placeholder="Filter resources…"></lui-search-input>
+                  <lui-button slot="end" size="sm">New deployment</lui-button>
+                </lui-toolbar>
+              </div>
+
+              <lui-page-layout max-width="full">
+                <lui-page-header
+                  id="ws-header"
+                  slot="header"
+                  heading="Overview"
+                  description="Live metrics and recent activity across your environments."
+                >
+                  <lui-breadcrumbs id="ws-crumbs" slot="breadcrumbs"></lui-breadcrumbs>
+                </lui-page-header>
+
+                <div id="view-overview">
+                  <lui-stack gap="4">
+                    <lui-grid columns="3" gap="4">
+                      <lui-metric-card label="Active Nodes" value="24" delta="+3" tone="success" caption="Across 3 regions"></lui-metric-card>
+                      <lui-metric-card label="Error Rate" value="0.04%" delta="-0.02%" tone="info" caption="Last 24 hours"></lui-metric-card>
+                      <lui-metric-card label="Build Time" value="18.4s" delta="+1.2s" tone="warning" caption="Median CI run"></lui-metric-card>
+                    </lui-grid>
+                    <lui-tabs value="summary" label="Overview sections">
+                      <lui-tab-panel value="summary" label="Summary">
+                        <lui-alert tone="success" heading="All systems nominal">Zero incidents reported in the past 7 days.</lui-alert>
+                      </lui-tab-panel>
+                      <lui-tab-panel value="activity" label="Activity">
+                        <lui-empty-state icon="bell" heading="No unread events" description="New deployment and audit events will appear here."></lui-empty-state>
+                      </lui-tab-panel>
+                    </lui-tabs>
+                  </lui-stack>
+                </div>
+
+                <div id="view-other" hidden>
+                  <lui-empty-state id="ws-empty" icon="folder" heading="Projects" description="Select a project or create a new one to get started.">
+                    <lui-button slot="actions" size="sm">Create project</lui-button>
+                  </lui-empty-state>
+                </div>
+              </lui-page-layout>
+
+              <span slot="footer">Status: Connected · Region: EU-West</span>
+            </lui-app-shell>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/index.ts';
+
+      const sidebar = document.getElementById('ws-sidebar');
+      const header = document.getElementById('ws-header');
+      const crumbs = document.getElementById('ws-crumbs');
+      const viewOverview = document.getElementById('view-overview');
+      const viewOther = document.getElementById('view-other');
+      const empty = document.getElementById('ws-empty');
+
+      const titles = {
+        overview: 'Overview',
+        projects: 'Projects',
+        alerts: 'Alerts',
+        settings: 'Settings',
+      };
+
+      const renderRoute = (val) => {
+        const title = titles[val] || val;
+        header.heading = title;
+        crumbs.items = [{ label: 'Workspace', href: '#overview' }, { label: title }];
+        viewOverview.hidden = val !== 'overview';
+        viewOther.hidden = val === 'overview';
+        empty.heading = title;
+      };
+
+      renderRoute('overview');
+      sidebar.addEventListener('lui-change', (e) => renderRoute(e.detail.value));
+    </script>
+  </body>
+</html>

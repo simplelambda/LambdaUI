@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced &amp; Data Components — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Components"></nav>
+      <main class="gallery-main">
+        <div id="gallery-toolbar" class="gallery-toolbar"></div>
+        <div class="gallery-content">
+          <div class="gallery-page-header">
+            <h1>Advanced &amp; Data Components</h1>
+            <p>
+              Application-grade components: <code>lui-data-table</code>, <code>lui-chart</code>,
+              <code>lui-combobox</code>, <code>lui-dropdown-menu</code>, <code>lui-popover</code>,
+              <code>lui-confirm-dialog</code>, <code>lui-toast</code>, and <code>lui-status-bar</code>.
+            </p>
+          </div>
+
+          <section class="gallery-section">
+            <h2>DataTable</h2>
+            <lui-data-table id="demo-table" caption="Services" selectable></lui-data-table>
+          </section>
+
+          <section class="gallery-section">
+            <h2>Charts</h2>
+            <lui-grid columns="2" gap="4">
+              <lui-card>
+                <lui-text slot="header" weight="semibold">Bar Chart</lui-text>
+                <lui-chart id="demo-bar" type="bar" label="Quarterly usage"></lui-chart>
+              </lui-card>
+              <lui-card>
+                <lui-text slot="header" weight="semibold">Donut Chart</lui-text>
+                <lui-chart id="demo-donut" type="donut" label="Region share" show-legend></lui-chart>
+              </lui-card>
+            </lui-grid>
+          </section>
+
+          <section class="gallery-section">
+            <h2>Combobox, DropdownMenu, Popover, ConfirmDialog &amp; Toast</h2>
+            <lui-stack direction="row" gap="3" wrap align="center">
+              <lui-combobox id="demo-combo" placeholder="Search frameworks..."></lui-combobox>
+
+              <lui-dropdown-menu id="demo-menu" label="Actions">
+                <lui-button slot="trigger" variant="outline" tone="neutral">Actions</lui-button>
+                <lui-menu-item value="duplicate">Duplicate</lui-menu-item>
+                <lui-menu-item value="export">Export JSON</lui-menu-item>
+                <lui-divider></lui-divider>
+                <lui-menu-item value="delete" tone="danger">Delete</lui-menu-item>
+              </lui-dropdown-menu>
+
+              <lui-popover id="demo-popover">
+                <lui-button slot="trigger" variant="outline" tone="neutral">Open Popover</lui-button>
+                <lui-stack gap="2" style="min-width: 14rem;">
+                  <lui-text weight="semibold" size="sm">Quick Info</lui-text>
+                  <lui-text size="xs" tone="muted">Popovers support focusable interactive content.</lui-text>
+                </lui-stack>
+              </lui-popover>
+
+              <lui-button id="open-confirm" variant="outline" tone="danger">Confirm Dialog</lui-button>
+              <lui-button id="open-toast" variant="solid">Show Toast</lui-button>
+            </lui-stack>
+
+            <lui-confirm-dialog
+              id="demo-confirm"
+              heading="Archive dataset?"
+              message="Archived datasets remain read-only until restored."
+              confirm-label="Archive"
+              cancel-label="Cancel"
+              tone="danger"
+            ></lui-confirm-dialog>
+            <lui-toast id="demo-toast"></lui-toast>
+          </section>
+
+          <section class="gallery-section">
+            <h2>StatusBar</h2>
+            <lui-status-bar aria-label="Demo status bar">
+              <lui-badge slot="start" tone="success" size="sm">Ready</lui-badge>
+              <lui-text slot="start" size="xs" tone="muted">65 components loaded</lui-text>
+              <lui-text slot="end" size="xs" tone="muted">UTF-8 · LF</lui-text>
+            </lui-status-bar>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script type="module">
+      import '../../src/index.ts';
+      import '../shared/gallery.js';
+
+      const table = document.getElementById('demo-table');
+      table.columns = [
+        { key: 'id', label: 'ID', sortable: true },
+        { key: 'name', label: 'Service', sortable: true },
+        { key: 'status', label: 'Status', sortable: true },
+      ];
+      table.rows = [
+        { id: 'SVC-1', name: 'Gateway', status: 'Active' },
+        { id: 'SVC-2', name: 'Indexer', status: 'Degraded' },
+        { id: 'SVC-3', name: 'Billing', status: 'Active' },
+      ];
+      table.actions = [{ id: 'inspect', label: 'Inspect' }];
+
+      document.getElementById('demo-bar').data = [
+        { label: 'Q1', value: 42 },
+        { label: 'Q2', value: 68 },
+        { label: 'Q3', value: 55 },
+        { label: 'Q4', value: 84 },
+      ];
+      document.getElementById('demo-donut').data = [
+        { label: 'EU', value: 52 },
+        { label: 'US', value: 33 },
+        { label: 'APAC', value: 15 },
+      ];
+
+      const combo = document.getElementById('demo-combo');
+      combo.options = [
+        { value: 'lit', label: 'Lit Web Components' },
+        { value: 'react', label: 'React 19' },
+        { value: 'vue', label: 'Vue 3' },
+        { value: 'svelte', label: 'Svelte 5' },
+      ];
+
+      const toast = document.getElementById('demo-toast');
+      const showToast = (heading, message, tone = 'info') => {
+        toast.heading = heading;
+        toast.textContent = message;
+        toast.tone = tone;
+        toast.open = true;
+      };
+
+      document.getElementById('demo-menu').addEventListener('lui-select', (e) => {
+        showToast('Menu action', `Selected "${e.detail.value}"`);
+      });
+      document.getElementById('open-confirm').addEventListener('click', () => {
+        document.getElementById('demo-confirm').open = true;
+      });
+      document.getElementById('demo-confirm').addEventListener('lui-confirm', () => {
+        showToast('Archived', 'Dataset moved to read-only archive.', 'warning');
+      });
+      document.getElementById('open-toast').addEventListener('click', () => {
+        showToast('Saved', 'Changes synchronized successfully.', 'success');
+      });
+    </script>
+  </body>
+</html>

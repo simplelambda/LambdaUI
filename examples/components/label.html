@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Label — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Label (<code>&lt;lui-label&gt;</code>)</h1>
+            <p>Form label that focuses its associated control by ID and supports required and disabled states.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Examples</h2>
+            <div class="demo-canvas">
+              <div style="display:flex; flex-direction:column; gap:var(--lui-space-1-5); max-width:20rem;">
+                <lui-label for="demo-user" required>Username</lui-label>
+                <lui-input id="demo-user" placeholder="Click the label above to focus…"></lui-input>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:var(--lui-space-1-5); max-width:20rem;">
+                <lui-label for="demo-dis" disabled>Disabled field</lui-label>
+                <lui-input id="demo-dis" value="Locked" disabled></lui-input>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/label/index.ts';
+      import '../../src/components/input/index.ts';
+    </script>
+  </body>
+</html>

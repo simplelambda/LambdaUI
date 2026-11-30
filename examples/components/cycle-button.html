@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CycleButton — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>CycleButton (<code>&lt;lui-cycle-button&gt;</code>)</h1>
+            <p>
+              Icon button cycling through an arbitrary sequence of consumer-defined states with
+              stable dimensions, accessible dynamic naming, per-option tones, and disabled-option
+              skipping.
+            </p>
+          </div>
+
+          <section class="demo-section">
+            <h2>2, 3, and 4 States (with Off State, Tones &amp; Disabled Option)</h2>
+            <div class="demo-canvas">
+              <div class="demo-row">
+                <div style="display:flex; align-items:center; gap:var(--lui-space-2);">
+                  <lui-cycle-button id="cb-theme" label="Theme"></lui-cycle-button>
+                  <lui-text size="sm" tone="secondary" id="lbl-theme">Theme: Light</lui-text>
+                </div>
+                <div style="display:flex; align-items:center; gap:var(--lui-space-2);">
+                  <lui-cycle-button id="cb-volume" label="Volume" variant="solid"></lui-cycle-button>
+                  <lui-text size="sm" tone="secondary" id="lbl-volume">Volume: Off</lui-text>
+                </div>
+                <div style="display:flex; align-items:center; gap:var(--lui-space-2);">
+                  <lui-cycle-button id="cb-align" label="Text alignment"></lui-cycle-button>
+                  <lui-text size="sm" tone="secondary" id="lbl-align">Align: Left</lui-text>
+                </div>
+                <div style="display:flex; align-items:center; gap:var(--lui-space-2);">
+                  <lui-cycle-button id="cb-disabled" label="Disabled control" disabled></lui-cycle-button>
+                  <lui-text size="sm" tone="muted">Disabled</lui-text>
+                </div>
+              </div>
+              <pre id="cycle-log" class="event-log" aria-live="polite">Click any cycle button to transition states…</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/components/cycle-button/index.ts';
+      import '../../src/components/text/index.ts';
+
+      const log = document.getElementById('cycle-log');
+
+      const themeBtn = document.getElementById('cb-theme');
+      themeBtn.options = [
+        { value: 'light', icon: 'sun', label: 'Light', tone: 'warning' },
+        { value: 'dark', icon: 'moon', label: 'Dark', tone: 'primary' },
+        { value: 'system', icon: 'monitor', label: 'System', tone: 'neutral' },
+      ];
+      themeBtn.value = 'light';
+      themeBtn.addEventListener('lui-change', (e) => {
+        document.getElementById('lbl-theme').textContent = `Theme: ${e.detail.option.label}`;
+        appendEventLog(log, 'theme lui-change', { from: e.detail.previousValue, to: e.detail.value });
+      });
+
+      const volBtn = document.getElementById('cb-volume');
+      volBtn.options = [
+        { value: 'off', icon: 'volume-x', label: 'Off', tone: 'neutral', variant: 'outline' },
+        { value: 'low', icon: 'volume-1', label: 'Low', tone: 'primary', variant: 'outline' },
+        { value: 'high', icon: 'volume-2', label: 'High', tone: 'success', variant: 'solid' },
+      ];
+      volBtn.value = 'off';
+      volBtn.addEventListener('lui-change', (e) => {
+        document.getElementById('lbl-volume').textContent = `Volume: ${e.detail.option.label}`;
+        appendEventLog(log, 'volume lui-change', { from: e.detail.previousValue, to: e.detail.value });
+      });
+
+      const alignBtn = document.getElementById('cb-align');
+      alignBtn.options = [
+        { value: 'left', icon: 'align-left', label: 'Left' },
+        { value: 'center', icon: 'align-center', label: 'Center' },
+        { value: 'right', icon: 'align-right', label: 'Right', disabled: true },
+        { value: 'justify', icon: 'align-justify', label: 'Justified' },
+      ];
+      alignBtn.value = 'left';
+      alignBtn.addEventListener('lui-change', (e) => {
+        document.getElementById('lbl-align').textContent = `Align: ${e.detail.option.label}`;
+        appendEventLog(log, 'align lui-change (skips disabled right)', { from: e.detail.previousValue, to: e.detail.value });
+      });
+
+      const disBtn = document.getElementById('cb-disabled');
+      disBtn.options = [{ value: 'a', icon: 'repeat', label: 'Repeat' }];
+      disBtn.value = 'a';
+    </script>
+  </body>
+</html>

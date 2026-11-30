@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tag — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Tag (<code>&lt;lui-tag&gt;</code>)</h1>
+            <p>Categorization chip with optional removable action and configurable <code>remove-label</code>.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Tones & Removable</h2>
+            <div class="demo-canvas">
+              <div class="demo-row" id="tag-row">
+                <lui-tag>TypeScript</lui-tag>
+                <lui-tag tone="accent" removable remove-label="Remove Web Components">Web Components</lui-tag>
+                <lui-tag tone="success" removable>WCAG 2.2 AA</lui-tag>
+                <lui-tag tone="warning" removable>Beta</lui-tag>
+                <lui-tag tone="danger" removable disabled>Locked</lui-tag>
+              </div>
+              <pre id="tag-log" class="event-log" aria-live="polite">Click × on any removable tag…</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/components/tag/index.ts';
+      const row = document.getElementById('tag-row');
+      const log = document.getElementById('tag-log');
+      row.addEventListener('lui-remove', (e) => {
+        appendEventLog(log, 'lui-remove', { tag: e.target.textContent.trim() });
+      });
+    </script>
+  </body>
+</html>

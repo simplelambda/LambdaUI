@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IconButton — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>IconButton (<code>&lt;lui-icon-button&gt;</code>)</h1>
+            <p>Square icon-only button requiring an accessible <code>label</code>.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Variants, Sizes & States</h2>
+            <div class="demo-canvas">
+              <div class="demo-row">
+                <lui-icon-button icon="settings" label="Settings" variant="ghost"></lui-icon-button>
+                <lui-icon-button icon="copy" label="Copy" variant="outline"></lui-icon-button>
+                <lui-icon-button icon="plus" label="Add" variant="solid" tone="primary"></lui-icon-button>
+                <lui-icon-button icon="trash" label="Delete" variant="outline" tone="danger"></lui-icon-button>
+                <lui-icon-button icon="trash" label="Delete" variant="solid" tone="danger"></lui-icon-button>
+                <lui-icon-button icon="settings" label="Loading" variant="outline" loading></lui-icon-button>
+                <lui-icon-button icon="settings" label="Disabled" variant="outline" disabled></lui-icon-button>
+              </div>
+              <div class="demo-row">
+                <lui-icon-button icon="star" label="Small" variant="outline" size="sm"></lui-icon-button>
+                <lui-icon-button icon="star" label="Medium" variant="outline" size="md"></lui-icon-button>
+                <lui-icon-button icon="star" label="Large" variant="outline" size="lg"></lui-icon-button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/icon-button/index.ts';
+    </script>
+  </body>
+</html>

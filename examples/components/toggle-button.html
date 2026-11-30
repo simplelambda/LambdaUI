@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToggleButton — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>ToggleButton (<code>&lt;lui-toggle-button&gt;</code>)</h1>
+            <p>Pressable button exposing <code>aria-pressed</code> and emitting <code>lui-change</code>.</p>
+          </div>
+          <section class="demo-section">
+            <h2>States</h2>
+            <div class="demo-canvas">
+              <div class="demo-row">
+                <lui-toggle-button id="tb-live"><lui-icon slot="start" name="star" size="sm"></lui-icon>Favorite</lui-toggle-button>
+                <lui-toggle-button pressed>Pinned</lui-toggle-button>
+                <lui-toggle-button size="sm">Small</lui-toggle-button>
+                <lui-toggle-button size="lg">Large</lui-toggle-button>
+                <lui-toggle-button disabled>Disabled</lui-toggle-button>
+              </div>
+              <pre id="tb-log" class="event-log" aria-live="polite">Click the first toggle button…</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/components/toggle-button/index.ts';
+      import '../../src/components/icon/index.ts';
+      const tb = document.getElementById('tb-live');
+      const log = document.getElementById('tb-log');
+      tb.addEventListener('lui-change', (e) => appendEventLog(log, 'lui-change', e.detail));
+    </script>
+  </body>
+</html>

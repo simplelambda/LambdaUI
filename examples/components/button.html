@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+    <style>
+      .custom-part-btn::part(base) {
+        letter-spacing: 0.04em;
+        border-style: dashed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Button (<code>&lt;lui-button&gt;</code>)</h1>
+            <p>Triggers actions or submits/resets forms with separate variant, tone, size, disabled, and zero-layout-shift loading states.</p>
+          </div>
+
+          <section class="demo-section">
+            <h2>Variants × Tones</h2>
+            <div class="demo-canvas">
+              <div class="demo-row">
+                <lui-button variant="solid" tone="primary">Primary</lui-button>
+                <lui-button variant="solid" tone="neutral">Neutral</lui-button>
+                <lui-button variant="solid" tone="success">Success</lui-button>
+                <lui-button variant="solid" tone="warning">Warning</lui-button>
+                <lui-button variant="solid" tone="danger">Danger</lui-button>
+              </div>
+              <div class="demo-row">
+                <lui-button variant="outline" tone="primary">Primary</lui-button>
+                <lui-button variant="outline" tone="neutral">Neutral</lui-button>
+                <lui-button variant="outline" tone="success">Success</lui-button>
+                <lui-button variant="outline" tone="warning">Warning</lui-button>
+                <lui-button variant="outline" tone="danger">Danger</lui-button>
+              </div>
+              <div class="demo-row">
+                <lui-button variant="ghost" tone="primary">Primary</lui-button>
+                <lui-button variant="ghost" tone="neutral">Neutral</lui-button>
+                <lui-button variant="ghost" tone="success">Success</lui-button>
+                <lui-button variant="ghost" tone="warning">Warning</lui-button>
+                <lui-button variant="ghost" tone="danger">Danger</lui-button>
+              </div>
+              <div class="demo-row">
+                <lui-button variant="link" tone="primary">Primary link</lui-button>
+                <lui-button variant="link" tone="neutral">Neutral link</lui-button>
+                <lui-button variant="link" tone="danger">Danger link</lui-button>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <h2>Sizes, Icons & States</h2>
+            <div class="demo-canvas">
+              <div class="demo-row">
+                <lui-button size="sm">Small</lui-button>
+                <lui-button size="md">Medium</lui-button>
+                <lui-button size="lg">Large</lui-button>
+              </div>
+              <div class="demo-row">
+                <lui-button>
+                  <lui-icon slot="start" name="plus" size="sm"></lui-icon>
+                  Create item
+                </lui-button>
+                <lui-button variant="outline" tone="neutral">
+                  Continue
+                  <lui-icon slot="end" name="arrow-right" size="sm"></lui-icon>
+                </lui-button>
+                <lui-button disabled>Disabled</lui-button>
+                <lui-button id="toggle-loading-btn">Click to toggle loading</lui-button>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <h2>Narrow Container, Token & Part Customization</h2>
+            <div class="demo-canvas">
+              <div class="demo-narrow">
+                <lui-button full-width>Button with a very long label that truncates cleanly</lui-button>
+              </div>
+              <div class="demo-row">
+                <lui-button style="--lui-button-radius: 9999px">Pill token override</lui-button>
+                <lui-button variant="outline" class="custom-part-btn">CSS ::part(base)</lui-button>
+              </div>
+              <pre id="btn-log" class="event-log" aria-live="polite">Click any button above…</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/components/button/index.ts';
+      import '../../src/components/icon/index.ts';
+
+      const log = document.getElementById('btn-log');
+      const loadBtn = document.getElementById('toggle-loading-btn');
+      loadBtn.addEventListener('click', () => {
+        loadBtn.loading = true;
+        appendEventLog(log, 'click', { action: 'loading-start' });
+        setTimeout(() => {
+          loadBtn.loading = false;
+          appendEventLog(log, 'loading-end');
+        }, 1200);
+      });
+    </script>
+  </body>
+</html>

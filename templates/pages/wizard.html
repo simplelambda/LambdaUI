@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Setup Wizard — LambdaUI Page Template</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+    <style>
+      .step-pane { display: none; }
+      .step-pane[data-active='true'] { display: block; }
+    </style>
+  </head>
+  <body class="tpl-page-pad">
+    <lui-page-layout max-width="md">
+      <lui-page-header
+        slot="header"
+        heading="Create New Project"
+        description="Guided multi-step configuration demonstrating Stepper, Wizard, external validation, and completion feedback."
+      ></lui-page-header>
+
+      <lui-wizard
+        id="setup-wizard"
+        previous-label="Back"
+        next-label="Next step"
+        finish-label="Create project"
+        cancel-label="Reset"
+      >
+        <div class="step-pane" data-step="0" data-active="true">
+          <lui-stack gap="4">
+            <lui-form-field label="Project Name" description="Required to proceed to the next step." required>
+              <lui-input id="wiz-name" placeholder="e.g. Core Analytics"></lui-input>
+            </lui-form-field>
+            <lui-form-field label="Primary Region">
+              <lui-select id="wiz-region" value="eu-west"></lui-select>
+            </lui-form-field>
+          </lui-stack>
+        </div>
+
+        <div class="step-pane" data-step="1">
+          <lui-stack gap="4">
+            <lui-settings-section heading="Workspace Capabilities" description="Select optional modules to provision.">
+              <lui-settings-item icon="activity" label="Real-time Telemetry" description="Stream metrics and latency alerts.">
+                <lui-switch id="wiz-telemetry" checked></lui-switch>
+              </lui-settings-item>
+              <lui-settings-item icon="shield" label="Strict Audit Trail" description="Record immutable operator events.">
+                <lui-switch id="wiz-audit" checked></lui-switch>
+              </lui-settings-item>
+            </lui-settings-section>
+          </lui-stack>
+        </div>
+
+        <div class="step-pane" data-step="2">
+          <lui-stack gap="4" align="center">
+            <lui-progress-ring id="wiz-ring" value="100" size="64" tone="success" show-value label="Setup readiness"></lui-progress-ring>
+            <lui-text weight="semibold" id="wiz-summary-title">Ready to create project</lui-text>
+            <lui-text size="sm" tone="muted" id="wiz-summary-desc"></lui-text>
+          </lui-stack>
+        </div>
+      </lui-wizard>
+
+      <lui-toast id="wiz-toast"></lui-toast>
+    </lui-page-layout>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      const wizard = document.getElementById('setup-wizard');
+      const nameInput = document.getElementById('wiz-name');
+      const regionSelect = document.getElementById('wiz-region');
+      const toast = document.getElementById('wiz-toast');
+
+      wizard.steps = [
+        { id: 'basics', label: 'Basics', description: 'Name & region' },
+        { id: 'modules', label: 'Capabilities', description: 'Optional modules' },
+        { id: 'review', label: 'Review', description: 'Confirm & launch' },
+      ];
+      regionSelect.options = [
+        { value: 'eu-west', label: 'EU-West (Frankfurt)' },
+        { value: 'us-east', label: 'US-East (Virginia)' },
+        { value: 'ap-south', label: 'AP-South (Singapore)' },
+      ];
+
+      function syncStepUI() {
+        const cur = wizard.current;
+        document.querySelectorAll('.step-pane').forEach((el) => {
+          el.setAttribute('data-active', Number(el.dataset.step) === cur ? 'true' : 'false');
+        });
+        wizard.nextDisabled = cur === 0 && !(nameInput.value || '').trim();
+        if (cur === 2) {
+          const name = (nameInput.value || '').trim() || 'Untitled Project';
+          const region = regionSelect.value || 'eu-west';
+          document.getElementById('wiz-summary-title').textContent = `Ready to launch "${name}"`;
+          document.getElementById('wiz-summary-desc').textContent = `Region: ${region} · Telemetry: ${document.getElementById('wiz-telemetry').checked ? 'On' : 'Off'}`;
+        }
+      }
+
+      nameInput.addEventListener('lui-input', syncStepUI);
+      wizard.addEventListener('lui-step-change', syncStepUI);
+      wizard.addEventListener('lui-cancel', () => {
+        nameInput.value = '';
+        wizard.current = 0;
+        syncStepUI();
+      });
+      wizard.addEventListener('lui-finish', () => {
+        toast.heading = 'Project created';
+        toast.textContent = `"${(nameInput.value || '').trim()}" is ready in ${regionSelect.value}.`;
+        toast.tone = 'success';
+        toast.open = true;
+      });
+
+      syncStepUI();
+    </script>
+  </body>
+</html>

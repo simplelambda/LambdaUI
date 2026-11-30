@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic HTML Form — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+    <style>
+      .form-stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--lui-space-4);
+        max-width: 28rem;
+      }
+      .field-row {
+        display: flex;
+        flex-direction: column;
+        gap: var(--lui-space-1-5);
+      }
+      .field-label {
+        font-size: var(--lui-text-sm);
+        font-weight: var(--lui-font-weight-medium);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Basic HTML Form Composition</h1>
+            <p>Demonstrates native <code>FormData</code>, constraint validation, form reset, and <code>&lt;fieldset disabled&gt;</code> using Form-Associated Custom Elements.</p>
+          </div>
+
+          <section class="demo-section">
+            <div class="demo-canvas">
+              <form id="demo-form" class="form-stack">
+                <fieldset id="demo-fieldset" style="border: 0; padding: 0; margin: 0; display: contents">
+                  <div class="field-row">
+                    <label class="field-label" for="f-name">Project name</label>
+                    <lui-input
+                      id="f-name"
+                      name="project"
+                      default-value="LambdaUI"
+                      placeholder="Enter project name…"
+                      required
+                      clearable
+                    ></lui-input>
+                  </div>
+                  <div class="field-row">
+                    <label class="field-label" for="f-role">Environment</label>
+                    <lui-select id="f-role" name="env" value="prod" required>
+                      <option value="dev">Development</option>
+                      <option value="staging">Staging</option>
+                      <option value="prod">Production</option>
+                    </lui-select>
+                  </div>
+                  <lui-checkbox name="terms" value="accepted" required>
+                    I agree to the deployment checklist
+                  </lui-checkbox>
+                </fieldset>
+                <div class="demo-row">
+                  <lui-button type="submit">Submit form</lui-button>
+                  <lui-button type="reset" variant="outline" tone="neutral">Reset</lui-button>
+                  <lui-button id="toggle-fs" variant="ghost" tone="neutral">Toggle fieldset disabled</lui-button>
+                </div>
+              </form>
+              <pre id="form-log" class="event-log" aria-live="polite">Submit or reset the form to inspect FormData…</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/index.ts';
+
+      const form = document.getElementById('demo-form');
+      const fs = document.getElementById('demo-fieldset');
+      const toggleFs = document.getElementById('toggle-fs');
+      const log = document.getElementById('form-log');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        appendEventLog(log, 'submit', data);
+      });
+      form.addEventListener('reset', () => {
+        appendEventLog(log, 'reset');
+      });
+      toggleFs.addEventListener('click', () => {
+        fs.disabled = !fs.disabled;
+        appendEventLog(log, 'fieldset.disabled', { disabled: fs.disabled });
+      });
+    </script>
+  </body>
+</html>

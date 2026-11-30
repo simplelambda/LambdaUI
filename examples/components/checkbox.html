@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkbox — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Checkbox (<code>&lt;lui-checkbox&gt;</code>)</h1>
+            <p>Form-associated boolean and indeterminate checkbox with unified label hit target.</p>
+          </div>
+
+          <section class="demo-section">
+            <h2>States & Sizes</h2>
+            <div class="demo-canvas">
+              <div class="demo-row">
+                <lui-checkbox id="cb-live">Accept terms</lui-checkbox>
+                <lui-checkbox checked>Checked</lui-checkbox>
+                <lui-checkbox indeterminate>Indeterminate</lui-checkbox>
+                <lui-checkbox disabled>Disabled</lui-checkbox>
+                <lui-checkbox checked disabled>Checked & disabled</lui-checkbox>
+                <lui-checkbox invalid>Invalid</lui-checkbox>
+              </div>
+              <div class="demo-row">
+                <lui-checkbox size="sm" checked>Small</lui-checkbox>
+                <lui-checkbox size="md" checked>Medium</lui-checkbox>
+                <lui-checkbox size="lg" checked>Large</lui-checkbox>
+              </div>
+              <div class="demo-narrow">
+                <lui-checkbox>
+                  Checkbox with a multi-line label that wraps gracefully while keeping the box aligned to the first line
+                </lui-checkbox>
+              </div>
+              <pre id="cb-log" class="event-log" aria-live="polite">Toggle the first checkbox…</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/components/checkbox/index.ts';
+
+      const cb = document.getElementById('cb-live');
+      const log = document.getElementById('cb-log');
+      cb.addEventListener('lui-change', (e) => appendEventLog(log, 'lui-change', e.detail));
+    </script>
+  </body>
+</html>

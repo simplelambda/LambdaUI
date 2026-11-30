@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authentication — LambdaUI Page Template</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+  </head>
+  <body class="tpl-centered">
+    <div style="width: min(26rem, 100%)">
+      <lui-card elevated>
+        <lui-stack slot="header" gap="1">
+          <lui-heading level="1" size="xl">Account access</lui-heading>
+          <lui-text size="xs" tone="secondary">Presentation-only authentication flows emitting form events.</lui-text>
+        </lui-stack>
+
+        <lui-tabs value="signin" label="Authentication mode">
+          <lui-tab-panel value="signin" label="Sign in">
+            <form id="signin-form">
+              <lui-stack gap="3">
+                <lui-form-field label="Email" required>
+                  <lui-input name="email" type="email" placeholder="you@example.com" required></lui-input>
+                </lui-form-field>
+                <lui-form-field label="Password" required>
+                  <lui-password-input name="password" placeholder="Enter password…" required></lui-password-input>
+                </lui-form-field>
+                <lui-checkbox name="remember">Keep me signed in</lui-checkbox>
+                <lui-button type="submit" full-width>Sign in</lui-button>
+              </lui-stack>
+            </form>
+          </lui-tab-panel>
+
+          <lui-tab-panel value="register" label="Register">
+            <lui-stack gap="3">
+              <lui-form-field label="Full name" required>
+                <lui-input placeholder="Ada Lovelace" required></lui-input>
+              </lui-form-field>
+              <lui-form-field label="Work email" required>
+                <lui-input type="email" placeholder="ada@example.com" required></lui-input>
+              </lui-form-field>
+              <lui-form-field label="Password" required>
+                <lui-password-input placeholder="Create a password…" required></lui-password-input>
+              </lui-form-field>
+              <lui-button full-width>Create account</lui-button>
+            </lui-stack>
+          </lui-tab-panel>
+
+          <lui-tab-panel value="recover" label="Recover">
+            <lui-stack gap="3">
+              <lui-text size="sm" tone="secondary">Enter your email address to receive a password reset link.</lui-text>
+              <lui-form-field label="Email" required>
+                <lui-input type="email" placeholder="you@example.com" required></lui-input>
+              </lui-form-field>
+              <lui-button full-width>Send reset link</lui-button>
+            </lui-stack>
+          </lui-tab-panel>
+        </lui-tabs>
+
+        <lui-alert slot="footer" id="auth-msg" tone="info" hidden></lui-alert>
+      </lui-card>
+    </div>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      const form = document.getElementById('signin-form');
+      const msg = document.getElementById('auth-msg');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        msg.hidden = false;
+        msg.tone = 'success';
+        msg.textContent = `Form submitted for ${data.email || 'user'} (no backend connected).`;
+      });
+    </script>
+  </body>
+</html>

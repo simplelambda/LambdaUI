@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search — LambdaUI Page Template</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+  </head>
+  <body class="tpl-page-pad">
+    <lui-page-layout max-width="lg">
+      <lui-page-header
+        slot="header"
+        heading="Search Catalog"
+        description="Filter, sort, and switch between card and list presentations."
+      ></lui-page-header>
+
+      <lui-toolbar label="Search filters">
+        <lui-search-input id="sq" style="width: 18rem" size="sm" placeholder="Search packages or guides…"></lui-search-input>
+        <lui-select id="scat" style="width: 11rem" size="sm" label="Category" value="all">
+          <option value="all">All categories</option>
+          <option value="component">Components</option>
+          <option value="layout">Layouts</option>
+          <option value="guide">Guides</option>
+        </lui-select>
+        <lui-segmented-control id="view-mode" slot="end" size="sm" label="Result layout"></lui-segmented-control>
+      </lui-toolbar>
+
+      <lui-text size="xs" tone="muted" id="s-count"></lui-text>
+      <div id="s-results"></div>
+      <lui-pagination page="1" total-pages="3"></lui-pagination>
+    </lui-page-layout>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      const items = [
+        { id: 1, title: 'DataTable', category: 'component', summary: 'Sortable, selectable semantic data table.' },
+        { id: 2, title: 'AppShell', category: 'layout', summary: 'Responsive application frame with overlay sidebar.' },
+        { id: 3, title: 'SplitPane', category: 'layout', summary: 'Keyboard and pointer resizable dual-pane layout.' },
+        { id: 4, title: 'Design Tokens', category: 'guide', summary: 'Four-layer OKLCH token and contrast system.' },
+        { id: 5, title: 'CycleButton', category: 'component', summary: 'Multi-state icon button cycling arbitrary options.' },
+      ];
+
+      const viewCtrl = document.getElementById('view-mode');
+      viewCtrl.options = [
+        { value: 'cards', label: 'Cards' },
+        { value: 'list', label: 'List' },
+      ];
+      viewCtrl.value = 'cards';
+
+      const sq = document.getElementById('sq');
+      const scat = document.getElementById('scat');
+      const host = document.getElementById('s-results');
+
+      const render = () => {
+        const q = (sq.value || '').trim().toLowerCase();
+        const cat = scat.value;
+        const filtered = items.filter(
+          (i) => (!q || i.title.toLowerCase().includes(q) || i.summary.toLowerCase().includes(q)) && (cat === 'all' || i.category === cat),
+        );
+        document.getElementById('s-count').textContent = `${filtered.length} result(s)`;
+        if (filtered.length === 0) {
+          host.innerHTML = `<lui-empty-state icon="search" heading="No matching results" description="Try broadening your search query or resetting the category filter."></lui-empty-state>`;
+          return;
+        }
+        if (viewCtrl.value === 'cards') {
+          host.innerHTML = `<lui-grid columns="auto" min-item-width="15rem" gap="4">${filtered
+            .map(
+              (i) => `<lui-card><lui-stack direction="row" justify="between" align="center" slot="header"><lui-text weight="semibold">${i.title}</lui-text><lui-badge size="sm">${i.category}</lui-badge></lui-stack><lui-text size="sm" tone="secondary">${i.summary}</lui-text></lui-card>`,
+            )
+            .join('')}</lui-grid>`;
+        } else {
+          host.innerHTML = `<lui-stack gap="2">${filtered
+            .map(
+              (i) => `<lui-surface padding="sm"><lui-stack direction="row" justify="between" align="center"><lui-stack gap="1"><lui-text weight="semibold" size="sm">${i.title}</lui-text><lui-text size="xs" tone="secondary">${i.summary}</lui-text></lui-stack><lui-badge size="sm">${i.category}</lui-badge></lui-stack></lui-surface>`,
+            )
+            .join('')}</lui-stack>`;
+        }
+      };
+
+      render();
+      sq.addEventListener('lui-input', render);
+      scat.addEventListener('lui-change', render);
+      viewCtrl.addEventListener('lui-change', render);
+    </script>
+  </body>
+</html>

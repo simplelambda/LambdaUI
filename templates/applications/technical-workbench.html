@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technical Workbench — LambdaUI Model App</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+    <style>
+      .wb-view {
+        display: none;
+        height: 100%;
+      }
+      .wb-view[data-active='true'] {
+        display: block;
+      }
+      .wb-workspace-height {
+        height: calc(100vh - 6.5rem);
+        min-height: 28rem;
+      }
+      .wb-pane {
+        padding: var(--lui-space-4, 1rem);
+        height: 100%;
+        overflow: auto;
+      }
+      .wb-page-pad {
+        padding: var(--lui-space-6, 1.5rem);
+      }
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: var(--lui-space-2, 0.5rem);
+        font-weight: 600;
+        color: var(--lui-text-primary);
+      }
+      .mobile-menu-btn {
+        display: none;
+      }
+      .console-out {
+        margin: 0;
+        padding: var(--lui-space-4, 1rem);
+        border-radius: var(--lui-radius-md, 0.5rem);
+        background: var(--lui-surface-subtle);
+        border: 1px solid var(--lui-border-subtle);
+        font-family: var(--lui-font-mono, monospace);
+        font-size: var(--lui-text-xs, 0.75rem);
+        color: var(--lui-text-primary);
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+      .prop-list {
+        display: grid;
+        gap: var(--lui-space-2, 0.5rem);
+        margin: 0;
+      }
+      .prop-row {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--lui-space-2, 0.5rem);
+        font-size: var(--lui-text-sm, 0.875rem);
+      }
+      .prop-row dt { color: var(--lui-text-muted); }
+      .prop-row dd { margin: 0; font-weight: 500; color: var(--lui-text-primary); }
+      @media (max-width: 48rem) {
+        .mobile-menu-btn {
+          display: inline-flex;
+        }
+      }
+    </style>
+  </head>
+  <body class="tpl-viewport">
+    <lui-app-shell id="wb-shell" padding="none">
+      <!-- Persistent Header -->
+      <lui-toolbar slot="header" label="Workbench toolbar">
+        <lui-icon-button
+          id="wb-mobile-btn"
+          class="mobile-menu-btn"
+          icon="menu"
+          label="Toggle navigation"
+          variant="ghost"
+          size="sm"
+        ></lui-icon-button>
+        <lui-combobox id="wb-target" placeholder="Select runtime target..." style="width: 16rem;"></lui-combobox>
+        <lui-button slot="end" id="wb-run-btn" size="sm" variant="solid">Run Diagnostics</lui-button>
+        <lui-button slot="end" id="wb-theme-btn" size="sm" variant="ghost" tone="neutral">Dark mode</lui-button>
+      </lui-toolbar>
+
+      <!-- Persistent Sidebar -->
+      <lui-sidebar id="wb-sidebar" slot="sidebar" value="workspace" collapsible resizable label="Workbench navigation">
+        <div slot="header" class="brand-lockup">
+          <lui-badge tone="info" size="sm">WB</lui-badge>
+          <span>Workbench</span>
+        </div>
+        <lui-badge slot="header-compact" tone="info" size="sm">WB</lui-badge>
+        <lui-sidebar-group heading="Tools">
+          <lui-sidebar-item value="workspace" icon="code" selected>Workspace</lui-sidebar-item>
+          <lui-sidebar-item value="monitoring" icon="activity">Monitoring</lui-sidebar-item>
+          <lui-sidebar-item value="settings" icon="settings">Configuration</lui-sidebar-item>
+        </lui-sidebar-group>
+      </lui-sidebar>
+
+      <!-- VIEW: Workspace (SplitPane Editor + Inspector) -->
+      <section class="wb-view" id="wb-view-workspace" data-view="workspace" data-active="true">
+        <lui-split-pane class="wb-workspace-height" ratio="64" min="35" max="80">
+          <div slot="start" class="wb-pane">
+            <lui-tabs id="wb-editor-tabs" value="source" label="Workspace panels">
+              <lui-tab-panel value="source" label="pipeline.json">
+                <lui-stack gap="3">
+                  <lui-textarea
+                    id="wb-source"
+                    rows="12"
+                    value='{
+  "pipeline": "telemetry-ingest",
+  "region": "eu-west-1",
+  "concurrency": 16,
+  "retryPolicy": { "maxAttempts": 3, "backoffMs": 250 }
+}'
+                  ></lui-textarea>
+                </lui-stack>
+              </lui-tab-panel>
+              <lui-tab-panel value="console" label="Console">
+                <pre id="wb-console" class="console-out">[10:41:02] Connected to eu-west-1 runtime
+[10:41:03] Loaded pipeline telemetry-ingest (16 workers)
+[10:41:05] Health probe OK (18ms)</pre>
+              </lui-tab-panel>
+              <lui-tab-panel value="diagnostics" label="Diagnostics">
+                <lui-data-table id="wb-diag-table" caption="Diagnostics"></lui-data-table>
+              </lui-tab-panel>
+            </lui-tabs>
+          </div>
+
+          <div slot="end" class="wb-pane">
+            <lui-stack gap="4">
+              <lui-text weight="semibold">Inspector</lui-text>
+              <lui-collapsible heading="Runtime Properties" open>
+                <dl id="wb-props" class="prop-list"></dl>
+              </lui-collapsible>
+              <lui-collapsible heading="Execution Flags" open>
+                <lui-stack gap="3">
+                  <lui-switch id="flag-trace" checked>Enable distributed tracing</lui-switch>
+                  <lui-switch id="flag-strict">Strict schema validation</lui-switch>
+                  <lui-switch id="flag-cache" checked>Warm edge cache</lui-switch>
+                </lui-stack>
+              </lui-collapsible>
+            </lui-stack>
+          </div>
+        </lui-split-pane>
+      </section>
+
+      <!-- VIEW: Monitoring -->
+      <section class="wb-view" id="wb-view-monitoring" data-view="monitoring">
+        <div class="wb-page-pad">
+          <lui-page-layout max-width="xl">
+            <lui-page-header
+              slot="header"
+              heading="Cluster Monitoring"
+              description="Real-time throughput, worker latency, and node capacity."
+            ></lui-page-header>
+
+            <lui-grid columns="auto" min-item-width="13rem" gap="4">
+              <lui-metric-card label="Events / sec" value="9,420" delta="+5.1%" tone="success"></lui-metric-card>
+              <lui-metric-card label="Worker CPU" value="44%" delta="-3%" tone="info"></lui-metric-card>
+              <lui-metric-card label="Queue Depth" value="12" delta="Stable" tone="neutral"></lui-metric-card>
+              <lui-metric-card label="Dropped Packets" value="0" delta="0%" tone="success"></lui-metric-card>
+            </lui-grid>
+
+            <lui-grid columns="2" gap="4">
+              <lui-card>
+                <lui-text slot="header" weight="semibold">CPU Utilization (%)</lui-text>
+                <lui-chart id="wb-chart-line" type="line" label="CPU utilization"></lui-chart>
+              </lui-card>
+              <lui-card>
+                <lui-text slot="header" weight="semibold">Worker Latency (ms)</lui-text>
+                <lui-chart id="wb-chart-bar" type="bar" label="Worker latency"></lui-chart>
+              </lui-card>
+            </lui-grid>
+          </lui-page-layout>
+        </div>
+      </section>
+
+      <!-- VIEW: Configuration -->
+      <section class="wb-view" id="wb-view-settings" data-view="settings">
+        <div class="wb-page-pad">
+          <lui-page-layout max-width="md">
+            <lui-page-header
+              slot="header"
+              heading="Workbench Configuration"
+              description="Tune concurrency limits, UI density, and telemetry verbosity."
+            >
+              <lui-button slot="actions" size="sm" variant="solid" id="wb-save-cfg">Apply</lui-button>
+            </lui-page-header>
+            <lui-card>
+              <lui-stack gap="4">
+                <lui-form-field label="Concurrency Limit">
+                  <lui-slider id="wb-concurrency" min="4" max="64" step="4" value="16"></lui-slider>
+                </lui-form-field>
+                <lui-form-field label="Density">
+                  <lui-segmented-control id="wb-density" label="UI Density"></lui-segmented-control>
+                </lui-form-field>
+              </lui-stack>
+            </lui-card>
+          </lui-page-layout>
+        </div>
+      </section>
+
+      <!-- Persistent Status Bar -->
+      <lui-status-bar slot="footer" aria-label="Workbench status">
+        <lui-badge tone="success" size="sm">Connected</lui-badge>
+        <lui-text id="wb-status-target" size="xs" tone="muted">Target: eu-west-1</lui-text>
+        <lui-text id="wb-status-view" slot="end" size="xs" tone="muted">View: Workspace</lui-text>
+      </lui-status-bar>
+    </lui-app-shell>
+
+    <lui-toast id="wb-toast"></lui-toast>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      const shell = document.getElementById('wb-shell');
+      const sidebar = document.getElementById('wb-sidebar');
+      const targetCombo = document.getElementById('wb-target');
+      const toast = document.getElementById('wb-toast');
+      const densityCtrl = document.getElementById('wb-density');
+
+      targetCombo.options = [
+        { value: 'eu-west-1', label: 'eu-west-1 (Production)' },
+        { value: 'us-east-1', label: 'us-east-1 (Staging)' },
+        { value: 'local-dev', label: 'local-dev (Sandbox)' },
+      ];
+      targetCombo.value = 'eu-west-1';
+
+      densityCtrl.options = [
+        { value: 'compact', label: 'Compact' },
+        { value: 'comfortable', label: 'Comfortable' },
+        { value: 'spacious', label: 'Spacious' },
+      ];
+      densityCtrl.value = document.documentElement.getAttribute('data-lui-density') || 'comfortable';
+
+      document.getElementById('wb-props').innerHTML = [
+        ['Pipeline', 'telemetry-ingest'],
+        ['Runtime', 'Worker v4.2'],
+        ['Region', 'eu-west-1'],
+        ['Workers', '16 active'],
+      ]
+        .map(([k, v]) => `<div class="prop-row"><dt>${k}</dt><dd>${v}</dd></div>`)
+        .join('');
+
+      const diagTable = document.getElementById('wb-diag-table');
+      diagTable.columns = [
+        { key: 'severity', label: 'Level', sortable: true },
+        { key: 'code', label: 'Code', sortable: true },
+        { key: 'message', label: 'Message' },
+      ];
+      diagTable.rows = [
+        { id: '1', severity: 'Info', code: 'CFG-001', message: 'Schema validated without warnings.' },
+        { id: '2', severity: 'Warning', code: 'NET-014', message: 'Retry backoff below 500ms recommended threshold.' },
+      ];
+
+      document.getElementById('wb-chart-line').data = [
+        { label: '10:00', value: 38 },
+        { label: '10:10', value: 42 },
+        { label: '10:20', value: 51 },
+        { label: '10:30', value: 46 },
+        { label: '10:40', value: 44 },
+      ];
+      document.getElementById('wb-chart-bar').data = [
+        { label: 'W1', value: 18 },
+        { label: 'W2', value: 24 },
+        { label: 'W3', value: 15 },
+        { label: 'W4', value: 29 },
+        { label: 'W5', value: 21 },
+      ];
+
+      function switchView(view) {
+        document.querySelectorAll('.wb-view').forEach((el) => {
+          el.setAttribute('data-active', el.dataset.view === view ? 'true' : 'false');
+        });
+        sidebar.value = view;
+        document.getElementById('wb-status-view').textContent = `View: ${view[0].toUpperCase()}${view.slice(1)}`;
+        shell.sidebarOpen = false;
+      }
+
+      sidebar.addEventListener('lui-change', (e) => {
+        if (e.detail?.value) switchView(e.detail.value);
+      });
+      document.getElementById('wb-mobile-btn').addEventListener('click', () => {
+        shell.sidebarOpen = !shell.sidebarOpen;
+      });
+      shell.addEventListener('lui-sidebar-close', () => {
+        shell.sidebarOpen = false;
+      });
+
+      targetCombo.addEventListener('lui-change', (e) => {
+        document.getElementById('wb-status-target').textContent = `Target: ${e.detail.value || 'eu-west-1'}`;
+      });
+
+      document.getElementById('wb-run-btn').addEventListener('click', () => {
+        const consoleEl = document.getElementById('wb-console');
+        const ts = new Date().toISOString().slice(11, 19);
+        consoleEl.textContent = `${consoleEl.textContent}\n[${ts}] Diagnostics completed on ${targetCombo.value || 'eu-west-1'}: 0 errors`;
+        toast.heading = 'Diagnostics passed';
+        toast.textContent = `Target ${targetCombo.value || 'eu-west-1'} reported 0 errors.`;
+        toast.tone = 'success';
+        toast.open = true;
+      });
+
+      const themeBtn = document.getElementById('wb-theme-btn');
+      const syncTheme = () => {
+        const isDark = document.documentElement.getAttribute('data-lui-theme') === 'dark';
+        themeBtn.textContent = isDark ? 'Light mode' : 'Dark mode';
+      };
+      syncTheme();
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-lui-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-lui-theme', next);
+        syncTheme();
+      });
+
+      densityCtrl.addEventListener('lui-change', (e) => {
+        document.documentElement.setAttribute('data-lui-density', e.detail.value);
+      });
+      document.getElementById('wb-save-cfg').addEventListener('click', () => {
+        toast.heading = 'Configuration applied';
+        toast.textContent = `Concurrency set to ${document.getElementById('wb-concurrency').value} workers.`;
+        toast.tone = 'info';
+        toast.open = true;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — LambdaUI Page Template</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+  </head>
+  <body class="tpl-page-pad">
+    <lui-page-layout max-width="lg">
+      <lui-page-header
+        slot="header"
+        heading="Settings"
+        description="Configure workspace identity, notifications, and visual preferences."
+      >
+        <lui-button slot="actions" size="sm" id="save-settings">Save changes</lui-button>
+      </lui-page-header>
+
+      <lui-master-detail master-width="15rem">
+        <lui-stack slot="master" gap="1">
+          <lui-sidebar-item value="general" icon="settings" selected>General</lui-sidebar-item>
+          <lui-sidebar-item value="notifications" icon="bell">Notifications</lui-sidebar-item>
+          <lui-sidebar-item value="appearance" icon="sun">Appearance</lui-sidebar-item>
+        </lui-stack>
+
+        <lui-stack slot="detail" gap="5">
+          <lui-stack gap="3">
+            <lui-heading level="2" size="lg">Workspace</lui-heading>
+            <lui-form-field label="Workspace name" description="Shown in headers and exports.">
+              <lui-input value="Acme Platform"></lui-input>
+            </lui-form-field>
+            <lui-form-field label="Default region">
+              <lui-select value="eu-west">
+                <option value="eu-west">Europe (West)</option>
+                <option value="us-east">US (East)</option>
+              </lui-select>
+            </lui-form-field>
+          </lui-stack>
+
+          <lui-divider></lui-divider>
+
+          <lui-stack gap="3">
+            <lui-heading level="2" size="lg">Notifications &amp; Appearance</lui-heading>
+            <lui-switch checked>Send deployment failure alerts</lui-switch>
+            <lui-switch>Weekly utilization digest</lui-switch>
+            <lui-grid columns="2" gap="4">
+              <lui-form-field label="Preview theme">
+                <lui-select id="pref-theme" value="light">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                  <option value="oled">OLED</option>
+                  <option value="custom">Custom (Warm Slate)</option>
+                </lui-select>
+              </lui-form-field>
+              <lui-form-field label="Preview density">
+                <lui-select id="pref-density" value="comfortable">
+                  <option value="compact">Compact</option>
+                  <option value="comfortable">Comfortable</option>
+                  <option value="spacious">Spacious</option>
+                </lui-select>
+              </lui-form-field>
+            </lui-grid>
+          </lui-stack>
+        </lui-stack>
+      </lui-master-detail>
+
+      <lui-toast id="set-toast" tone="success" heading="Saved">Settings updated.</lui-toast>
+    </lui-page-layout>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      document.getElementById('pref-theme').addEventListener('lui-change', (e) => {
+        document.documentElement.setAttribute('data-lui-theme', e.detail.value);
+      });
+      document.getElementById('pref-density').addEventListener('lui-change', (e) => {
+        document.documentElement.setAttribute('data-lui-density', e.detail.value);
+      });
+      document.getElementById('save-settings').addEventListener('click', () => {
+        document.getElementById('set-toast').open = true;
+      });
+    </script>
+  </body>
+</html>

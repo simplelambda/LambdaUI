@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout Primitives — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Components"></nav>
+      <main class="gallery-main">
+        <div id="gallery-toolbar" class="gallery-toolbar"></div>
+        <div class="gallery-content">
+          <div class="gallery-page-header">
+            <h1>Layout Primitives</h1>
+            <p>
+              Composable structural primitives: <code>lui-surface</code>, <code>lui-stack</code>,
+              <code>lui-grid</code>, <code>lui-spacer</code>, <code>lui-card</code>, and
+              <code>lui-button-group</code>.
+            </p>
+          </div>
+
+          <section class="gallery-section">
+            <h2>Surface &amp; Card</h2>
+            <lui-grid columns="3" gap="4">
+              <lui-surface variant="subtle" padding="md">
+                <lui-text weight="semibold">Subtle Surface</lui-text>
+                <lui-text size="sm" tone="muted">Bordered container with subtle background.</lui-text>
+              </lui-surface>
+              <lui-surface variant="elevated" padding="md">
+                <lui-text weight="semibold">Elevated Surface</lui-text>
+                <lui-text size="sm" tone="muted">Subtle elevation for interactive regions.</lui-text>
+              </lui-surface>
+              <lui-card>
+                <lui-text slot="header" weight="semibold">Card Header</lui-text>
+                <lui-text size="sm">Structured card with header, body, and footer slots.</lui-text>
+                <lui-button slot="footer" size="sm" variant="outline" tone="neutral">Action</lui-button>
+              </lui-card>
+            </lui-grid>
+          </section>
+
+          <section class="gallery-section">
+            <h2>Stack, Spacer &amp; ButtonGroup</h2>
+            <lui-surface padding="md">
+              <lui-stack direction="row" align="center" gap="3">
+                <lui-text weight="semibold">Toolbar Row</lui-text>
+                <lui-spacer></lui-spacer>
+                <lui-button-group>
+                  <lui-button size="sm" variant="outline" tone="neutral">Day</lui-button>
+                  <lui-button size="sm" variant="outline" tone="neutral">Week</lui-button>
+                  <lui-button size="sm" variant="outline" tone="neutral">Month</lui-button>
+                </lui-button-group>
+              </lui-stack>
+            </lui-surface>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script type="module">
+      import '../../src/index.ts';
+      import '../shared/gallery.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SplitPane, MasterDetail &amp; Specialized Inputs — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>SplitPane, MasterDetail &amp; Specialized Inputs</h1>
+            <p>Resizable <code>&lt;lui-split-pane&gt;</code>, container-query <code>&lt;lui-master-detail&gt;</code>, <code>&lt;lui-form-field&gt;</code>, <code>&lt;lui-password-input&gt;</code>, <code>&lt;lui-number-input&gt;</code>, <code>&lt;lui-segmented-control&gt;</code>, <code>&lt;lui-slider&gt;</code>, and <code>&lt;lui-pagination&gt;</code>.</p>
+          </div>
+
+          <section class="demo-section">
+            <h2>Resizable SplitPane (Pointer &amp; Keyboard)</h2>
+            <div style="height: 14rem">
+              <lui-split-pane id="demo-split" ratio="38" min="20" max="80">
+                <div slot="start" style="padding: var(--lui-space-4)">
+                  <lui-text weight="semibold">Explorer</lui-text>
+                  <lui-text size="sm" tone="secondary">Drag the divider or focus it and press ArrowLeft / ArrowRight.</lui-text>
+                </div>
+                <div slot="end" style="padding: var(--lui-space-4)">
+                  <lui-text weight="semibold">Inspector</lui-text>
+                  <lui-text size="sm" tone="secondary" id="split-ratio">Current ratio: 38%</lui-text>
+                </div>
+              </lui-split-pane>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <h2>MasterDetail &amp; Specialized Controls</h2>
+            <lui-master-detail master-width="18rem">
+              <lui-stack slot="master" gap="3">
+                <lui-search-input placeholder="Filter settings…"></lui-search-input>
+                <lui-segmented-control id="demo-seg" label="Density mode"></lui-segmented-control>
+                <lui-pagination page="2" total-pages="5"></lui-pagination>
+              </lui-stack>
+              <lui-stack slot="detail" gap="4">
+                <lui-form-field label="API Secret" description="Click the eye icon to verify your key.">
+                  <lui-password-input value="sk-demo-12345" label="API Secret"></lui-password-input>
+                </lui-form-field>
+                <lui-grid columns="2" gap="4">
+                  <lui-form-field label="Worker concurrency">
+                    <lui-number-input value="4" min="1" max="16" label="Worker concurrency"></lui-number-input>
+                  </lui-form-field>
+                  <lui-form-field label="Timeout (seconds)">
+                    <lui-slider value="30" min="5" max="120" label="Timeout"></lui-slider>
+                  </lui-form-field>
+                </lui-grid>
+              </lui-stack>
+            </lui-master-detail>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/index.ts';
+
+      const split = document.getElementById('demo-split');
+      const ratioText = document.getElementById('split-ratio');
+      split.addEventListener('lui-resize', (e) => {
+        ratioText.textContent = `Current ratio: ${e.detail.ratio}%`;
+      });
+
+      const seg = document.getElementById('demo-seg');
+      seg.options = [
+        { value: 'day', label: 'Day' },
+        { value: 'week', label: 'Week' },
+        { value: 'month', label: 'Month' },
+      ];
+      seg.value = 'week';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>External Component Example — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>External Component (<code>&lt;acme-status-card&gt;</code>)</h1>
+            <p>Demonstrates building a third-party contract-compliant component using LambdaUI tokens and primitives without modifying LambdaUI's core.</p>
+          </div>
+          <section class="demo-section">
+            <div class="demo-grid">
+              <acme-status-card heading="API Gateway" status="Operational" tone="success">
+                All regions responding within normal latency thresholds.
+              </acme-status-card>
+              <acme-status-card heading="Worker Queue" status="Degraded" tone="warning">
+                Elevated queue depth in EU-West. Autoscaling in progress.
+              </acme-status-card>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import './acme-status-card.ts';
+    </script>
+  </body>
+</html>

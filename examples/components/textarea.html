@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Textarea — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Textarea (<code>&lt;lui-textarea&gt;</code>)</h1>
+            <p>Form-associated multi-line text input supporting resize modes, readonly, invalid, and disabled states.</p>
+          </div>
+          <section class="demo-section">
+            <h2>States</h2>
+            <div class="demo-canvas">
+              <div class="demo-grid">
+                <lui-textarea id="ta-live" label="Notes" placeholder="Write release notes…" rows="3"></lui-textarea>
+                <lui-textarea label="Readonly" value="Read-only summary text." readonly rows="3"></lui-textarea>
+                <lui-textarea label="Invalid" value="Too short" invalid rows="3"></lui-textarea>
+                <lui-textarea label="Disabled" value="Cannot edit" disabled rows="3"></lui-textarea>
+              </div>
+              <pre id="ta-log" class="event-log" aria-live="polite">Type in the first textarea…</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/components/textarea/index.ts';
+      const ta = document.getElementById('ta-live');
+      const log = document.getElementById('ta-log');
+      ta.addEventListener('lui-input', (e) => appendEventLog(log, 'lui-input', e.detail));
+      ta.addEventListener('lui-change', (e) => appendEventLog(log, 'lui-change', e.detail));
+    </script>
+  </body>
+</html>

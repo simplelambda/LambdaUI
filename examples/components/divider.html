@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Divider — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Divider (<code>&lt;lui-divider&gt;</code>)</h1>
+            <p>Semantic horizontal and vertical separator.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Horizontal & Vertical</h2>
+            <div class="demo-canvas">
+              <lui-text>Section A</lui-text>
+              <lui-divider></lui-divider>
+              <lui-text>Section B</lui-text>
+              <div class="demo-row" style="height: 2rem">
+                <lui-text as="span">Left</lui-text>
+                <lui-divider orientation="vertical"></lui-divider>
+                <lui-text as="span">Middle</lui-text>
+                <lui-divider orientation="vertical"></lui-divider>
+                <lui-text as="span">Right</lui-text>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/divider/index.ts';
+      import '../../src/components/text/index.ts';
+    </script>
+  </body>
+</html>

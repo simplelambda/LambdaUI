@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foundations: Themes, Colors & Density — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Foundations: Themes, Colors & Density</h1>
+            <p>
+              OKLCH semantic tokens with automated WCAG 2.2 AA foreground selection, three control
+              densities, and Atkinson Hyperlegible Next typography.
+            </p>
+          </div>
+
+          <section class="demo-section">
+            <h2>Semantic Colors</h2>
+            <div class="swatch-grid">
+              <div class="swatch">
+                <div class="swatch-color" style="background: var(--lui-accent); color: var(--lui-on-accent)">on-accent</div>
+                <div class="swatch-meta">--lui-accent</div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: var(--lui-success); color: var(--lui-on-success)">on-success</div>
+                <div class="swatch-meta">--lui-success</div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: var(--lui-warning); color: var(--lui-on-warning)">on-warning</div>
+                <div class="swatch-meta">--lui-warning</div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: var(--lui-danger); color: var(--lui-on-danger)">on-danger</div>
+                <div class="swatch-meta">--lui-danger</div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: var(--lui-info); color: var(--lui-on-info)">on-info</div>
+                <div class="swatch-meta">--lui-info</div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: var(--lui-surface-subtle); color: var(--lui-text-primary)">surface-subtle</div>
+                <div class="swatch-meta">--lui-surface-subtle</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <h2>Density Comparison</h2>
+            <div class="demo-grid">
+              <div class="demo-canvas" data-lui-density="compact">
+                <lui-text weight="semibold" size="sm">Compact</lui-text>
+                <lui-input label="Compact input" placeholder="Compact density…"></lui-input>
+                <lui-button>Action</lui-button>
+              </div>
+              <div class="demo-canvas" data-lui-density="comfortable">
+                <lui-text weight="semibold" size="sm">Comfortable (Default)</lui-text>
+                <lui-input label="Comfortable input" placeholder="Comfortable density…"></lui-input>
+                <lui-button>Action</lui-button>
+              </div>
+              <div class="demo-canvas" data-lui-density="spacious">
+                <lui-text weight="semibold" size="sm">Spacious</lui-text>
+                <lui-input label="Spacious input" placeholder="Spacious density…"></lui-input>
+                <lui-button>Action</lui-button>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <h2>Typography Scale</h2>
+            <div class="demo-canvas">
+              <lui-text size="xl" weight="semibold">Extra Large — 20px Semibold</lui-text>
+              <lui-text size="lg" weight="medium">Large — 18px Medium</lui-text>
+              <lui-text size="base">Base — 16px Regular body copy</lui-text>
+              <lui-text size="md">Medium — 15px UI copy</lui-text>
+              <lui-text size="sm" tone="secondary">Small — 14px Secondary helper</lui-text>
+              <lui-text size="xs" tone="muted">Extra Small — 12px Caption</lui-text>
+              <lui-text size="md" tabular>Tabular numbers: 01,234.56 / 98,765.43</lui-text>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/index.ts';
+    </script>
+  </body>
+</html>

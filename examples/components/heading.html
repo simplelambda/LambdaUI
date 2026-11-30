@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heading — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Heading (<code>&lt;lui-heading&gt;</code>)</h1>
+            <p>Decouples semantic heading level (<code>level="1..6"</code>) from visual size (<code>size="sm..4xl"</code>).</p>
+          </div>
+          <section class="demo-section">
+            <h2>Scale & Semantic Independence</h2>
+            <div class="demo-canvas">
+              <lui-heading level="2" size="4xl">4XL Display Heading (h2)</lui-heading>
+              <lui-heading level="2" size="3xl">3XL Page Heading (h2)</lui-heading>
+              <lui-heading level="3" size="2xl">2XL Section Heading (h3)</lui-heading>
+              <lui-heading level="3" size="xl">XL Subsection Heading (h3)</lui-heading>
+              <lui-heading level="4" size="lg">LG Card Heading (h4)</lui-heading>
+              <lui-heading level="5" size="md">MD Compact Heading (h5)</lui-heading>
+              <div class="demo-narrow">
+                <lui-heading level="4" size="lg" truncate>Long heading that truncates cleanly inside narrow containers</lui-heading>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/heading/index.ts';
+    </script>
+  </body>
+</html>

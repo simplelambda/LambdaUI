@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radio & RadioGroup — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Radio & RadioGroup (<code>&lt;lui-radio-group&gt;</code>)</h1>
+            <p>Form-associated single-selection radio group with roving arrow-key navigation.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Vertical & Horizontal</h2>
+            <div class="demo-canvas">
+              <lui-radio-group id="rg-live" name="plan" label="Plan" value="pro">
+                <lui-radio value="free">Free</lui-radio>
+                <lui-radio value="pro">Pro</lui-radio>
+                <lui-radio value="enterprise">Enterprise</lui-radio>
+                <lui-radio value="legacy" disabled>Legacy (unavailable)</lui-radio>
+              </lui-radio-group>
+              <lui-divider></lui-divider>
+              <lui-radio-group name="align" label="Alignment" orientation="horizontal" value="center">
+                <lui-radio value="start">Start</lui-radio>
+                <lui-radio value="center">Center</lui-radio>
+                <lui-radio value="end">End</lui-radio>
+              </lui-radio-group>
+              <pre id="rg-log" class="event-log" aria-live="polite">Select a radio or use arrow keys…</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/components/radio/index.ts';
+      import '../../src/components/radio-group/index.ts';
+      import '../../src/components/divider/index.ts';
+      const rg = document.getElementById('rg-live');
+      const log = document.getElementById('rg-log');
+      rg.addEventListener('lui-change', (e) => appendEventLog(log, 'lui-change', e.detail));
+    </script>
+  </body>
+</html>

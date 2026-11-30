@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generic Manifest Inspector — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+    <style>
+      .insp-layout {
+        display: grid;
+        grid-template-columns: 15rem minmax(0, 1fr) 25rem;
+        gap: var(--lui-space-4);
+        align-items: start;
+      }
+      @media (max-width: 72rem) {
+        .insp-layout { grid-template-columns: 1fr; }
+      }
+      .insp-panel {
+        background: var(--lui-surface);
+        border: 1px solid var(--lui-border);
+        border-radius: var(--lui-radius-lg);
+        padding: var(--lui-space-4);
+      }
+      .insp-catalog {
+        max-height: 70vh;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: var(--lui-space-1);
+      }
+      .insp-cat-btn {
+        all: unset;
+        box-sizing: border-box;
+        width: 100%;
+        padding: var(--lui-space-1-5) var(--lui-space-2);
+        border-radius: var(--lui-radius-sm);
+        font-size: var(--lui-text-sm);
+        color: var(--lui-text-secondary);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        gap: var(--lui-space-2);
+      }
+      .insp-cat-btn:hover { background: var(--lui-surface-hover); color: var(--lui-text-primary); }
+      .insp-cat-btn[aria-current='true'] {
+        background: var(--lui-accent-subtle);
+        color: var(--lui-accent-text);
+        font-weight: 600;
+      }
+      .insp-stage {
+        min-height: 16rem;
+        padding: var(--lui-space-6);
+        border: 1px dashed var(--lui-border-strong);
+        border-radius: var(--lui-radius-md);
+        background: var(--lui-bg);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: var(--lui-space-4);
+      }
+      .insp-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: var(--lui-space-2);
+      }
+      .insp-field-head {
+        font-size: var(--lui-text-xs);
+        font-weight: 600;
+        color: var(--lui-text-primary);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 4px;
+      }
+      .insp-field input[type='text'],
+      .insp-field input[type='number'],
+      .insp-field select,
+      .insp-field textarea {
+        width: 100%;
+        padding: 5px 8px;
+        border: 1px solid var(--lui-border);
+        border-radius: var(--lui-radius-sm);
+        background: var(--lui-bg);
+        color: var(--lui-text-primary);
+        font: inherit;
+        font-size: var(--lui-text-xs);
+      }
+      .insp-err {
+        font-size: 11px;
+        color: var(--lui-danger-text);
+        min-height: 0;
+      }
+      .insp-nested {
+        border: 1px solid var(--lui-border-subtle);
+        border-radius: var(--lui-radius-sm);
+        padding: var(--lui-space-2);
+        margin-bottom: var(--lui-space-2);
+        background: var(--lui-surface-subtle);
+      }
+      .insp-nested-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: var(--lui-space-2);
+        font-size: var(--lui-text-xs);
+        font-weight: 600;
+      }
+      .insp-mini-btn {
+        border: 1px solid var(--lui-border);
+        background: var(--lui-surface);
+        color: var(--lui-text-primary);
+        border-radius: var(--lui-radius-xs);
+        padding: 2px 6px;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      .insp-mini-btn:hover { background: var(--lui-surface-hover); }
+      .insp-code {
+        margin: 0;
+        padding: var(--lui-space-3);
+        background: var(--lui-surface-subtle);
+        border: 1px solid var(--lui-border-subtle);
+        border-radius: var(--lui-radius-sm);
+        font-family: var(--lui-font-mono);
+        font-size: 11px;
+        max-height: 14rem;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+      .insp-group-title {
+        font-size: var(--lui-text-xs);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--lui-text-muted);
+        margin: var(--lui-space-3) 0 var(--lui-space-2);
+        border-bottom: 1px solid var(--lui-border-subtle);
+        padding-bottom: 4px;
+      }
+      .insp-ro-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: var(--lui-text-xs);
+        padding: 4px 0;
+        border-bottom: 1px solid var(--lui-border-subtle);
+      }
+      .insp-banner {
+        padding: var(--lui-space-2) var(--lui-space-3);
+        border: 1px solid var(--lui-warning-border, var(--lui-border));
+        background: var(--lui-warning-subtle, var(--lui-surface-subtle));
+        border-radius: var(--lui-radius-sm);
+        font-size: var(--lui-text-xs);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--lui-space-2);
+      }
+      .insp-banner[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Components"></nav>
+      <main class="gallery-main">
+        <div id="gallery-toolbar" class="gallery-toolbar"></div>
+        <div class="gallery-content">
+          <div class="gallery-page-header">
+            <h1>Generic Manifest-Driven Inspector</h1>
+            <p>
+              Discovers, validates, edits (including recursive JSON Schemas, named slots, and
+              declarative compositions), observes runtime state, and reconstructs any component
+              purely from its <code>custom-elements.json</code> (<code>x-lui</code>) contract.
+            </p>
+          </div>
+
+          <div class="insp-layout">
+            <!-- Left: Component Catalog -->
+            <aside class="insp-panel">
+              <div class="insp-field">
+                <div class="insp-field-head">
+                  <label for="insp-filter">Catalog (<span id="insp-count">0</span>)</label>
+                </div>
+                <input id="insp-filter" type="text" placeholder="Filter components…" />
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:var(--lui-space-3);">
+                <button id="insp-load-ext" type="button" class="insp-mini-btn" style="width:100%;padding:6px;">
+                  + Inspect External Manifest
+                </button>
+                <div id="insp-ext-status" class="insp-err"></div>
+              </div>
+              <div id="insp-catalog" class="insp-catalog" role="list"></div>
+            </aside>
+
+            <!-- Center: Live Preview, Events & Declarative Export/Reconstruct -->
+            <section class="insp-panel" style="display:flex;flex-direction:column;gap:var(--lui-space-4);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--lui-space-2);flex-wrap:wrap;">
+                <div>
+                  <strong id="insp-title">Select a component</strong>
+                  <div id="insp-desc" style="font-size:var(--lui-text-xs);color:var(--lui-text-muted);"></div>
+                </div>
+                <div style="display:flex;gap:var(--lui-space-2);">
+                  <button id="insp-reset" type="button" class="insp-mini-btn">Reset Defaults</button>
+                  <button id="insp-reconstruct" type="button" class="insp-mini-btn">Reconstruct from JSON</button>
+                </div>
+              </div>
+
+              <div id="insp-auth-banner" class="insp-banner" hidden>
+                <span>External manifest inspected (metadata only). Execution is blocked until authorized.</span>
+                <button id="insp-authorize-exec" type="button" class="insp-mini-btn">Authorize &amp; Render</button>
+              </div>
+
+              <div id="insp-stage" class="insp-stage"></div>
+
+              <div>
+                <div class="insp-group-title">Runtime Events &amp; Live State</div>
+                <pre id="insp-events" class="insp-code">Interact with the preview to see contract-declared events…</pre>
+              </div>
+
+              <div>
+                <div class="insp-group-title">Declarative Serializable Configuration</div>
+                <textarea id="insp-export" class="insp-code" rows="10" style="width:100%;"></textarea>
+                <div id="insp-import-err" class="insp-err"></div>
+              </div>
+            </section>
+
+            <!-- Right: Generic Contract Inspector -->
+            <aside class="insp-panel" style="max-height:80vh;overflow-y:auto;">
+              <div id="insp-props"></div>
+              <div id="insp-readonly"></div>
+              <div id="insp-runtime"></div>
+              <div id="insp-slots"></div>
+              <div id="insp-tokens"></div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./inspector.js"></script>
+  </body>
+</html>

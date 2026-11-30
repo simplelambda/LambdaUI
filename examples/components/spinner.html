@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spinner — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Spinner (<code>&lt;lui-spinner&gt;</code>)</h1>
+            <p>Indeterminate circular loading indicator with customizable accessible label and reduced-motion support.</p>
+          </div>
+
+          <section class="demo-section">
+            <h2>Sizes & Inherited Color</h2>
+            <div class="demo-canvas">
+              <div class="demo-row">
+                <lui-spinner size="xs"></lui-spinner>
+                <lui-spinner size="sm"></lui-spinner>
+                <lui-spinner size="md"></lui-spinner>
+                <lui-spinner size="lg"></lui-spinner>
+                <span style="color: var(--lui-accent)"><lui-spinner size="lg" label="Syncing workspace…"></lui-spinner></span>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/spinner/index.ts';
+    </script>
+  </body>
+</html>

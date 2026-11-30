@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Text (<code>&lt;lui-text&gt;</code>)</h1>
+            <p>Typographic primitive supporting semantic HTML tags, tones, weights, alignment, tabular numerals, and truncation.</p>
+          </div>
+
+          <section class="demo-section">
+            <h2>Sizes & Tones</h2>
+            <div class="demo-canvas">
+              <lui-text size="xl" weight="semibold">XL Semibold text</lui-text>
+              <lui-text size="lg" tone="secondary">LG Secondary text</lui-text>
+              <lui-text size="md">MD Primary body copy</lui-text>
+              <lui-text size="sm" tone="muted">SM Muted caption</lui-text>
+              <div class="demo-row">
+                <lui-text as="span" tone="accent" weight="medium">Accent</lui-text>
+                <lui-text as="span" tone="success" weight="medium">Success</lui-text>
+                <lui-text as="span" tone="warning" weight="medium">Warning</lui-text>
+                <lui-text as="span" tone="danger" weight="medium">Danger</lui-text>
+                <lui-text as="span" tone="info" weight="medium">Info</lui-text>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <h2>Alignment, Tabular Numerals & Narrow Truncation</h2>
+            <div class="demo-canvas">
+              <lui-text align="start">Aligned start (adapts in RTL)</lui-text>
+              <lui-text align="center">Aligned center</lui-text>
+              <lui-text align="end">Aligned end (adapts in RTL)</lui-text>
+              <lui-text tabular>1,024.00 — 9,876.54</lui-text>
+              <div class="demo-narrow">
+                <lui-text truncate>
+                  Very long label that truncates cleanly with an ellipsis inside a narrow container
+                </lui-text>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <h2>Usage</h2>
+            <pre class="code-sample">&lt;lui-text size="sm" tone="secondary" truncate&gt;Long description…&lt;/lui-text&gt;</pre>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/text/index.ts';
+    </script>
+  </body>
+</html>

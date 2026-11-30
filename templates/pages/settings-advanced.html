@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categorized Settings — LambdaUI Page Template</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+  </head>
+  <body class="tpl-page-pad">
+    <lui-page-layout max-width="md">
+      <lui-page-header
+        slot="header"
+        heading="Preferences &amp; System Settings"
+        description="Structured settings page powered by SettingsSection and SettingsItem accepting arbitrary LambdaUI controls."
+      >
+        <lui-button slot="actions" size="sm" variant="outline" tone="neutral" id="open-drawer-btn">Quick Drawer</lui-button>
+      </lui-page-header>
+
+      <lui-stack gap="6">
+        <lui-settings-section heading="Appearance &amp; Motion" description="Changes apply immediately to this page.">
+          <lui-settings-item icon="sun" label="Color Theme" description="Switch between Light, Dark, OLED, or Custom themes.">
+            <lui-segmented-control id="set-theme" size="sm" label="Color theme"></lui-segmented-control>
+          </lui-settings-item>
+          <lui-settings-item icon="sliders" label="Interface Density" description="Adjust spacing and control heights.">
+            <lui-segmented-control id="set-density" size="sm" label="Interface density"></lui-segmented-control>
+          </lui-settings-item>
+          <lui-settings-item icon="activity" label="Motion Preference" description="Reduce or disable spatial transitions.">
+            <lui-segmented-control id="set-motion" size="sm" label="Motion preference"></lui-segmented-control>
+          </lui-settings-item>
+        </lui-settings-section>
+
+        <lui-settings-section heading="Notifications &amp; Security" description="Manage alerts and operator safeguards.">
+          <lui-settings-item icon="bell" label="Desktop Alerts" description="Notify when long-running tasks complete.">
+            <lui-switch id="set-alerts" checked></lui-switch>
+          </lui-settings-item>
+          <lui-settings-item icon="shield" label="Confirm Destructive Actions" description="Require explicit confirmation before deletion.">
+            <lui-switch id="set-confirm" checked></lui-switch>
+          </lui-settings-item>
+        </lui-settings-section>
+      </lui-stack>
+
+      <lui-drawer id="quick-settings-drawer" heading="Quick Settings" size="sm">
+        <lui-stack gap="4">
+          <lui-text size="sm" tone="muted">
+            The same settings controls can also live inside a Drawer or Dialog without duplicating logic.
+          </lui-text>
+          <lui-switch checked>Compact inspector</lui-switch>
+          <lui-switch>Show keyboard hints</lui-switch>
+        </lui-stack>
+        <lui-button slot="footer" size="sm" variant="solid" id="close-drawer-btn">Done</lui-button>
+      </lui-drawer>
+    </lui-page-layout>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      const themeCtrl = document.getElementById('set-theme');
+      const densityCtrl = document.getElementById('set-density');
+      const motionCtrl = document.getElementById('set-motion');
+      const drawer = document.getElementById('quick-settings-drawer');
+
+      themeCtrl.options = [
+        { value: 'light', label: 'Light' },
+        { value: 'dark', label: 'Dark' },
+        { value: 'oled', label: 'OLED' },
+      ];
+      themeCtrl.value = document.documentElement.getAttribute('data-lui-theme') || 'light';
+
+      densityCtrl.options = [
+        { value: 'compact', label: 'Compact' },
+        { value: 'comfortable', label: 'Comfortable' },
+        { value: 'spacious', label: 'Spacious' },
+      ];
+      densityCtrl.value = document.documentElement.getAttribute('data-lui-density') || 'comfortable';
+
+      motionCtrl.options = [
+        { value: 'default', label: 'Default' },
+        { value: 'reduced', label: 'Reduced' },
+        { value: 'none', label: 'None' },
+      ];
+      motionCtrl.value = document.documentElement.getAttribute('data-lui-motion') || 'default';
+
+      themeCtrl.addEventListener('lui-change', (e) => {
+        document.documentElement.setAttribute('data-lui-theme', e.detail.value);
+      });
+      densityCtrl.addEventListener('lui-change', (e) => {
+        document.documentElement.setAttribute('data-lui-density', e.detail.value);
+      });
+      motionCtrl.addEventListener('lui-change', (e) => {
+        if (e.detail.value === 'default') document.documentElement.removeAttribute('data-lui-motion');
+        else document.documentElement.setAttribute('data-lui-motion', e.detail.value);
+      });
+
+      document.getElementById('open-drawer-btn').addEventListener('click', () => { drawer.open = true; });
+      document.getElementById('close-drawer-btn').addEventListener('click', () => { drawer.open = false; });
+    </script>
+  </body>
+</html>

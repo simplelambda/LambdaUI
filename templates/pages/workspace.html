@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technical Workspace — LambdaUI Page Template</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+  </head>
+  <body class="tpl-viewport">
+    <lui-app-shell id="ws-shell" sidebar-mode="auto">
+      <lui-sidebar id="ws-explorer" slot="sidebar" collapsible value="schema" label="Explorer">
+        <lui-text slot="header" weight="semibold" size="sm">Explorer</lui-text>
+        <lui-sidebar-group heading="Files">
+          <lui-sidebar-item value="schema" icon="folder">contract.schema.json</lui-sidebar-item>
+          <lui-sidebar-item value="tokens" icon="sliders">tokens.css</lui-sidebar-item>
+          <lui-sidebar-item value="pipeline" icon="settings">pipeline.yml</lui-sidebar-item>
+        </lui-sidebar-group>
+      </lui-sidebar>
+
+      <div slot="header" style="padding: var(--lui-space-2) var(--lui-space-3);">
+        <lui-toolbar label="Workspace toolbar">
+          <lui-icon-button id="ws-drawer-btn" icon="panel-left" size="sm" variant="outline" label="Toggle explorer drawer"></lui-icon-button>
+          <lui-cycle-button id="ws-theme-cycle" size="sm" label="Theme"></lui-cycle-button>
+          <lui-badge slot="end" tone="success" size="sm">Ready</lui-badge>
+          <lui-button slot="end" size="sm">Run check</lui-button>
+        </lui-toolbar>
+      </div>
+
+      <lui-split-pane ratio="68" min="35" max="82" style="height: 100%">
+        <div slot="start" style="padding: var(--lui-space-4); display: flex; flex-direction: column; gap: var(--lui-space-3); height: 100%;">
+          <lui-tabs id="ws-tabs" value="editor" label="Workspace view">
+            <lui-tab-panel value="editor" label="Source">
+              <lui-textarea id="ws-code" rows="12" label="Document source" value='{&#10;  "id": "lui.button",&#10;  "kind": "component",&#10;  "stability": "beta"&#10;}'></lui-textarea>
+            </lui-tab-panel>
+            <lui-tab-panel value="output" label="Output">
+              <lui-alert tone="success" heading="Validation passed">All schema checks succeeded with 0 warnings.</lui-alert>
+            </lui-tab-panel>
+          </lui-tabs>
+        </div>
+
+        <div slot="end" style="padding: var(--lui-space-4);">
+          <lui-stack gap="4">
+            <lui-heading level="2" size="md">Inspector</lui-heading>
+            <lui-form-field label="Active file">
+              <lui-input id="insp-file" value="contract.schema.json" readonly></lui-input>
+            </lui-form-field>
+            <lui-form-field label="Tab width">
+              <lui-number-input value="2" min="2" max="8" step="2" label="Tab width"></lui-number-input>
+            </lui-form-field>
+            <lui-switch checked>Format on save</lui-switch>
+          </lui-stack>
+        </div>
+      </lui-split-pane>
+
+      <lui-status-bar slot="footer">
+        <span>UTF-8</span>
+        <span>JSON Schema</span>
+        <span slot="end">Ln 1, Col 1</span>
+      </lui-status-bar>
+    </lui-app-shell>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      const shell = document.getElementById('ws-shell');
+      document.getElementById('ws-drawer-btn').addEventListener('click', () => {
+        shell.sidebarOpen = !shell.sidebarOpen;
+      });
+
+      const cycle = document.getElementById('ws-theme-cycle');
+      cycle.options = [
+        { value: 'light', icon: 'sun', label: 'Light' },
+        { value: 'dark', icon: 'moon', label: 'Dark' },
+        { value: 'oled', icon: 'monitor', label: 'OLED' },
+      ];
+      cycle.value = document.documentElement.getAttribute('data-lui-theme') || 'light';
+      cycle.addEventListener('lui-change', (e) => {
+        document.documentElement.setAttribute('data-lui-theme', e.detail.value);
+      });
+
+      const files = {
+        schema: 'contract.schema.json',
+        tokens: 'tokens.css',
+        pipeline: 'pipeline.yml',
+      };
+      document.getElementById('ws-explorer').addEventListener('lui-change', (e) => {
+        document.getElementById('insp-file').value = files[e.detail.value] || e.detail.value;
+      });
+    </script>
+  </body>
+</html>

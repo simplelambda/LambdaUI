@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Management (CRUD) — LambdaUI Page Template</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+  </head>
+  <body class="tpl-page-pad">
+    <lui-page-layout max-width="lg">
+      <lui-page-header
+        slot="header"
+        heading="Services Registry"
+        description="Manage services, filter by status, sort columns, and run row actions."
+      >
+        <lui-button slot="actions" size="sm" id="btn-new">
+          <lui-icon slot="start" name="plus" size="sm"></lui-icon>
+          New service
+        </lui-button>
+      </lui-page-header>
+
+      <lui-toolbar label="Filter services">
+        <lui-search-input id="filter-q" style="width: 16rem" size="sm" placeholder="Filter by name…"></lui-search-input>
+        <lui-select id="filter-status" style="width: 11rem" size="sm" label="Status filter" value="all">
+          <option value="all">All statuses</option>
+          <option value="active">Active</option>
+          <option value="degraded">Degraded</option>
+          <option value="paused">Paused</option>
+        </lui-select>
+        <lui-text slot="end" size="xs" tone="muted" id="selection-count">0 selected</lui-text>
+      </lui-toolbar>
+
+      <lui-data-table
+        id="crud-table"
+        caption="Services list"
+        selectable
+        empty-message="No services match the current filters."
+      ></lui-data-table>
+
+      <lui-stack direction="row" align="center" justify="between">
+        <lui-text size="xs" tone="muted" id="row-summary"></lui-text>
+        <lui-pagination id="crud-pager" page="1" total-pages="2"></lui-pagination>
+      </lui-stack>
+
+      <lui-toast id="crud-toast" tone="success" heading="Updated"></lui-toast>
+    </lui-page-layout>
+
+    <lui-dialog id="edit-dialog" heading="New service">
+      <lui-stack gap="3">
+        <lui-form-field label="Service name" required>
+          <lui-input id="f-name" placeholder="e.g. billing-api"></lui-input>
+        </lui-form-field>
+        <lui-form-field label="Region">
+          <lui-select id="f-region" value="eu-west">
+            <option value="eu-west">eu-west</option>
+            <option value="us-east">us-east</option>
+            <option value="ap-south">ap-south</option>
+          </lui-select>
+        </lui-form-field>
+        <lui-form-field label="Status">
+          <lui-select id="f-status" value="active">
+            <option value="active">active</option>
+            <option value="degraded">degraded</option>
+            <option value="paused">paused</option>
+          </lui-select>
+        </lui-form-field>
+      </lui-stack>
+      <lui-button slot="footer" variant="outline" tone="neutral" id="edit-cancel">Cancel</lui-button>
+      <lui-button slot="footer" id="edit-save">Save</lui-button>
+    </lui-dialog>
+
+    <lui-confirm-dialog
+      id="delete-dialog"
+      tone="danger"
+      heading="Delete service?"
+      message="This removes the selected record from the registry."
+      confirm-label="Delete"
+      cancel-label="Cancel"
+    ></lui-confirm-dialog>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      let records = [
+        { id: 'svc-1', name: 'auth-gateway', region: 'eu-west', status: 'active', latency: 28 },
+        { id: 'svc-2', name: 'billing-worker', region: 'us-east', status: 'active', latency: 41 },
+        { id: 'svc-3', name: 'search-indexer', region: 'eu-west', status: 'degraded', latency: 112 },
+        { id: 'svc-4', name: 'media-pipeline', region: 'ap-south', status: 'paused', latency: 0 },
+        { id: 'svc-5', name: 'webhook-relay', region: 'us-east', status: 'active', latency: 35 },
+      ];
+
+      let sortKey = 'name';
+      let sortDir = 'asc';
+      let editingId = null;
+      let pendingDeleteId = null;
+
+      const table = document.getElementById('crud-table');
+      const qInput = document.getElementById('filter-q');
+      const statusSel = document.getElementById('filter-status');
+      const editDlg = document.getElementById('edit-dialog');
+      const delDlg = document.getElementById('delete-dialog');
+      const toast = document.getElementById('crud-toast');
+
+      table.columns = [
+        { key: 'name', label: 'Service', sortable: true },
+        { key: 'region', label: 'Region', sortable: true },
+        { key: 'status', label: 'Status', sortable: true },
+        { key: 'latency', label: 'P95 (ms)', sortable: true, align: 'end' },
+      ];
+      table.actions = [
+        { id: 'edit', label: 'Edit service', icon: 'settings' },
+        { id: 'delete', label: 'Delete service', icon: 'trash', tone: 'danger' },
+      ];
+
+      const render = () => {
+        const q = (qInput.value || '').trim().toLowerCase();
+        const st = statusSel.value;
+        let list = records.filter(
+          (r) =>
+            (!q || r.name.toLowerCase().includes(q)) &&
+            (st === 'all' || r.status === st),
+        );
+        list = [...list].sort((a, b) => {
+          const av = a[sortKey];
+          const bv = b[sortKey];
+          const cmp = typeof av === 'number' ? av - bv : String(av).localeCompare(String(bv));
+          return sortDir === 'asc' ? cmp : -cmp;
+        });
+        table.rows = list;
+        table.sortKey = sortKey;
+        table.sortDirection = sortDir;
+        document.getElementById('row-summary').textContent = `Showing ${list.length} of ${records.length} services`;
+      };
+
+      render();
+
+      qInput.addEventListener('lui-input', render);
+      statusSel.addEventListener('lui-change', render);
+      table.addEventListener('lui-sort-change', (e) => {
+        sortKey = e.detail.key;
+        sortDir = e.detail.direction;
+        render();
+      });
+      table.addEventListener('lui-selection-change', (e) => {
+        document.getElementById('selection-count').textContent = `${e.detail.selectedKeys.length} selected`;
+      });
+      table.addEventListener('lui-row-action', (e) => {
+        const { actionId, row } = e.detail;
+        if (actionId === 'edit') {
+          editingId = row.id;
+          editDlg.heading = 'Edit service';
+          document.getElementById('f-name').value = row.name;
+          document.getElementById('f-region').value = row.region;
+          document.getElementById('f-status').value = row.status;
+          editDlg.show();
+        } else if (actionId === 'delete') {
+          pendingDeleteId = row.id;
+          delDlg.open = true;
+        }
+      });
+
+      document.getElementById('btn-new').addEventListener('click', () => {
+        editingId = null;
+        editDlg.heading = 'New service';
+        document.getElementById('f-name').value = '';
+        editDlg.show();
+      });
+      document.getElementById('edit-cancel').addEventListener('click', () => editDlg.hide('cancel'));
+      document.getElementById('edit-save').addEventListener('click', () => {
+        const name = document.getElementById('f-name').value.trim();
+        if (!name) return;
+        const region = document.getElementById('f-region').value;
+        const status = document.getElementById('f-status').value;
+        if (editingId) {
+          records = records.map((r) => (r.id === editingId ? { ...r, name, region, status } : r));
+          toast.textContent = `Updated "${name}".`;
+        } else {
+          records = [{ id: `svc-${Date.now()}`, name, region, status, latency: 24 }, ...records];
+          toast.textContent = `Created "${name}".`;
+        }
+        toast.open = true;
+        editDlg.hide('save');
+        render();
+      });
+
+      delDlg.addEventListener('lui-confirm', () => {
+        if (!pendingDeleteId) return;
+        records = records.filter((r) => r.id !== pendingDeleteId);
+        pendingDeleteId = null;
+        toast.textContent = 'Service removed.';
+        toast.open = true;
+        render();
+      });
+    </script>
+  </body>
+</html>

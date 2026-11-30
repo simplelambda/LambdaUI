@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Input (<code>&lt;lui-input&gt;</code>)</h1>
+            <p>Form-associated single-line text input with configurable clear label, validation messages, sizes, affixes, and stable focus.</p>
+          </div>
+
+          <section class="demo-section">
+            <h2>Sizes & Affixes</h2>
+            <div class="demo-canvas">
+              <div class="demo-grid">
+                <lui-input size="sm" label="Small input" placeholder="Small…"></lui-input>
+                <lui-input size="md" label="Medium input" placeholder="Medium…"></lui-input>
+                <lui-input size="lg" label="Large input" placeholder="Large…"></lui-input>
+              </div>
+              <div class="demo-grid">
+                <lui-input
+                  id="live-input"
+                  label="Search products"
+                  placeholder="Search products…"
+                  clear-label="Clear search"
+                  clearable
+                >
+                  <lui-icon slot="start" name="search" size="sm"></lui-icon>
+                </lui-input>
+                <lui-input type="email" label="Email" placeholder="name@example.com">
+                  <lui-icon slot="start" name="mail" size="sm"></lui-icon>
+                </lui-input>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <h2>States & External Text Customization</h2>
+            <div class="demo-canvas">
+              <div class="demo-grid">
+                <lui-input label="Disabled" value="Disabled value" disabled></lui-input>
+                <lui-input label="Readonly" value="Read-only value" readonly></lui-input>
+                <lui-input label="Invalid" value="bad@" invalid></lui-input>
+                <lui-input
+                  label="Spanish configurable texts"
+                  placeholder="Buscar productos…"
+                  clear-label="Limpiar búsqueda"
+                  required-message="Introduce un producto"
+                  value="Teclado"
+                  clearable
+                ></lui-input>
+              </div>
+              <pre id="input-log" class="event-log" aria-live="polite">Type in the search input above…</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/components/input/index.ts';
+      import '../../src/components/icon/index.ts';
+
+      const input = document.getElementById('live-input');
+      const log = document.getElementById('input-log');
+      input.addEventListener('lui-input', (e) => appendEventLog(log, 'lui-input', e.detail));
+      input.addEventListener('lui-change', (e) => appendEventLog(log, 'lui-change', e.detail));
+      input.addEventListener('lui-clear', () => appendEventLog(log, 'lui-clear'));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LambdaUI — Component Gallery</title>
+    <link rel="stylesheet" href="./shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>LambdaUI Gallery</h1>
+            <p>
+              Contract-first, accessible, themeable Web Components. Use the toolbar above to switch
+              global themes, densities, text direction, and custom accent colors across every page.
+            </p>
+          </div>
+
+          <section class="demo-section">
+            <h2>Coexisting Themes on the Same Page</h2>
+            <p>
+              Because themes only set CSS custom properties on a container, independent themes
+              coexist cleanly inside the same document without duplicating component CSS.
+            </p>
+            <div class="demo-grid">
+              <div class="theme-card" data-lui-theme="light">
+                <lui-text weight="semibold">Light Theme</lui-text>
+                <lui-input label="Light input" placeholder="Search workspace…" clearable></lui-input>
+                <div class="demo-row">
+                  <lui-button size="sm">Save</lui-button>
+                  <lui-button size="sm" variant="outline" tone="neutral">Cancel</lui-button>
+                  <lui-checkbox checked>Active</lui-checkbox>
+                </div>
+              </div>
+
+              <div class="theme-card" data-lui-theme="dark">
+                <lui-text weight="semibold">Dark Theme</lui-text>
+                <lui-input label="Dark input" placeholder="Search workspace…" clearable></lui-input>
+                <div class="demo-row">
+                  <lui-button size="sm">Save</lui-button>
+                  <lui-button size="sm" variant="outline" tone="neutral">Cancel</lui-button>
+                  <lui-checkbox checked>Active</lui-checkbox>
+                </div>
+              </div>
+
+              <div class="theme-card" data-lui-theme="oled">
+                <lui-text weight="semibold">OLED Theme</lui-text>
+                <lui-input label="OLED input" placeholder="Search workspace…" clearable></lui-input>
+                <div class="demo-row">
+                  <lui-button size="sm">Save</lui-button>
+                  <lui-button size="sm" variant="outline" tone="neutral">Cancel</lui-button>
+                  <lui-checkbox checked>Active</lui-checkbox>
+                </div>
+              </div>
+
+              <div class="theme-card" data-lui-theme="custom">
+                <lui-text weight="semibold">Custom Theme (Warm Slate)</lui-text>
+                <lui-input label="Custom input" placeholder="Search workspace…" clearable></lui-input>
+                <div class="demo-row">
+                  <lui-button size="sm">Save</lui-button>
+                  <lui-button size="sm" variant="outline" tone="neutral">Cancel</lui-button>
+                  <lui-checkbox checked>Active</lui-checkbox>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <h2>Interactive Quick Preview</h2>
+            <div class="demo-canvas">
+              <div class="demo-grid">
+                <lui-input
+                  label="Project name"
+                  placeholder="Enter project name…"
+                  value="SimpleLambda"
+                  clearable
+                >
+                  <lui-icon slot="start" name="search" size="sm"></lui-icon>
+                </lui-input>
+                <lui-select label="Region" value="eu-west">
+                  <option value="eu-west">Europe (West)</option>
+                  <option value="us-east">US (East)</option>
+                  <option value="ap-south">Asia Pacific</option>
+                </lui-select>
+              </div>
+              <div class="demo-row">
+                <lui-button variant="solid" tone="primary">
+                  <lui-icon slot="start" name="check" size="sm"></lui-icon>
+                  Deploy
+                </lui-button>
+                <lui-button variant="outline" tone="neutral">Preview</lui-button>
+                <lui-button variant="ghost" tone="danger">Delete</lui-button>
+                <lui-button loading>Saving</lui-button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import './shared/gallery.js';
+      import '../src/index.ts';
+    </script>
+  </body>
+</html>

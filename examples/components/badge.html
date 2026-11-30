@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badge — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Badge (<code>&lt;lui-badge&gt;</code>)</h1>
+            <p>Compact status and count pill across subtle, solid, and outline variants.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Variants × Tones</h2>
+            <div class="demo-canvas">
+              <div class="demo-row">
+                <lui-badge tone="neutral">Neutral</lui-badge>
+                <lui-badge tone="accent">Accent</lui-badge>
+                <lui-badge tone="success">Active</lui-badge>
+                <lui-badge tone="warning">Pending</lui-badge>
+                <lui-badge tone="danger">Failed</lui-badge>
+                <lui-badge tone="info">Beta</lui-badge>
+              </div>
+              <div class="demo-row">
+                <lui-badge variant="solid" tone="neutral">12</lui-badge>
+                <lui-badge variant="solid" tone="accent">New</lui-badge>
+                <lui-badge variant="solid" tone="success">OK</lui-badge>
+                <lui-badge variant="solid" tone="warning">Warn</lui-badge>
+                <lui-badge variant="solid" tone="danger">99+</lui-badge>
+                <lui-badge variant="solid" tone="info">v0.1</lui-badge>
+              </div>
+              <div class="demo-row">
+                <lui-badge variant="outline" tone="neutral">Outline</lui-badge>
+                <lui-badge variant="outline" tone="accent">Accent</lui-badge>
+                <lui-badge variant="outline" tone="success" size="sm">Small</lui-badge>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/badge/index.ts';
+    </script>
+  </body>
+</html>

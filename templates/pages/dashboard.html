@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — LambdaUI Page Template</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+  </head>
+  <body class="tpl-page-pad">
+    <lui-page-layout max-width="lg">
+      <lui-page-header
+        slot="header"
+        heading="Operations Dashboard"
+        description="System throughput, deployment health, and recent service events."
+      >
+        <lui-segmented-control id="range-ctrl" slot="actions" size="sm" label="Time range"></lui-segmented-control>
+        <lui-button slot="actions" size="sm" variant="outline" tone="neutral" id="toggle-empty">Toggle empty</lui-button>
+      </lui-page-header>
+
+      <lui-grid columns="auto" min-item-width="13rem" gap="4">
+        <lui-metric-card label="Requests / min" value="14,820" delta="+8.2%" tone="success" caption="Peak 16,410"></lui-metric-card>
+        <lui-metric-card label="P95 Latency" value="46 ms" delta="-5 ms" tone="info" caption="Target < 80 ms"></lui-metric-card>
+        <lui-metric-card label="Error Rate" value="0.06%" delta="+0.01%" tone="warning" caption="Last 24 hours"></lui-metric-card>
+        <lui-metric-card label="Active Workers" value="32 / 32" delta="100%" tone="success" caption="3 regions healthy"></lui-metric-card>
+      </lui-grid>
+
+      <lui-grid columns="2" gap="4">
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Throughput Trend</lui-text>
+          <lui-chart id="chart-area" type="area" label="Throughput trend"></lui-chart>
+        </lui-card>
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Traffic by Region</lui-text>
+          <lui-chart id="chart-donut" type="donut" label="Traffic by region" show-legend></lui-chart>
+        </lui-card>
+      </lui-grid>
+
+      <lui-card>
+        <lui-text slot="header" weight="semibold">Recent Activity</lui-text>
+        <lui-stack gap="3">
+          <lui-stack direction="row" align="center" justify="between">
+            <lui-stack direction="row" align="center" gap="2">
+              <lui-badge tone="success" size="sm">Deployed</lui-badge>
+              <lui-text size="sm">Release v2.14.0 rolled out to EU-West</lui-text>
+            </lui-stack>
+            <lui-text size="xs" tone="muted" tabular>10:42 UTC</lui-text>
+          </lui-stack>
+          <lui-divider></lui-divider>
+          <lui-stack direction="row" align="center" justify="between">
+            <lui-stack direction="row" align="center" gap="2">
+              <lui-badge tone="info" size="sm">Config</lui-badge>
+              <lui-text size="sm">Autoscaling ceiling updated from 24 to 32 workers</lui-text>
+            </lui-stack>
+            <lui-text size="xs" tone="muted" tabular>09:15 UTC</lui-text>
+          </lui-stack>
+        </lui-stack>
+      </lui-card>
+    </lui-page-layout>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      const seriesByRange = {
+        '24h': [
+          { label: '00h', value: 112 },
+          { label: '04h', value: 98 },
+          { label: '08h', value: 164 },
+          { label: '12h', value: 215 },
+          { label: '16h', value: 198 },
+          { label: '20h', value: 176 },
+        ],
+        '7d': [
+          { label: 'Mon', value: 180 },
+          { label: 'Tue', value: 220 },
+          { label: 'Wed', value: 205 },
+          { label: 'Thu', value: 260 },
+          { label: 'Fri', value: 245 },
+          { label: 'Sat', value: 150 },
+        ],
+      };
+      const regions = [
+        { label: 'EU-West', value: 48 },
+        { label: 'US-East', value: 34 },
+        { label: 'AP-South', value: 18 },
+      ];
+
+      const areaChart = document.getElementById('chart-area');
+      const donutChart = document.getElementById('chart-donut');
+      const rangeCtrl = document.getElementById('range-ctrl');
+      let isEmpty = false;
+
+      rangeCtrl.options = [
+        { value: '24h', label: '24h' },
+        { value: '7d', label: '7d' },
+      ];
+      rangeCtrl.value = '24h';
+
+      const syncCharts = () => {
+        areaChart.data = isEmpty ? [] : seriesByRange[rangeCtrl.value] || [];
+        donutChart.data = isEmpty ? [] : regions;
+      };
+      syncCharts();
+      rangeCtrl.addEventListener('lui-change', syncCharts);
+      document.getElementById('toggle-empty').addEventListener('click', () => {
+        isEmpty = !isEmpty;
+        syncCharts();
+      });
+    </script>
+  </body>
+</html>

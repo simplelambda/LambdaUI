@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Select (<code>&lt;lui-select&gt;</code>)</h1>
+            <p>Form-associated single-value selector with top-layer listbox, keyboard navigation, typeahead, groups, and configurable empty/loading messages.</p>
+          </div>
+
+          <section class="demo-section">
+            <h2>Declarative Options, Groups & Sizes</h2>
+            <div class="demo-canvas">
+              <div class="demo-grid">
+                <lui-select id="sel-live" label="Country" placeholder="Select a region…">
+                  <optgroup label="Europe">
+                    <option value="es">Spain</option>
+                    <option value="fr">France</option>
+                    <option value="de">Germany</option>
+                  </optgroup>
+                  <optgroup label="Americas">
+                    <option value="us">United States</option>
+                    <option value="ca">Canada</option>
+                    <option value="mx" disabled>Mexico (unavailable)</option>
+                  </optgroup>
+                </lui-select>
+
+                <lui-select label="Small select" size="sm" value="a">
+                  <option value="a">Small option A</option>
+                  <option value="b">Small option B</option>
+                </lui-select>
+
+                <lui-select label="Large select" size="lg" value="a">
+                  <option value="a">Large option A</option>
+                  <option value="b">Large option B</option>
+                </lui-select>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-section">
+            <h2>States, Overflow Containment & Custom Messages</h2>
+            <div class="demo-canvas">
+              <div class="demo-grid">
+                <lui-select label="Disabled" value="a" disabled>
+                  <option value="a">Disabled option</option>
+                </lui-select>
+                <lui-select label="Invalid" invalid placeholder="Required field…">
+                  <option value="a">Option A</option>
+                </lui-select>
+                <lui-select label="Loading" loading loading-message="Fetching regions…"></lui-select>
+                <lui-select label="Empty" empty-message="No matching regions"></lui-select>
+              </div>
+              <div class="demo-narrow" style="overflow: hidden">
+                <lui-select label="Inside overflow hidden" value="long">
+                  <option value="long">Very long option label that truncates cleanly inside narrow overflow-hidden container</option>
+                  <option value="short">Short option</option>
+                </lui-select>
+              </div>
+              <pre id="sel-log" class="event-log" aria-live="polite">Open and pick an option…</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import { appendEventLog } from '../shared/gallery.js';
+      import '../../src/components/select/index.ts';
+
+      const sel = document.getElementById('sel-live');
+      const log = document.getElementById('sel-log');
+      sel.addEventListener('lui-open', () => appendEventLog(log, 'lui-open'));
+      sel.addEventListener('lui-close', () => appendEventLog(log, 'lui-close'));
+      sel.addEventListener('lui-change', (e) => appendEventLog(log, 'lui-change', e.detail));
+    </script>
+  </body>
+</html>

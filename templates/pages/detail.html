@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Page — LambdaUI Page Template</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+  </head>
+  <body class="tpl-page-pad">
+    <lui-page-layout max-width="lg">
+      <lui-page-header
+        slot="header"
+        heading="auth-gateway"
+        description="Edge token verification and rate-limiting service in EU-West."
+      >
+        <lui-breadcrumbs id="det-crumbs" slot="breadcrumbs"></lui-breadcrumbs>
+        <lui-badge slot="actions" tone="success">Healthy</lui-badge>
+        <lui-button slot="actions" size="sm" variant="outline" tone="neutral">Restart</lui-button>
+        <lui-button slot="actions" size="sm">Deploy</lui-button>
+      </lui-page-header>
+
+      <lui-grid columns="4" gap="4">
+        <lui-metric-card label="Version" value="v2.14.0" caption="Commit 9f4c2a1"></lui-metric-card>
+        <lui-metric-card label="Replicas" value="6 / 6" delta="Ready" tone="success"></lui-metric-card>
+        <lui-metric-card label="P95 Latency" value="28 ms" delta="-3 ms" tone="info"></lui-metric-card>
+        <lui-metric-card label="CPU Usage" value="34%" caption="2.0 vCPU limit"></lui-metric-card>
+      </lui-grid>
+
+      <lui-tabs value="overview" label="Service detail sections">
+        <lui-tab-panel value="overview" label="Overview">
+          <lui-card>
+            <lui-text slot="header" weight="semibold">Configuration Summary</lui-text>
+            <lui-grid columns="2" gap="4">
+              <lui-stack gap="1">
+                <lui-text size="xs" tone="muted">Region</lui-text>
+                <lui-text size="sm" weight="medium">eu-west-1</lui-text>
+              </lui-stack>
+              <lui-stack gap="1">
+                <lui-text size="xs" tone="muted">Runtime</lui-text>
+                <lui-text size="sm" weight="medium">Node 22 LTS</lui-text>
+              </lui-stack>
+            </lui-grid>
+          </lui-card>
+        </lui-tab-panel>
+        <lui-tab-panel value="activity" label="Activity">
+          <lui-alert tone="info" heading="Latest rollout">Completed cleanly with zero dropped connections.</lui-alert>
+        </lui-tab-panel>
+        <lui-tab-panel value="config" label="Environment">
+          <lui-empty-state icon="sliders" heading="No overrides" description="This service inherits default workspace environment variables."></lui-empty-state>
+        </lui-tab-panel>
+      </lui-tabs>
+    </lui-page-layout>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+      document.getElementById('det-crumbs').items = [
+        { label: 'Services', href: '#services' },
+        { label: 'EU-West', href: '#eu-west' },
+        { label: 'auth-gateway' },
+      ];
+    </script>
+  </body>
+</html>

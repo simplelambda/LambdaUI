@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skeleton — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Skeleton (<code>&lt;lui-skeleton&gt;</code>)</h1>
+            <p>Decorative loading placeholder supporting text, rectangular, and circular shapes.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Card Placeholder Composition</h2>
+            <div class="demo-canvas" style="max-width: 24rem">
+              <div class="demo-row">
+                <lui-skeleton variant="circle" width="2.5rem" height="2.5rem"></lui-skeleton>
+                <div style="flex:1; display:flex; flex-direction:column; gap:var(--lui-space-2);">
+                  <lui-skeleton variant="text" width="60%"></lui-skeleton>
+                  <lui-skeleton variant="text" width="40%"></lui-skeleton>
+                </div>
+              </div>
+              <lui-skeleton variant="rect" height="6rem"></lui-skeleton>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/skeleton/index.ts';
+    </script>
+  </body>
+</html>

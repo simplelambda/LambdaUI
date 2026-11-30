@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dialog Templates — LambdaUI</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/template-base.css" />
+  </head>
+  <body class="tpl-page-pad">
+    <lui-page-layout max-width="lg">
+      <lui-page-header
+        slot="header"
+        heading="Reusable Dialog Templates"
+        description="Standard modal patterns built on native <lui-dialog> and <lui-confirm-dialog> with externally configurable copy."
+      ></lui-page-header>
+
+      <lui-grid columns="3" gap="4">
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Confirmation</lui-text>
+          <lui-text size="sm" tone="secondary">Standard primary confirmation with cancel and confirm events.</lui-text>
+          <lui-button slot="footer" size="sm" id="open-confirm">Open confirmation</lui-button>
+        </lui-card>
+
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Destructive Delete</lui-text>
+          <lui-text size="sm" tone="secondary">Danger-toned confirmation protecting irreversible actions.</lui-text>
+          <lui-button slot="footer" size="sm" tone="danger" variant="outline" id="open-delete">Open delete dialog</lui-button>
+        </lui-card>
+
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Create / Edit Record</lui-text>
+          <lui-text size="sm" tone="secondary">Structured form modal using FormField, Input, and Select.</lui-text>
+          <lui-button slot="footer" size="sm" variant="outline" tone="neutral" id="open-form">Open form dialog</lui-button>
+        </lui-card>
+
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Operation Progress</lui-text>
+          <lui-text size="sm" tone="secondary">Progress bar modal for exports, migrations, or uploads.</lui-text>
+          <lui-button slot="footer" size="sm" variant="outline" tone="neutral" id="open-progress">Open progress</lui-button>
+        </lui-card>
+
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Error Details</lui-text>
+          <lui-text size="sm" tone="secondary">Actionable error summary with copyable diagnostic note.</lui-text>
+          <lui-button slot="footer" size="sm" variant="outline" tone="neutral" id="open-error">Open error</lui-button>
+        </lui-card>
+
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Compact About (sm)</lui-text>
+          <lui-text size="sm" tone="secondary">Compact informational dialog with version and license details.</lui-text>
+          <lui-button slot="footer" size="sm" variant="outline" tone="neutral" id="open-about">Open about</lui-button>
+        </lui-card>
+
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Wide Settings (lg)</lui-text>
+          <lui-text size="sm" tone="secondary">Wide modal hosting reusable SettingsSection and SettingsItem rows.</lui-text>
+          <lui-button slot="footer" size="sm" variant="outline" tone="neutral" id="open-settings-dlg">Open settings</lui-button>
+        </lui-card>
+
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Fullscreen Editor (full)</lui-text>
+          <lui-text size="sm" tone="secondary">Full-viewport modal for focused review or multi-panel editing.</lui-text>
+          <lui-button slot="footer" size="sm" variant="outline" tone="neutral" id="open-full">Open fullscreen</lui-button>
+        </lui-card>
+
+        <lui-card>
+          <lui-text slot="header" weight="semibold">Slide-Over Drawer</lui-text>
+          <lui-text size="sm" tone="secondary">Top-layer edge drawer for filters, inspectors, or quick forms.</lui-text>
+          <lui-button slot="footer" size="sm" variant="outline" tone="neutral" id="open-drawer">Open drawer</lui-button>
+        </lui-card>
+      </lui-grid>
+
+      <lui-toast id="dlg-toast" tone="info" heading="Dialog result"></lui-toast>
+    </lui-page-layout>
+
+    <lui-confirm-dialog
+      id="dlg-confirm"
+      heading="Publish release v1.4?"
+      message="All active environments will receive the updated configuration."
+      confirm-label="Publish"
+      cancel-label="Cancel"
+    ></lui-confirm-dialog>
+
+    <lui-confirm-dialog
+      id="dlg-delete"
+      tone="danger"
+      heading="Delete workspace?"
+      message="This permanently removes all deployments and logs for this workspace."
+      confirm-label="Delete permanently"
+      cancel-label="Keep workspace"
+    ></lui-confirm-dialog>
+
+    <lui-dialog id="dlg-form" heading="Create record">
+      <lui-stack gap="3">
+        <lui-form-field label="Name" required>
+          <lui-input id="rec-name" placeholder="e.g. Payment Gateway"></lui-input>
+        </lui-form-field>
+        <lui-form-field label="Region">
+          <lui-select id="rec-region" value="eu-west">
+            <option value="eu-west">Europe (West)</option>
+            <option value="us-east">US (East)</option>
+          </lui-select>
+        </lui-form-field>
+      </lui-stack>
+      <lui-button slot="footer" variant="outline" tone="neutral" id="form-cancel">Cancel</lui-button>
+      <lui-button slot="footer" id="form-save">Create</lui-button>
+    </lui-dialog>
+
+    <lui-dialog id="dlg-progress" heading="Exporting snapshot…">
+      <lui-stack gap="3">
+        <lui-text size="sm" tone="secondary">Packaging 42 resources into archive. Please keep this window open.</lui-text>
+        <lui-progress-bar value="68" label="Export progress"></lui-progress-bar>
+      </lui-stack>
+      <lui-button slot="footer" variant="outline" tone="neutral" id="prog-close">Close</lui-button>
+    </lui-dialog>
+
+    <lui-dialog id="dlg-error" heading="Connection failed">
+      <lui-alert tone="danger" heading="Upstream timeout">
+        The remote endpoint did not respond within 15 seconds. Verify network connectivity and retry.
+      </lui-alert>
+      <lui-button slot="footer" id="err-close">Dismiss</lui-button>
+    </lui-dialog>
+
+    <lui-dialog id="dlg-about" size="sm" heading="About LambdaUI">
+      <lui-stack gap="2">
+        <lui-text weight="semibold">LambdaUI Component Library</lui-text>
+        <lui-text size="sm" tone="secondary">Framework-agnostic Web Components, OKLCH design tokens, and machine-readable contracts.</lui-text>
+        <lui-text size="xs" tone="muted">MIT License · SimpleLambda</lui-text>
+      </lui-stack>
+      <lui-button slot="footer" size="sm" id="about-close">Close</lui-button>
+    </lui-dialog>
+
+    <lui-dialog id="dlg-settings" size="lg" heading="Workspace Preferences">
+      <lui-settings-section heading="Behavior" description="Reusable settings items inside a modal dialog.">
+        <lui-settings-item icon="bell" label="Live Notifications" description="Show toast alerts for background tasks.">
+          <lui-switch checked></lui-switch>
+        </lui-settings-item>
+        <lui-settings-item icon="shield" label="Auto-lock Session" description="Lock workspace after 15 minutes of inactivity.">
+          <lui-switch></lui-switch>
+        </lui-settings-item>
+      </lui-settings-section>
+      <lui-button slot="footer" size="sm" variant="outline" tone="neutral" id="set-dlg-close">Close</lui-button>
+    </lui-dialog>
+
+    <lui-dialog id="dlg-full" size="full" heading="Fullscreen Document Review">
+      <lui-stack gap="4">
+        <lui-text size="sm" tone="secondary">Fullscreen dialogs maximize viewport real estate while preserving focus management and top-layer semantics.</lui-text>
+        <lui-textarea rows="12" value="Review notes and full-width preview content..."></lui-textarea>
+      </lui-stack>
+      <lui-button slot="footer" size="sm" id="full-close">Done</lui-button>
+    </lui-dialog>
+
+    <lui-drawer id="dlg-drawer" heading="Inspector Drawer" placement="end" size="md">
+      <lui-stack gap="4">
+        <lui-text size="sm" tone="secondary">Slide-over drawers keep context visible while editing secondary filters or properties.</lui-text>
+        <lui-form-field label="Filter keyword">
+          <lui-input placeholder="Type to filter..."></lui-input>
+        </lui-form-field>
+        <lui-switch checked>Include archived items</lui-switch>
+      </lui-stack>
+      <lui-button slot="footer" size="sm" variant="outline" tone="neutral" id="drawer-close">Close</lui-button>
+    </lui-drawer>
+
+    <script type="module">
+      import '../shared/template-boot.js';
+      import '../../src/index.ts';
+
+      const toast = document.getElementById('dlg-toast');
+      const notify = (msg, tone = 'info') => {
+        toast.tone = tone;
+        toast.textContent = msg;
+        toast.open = true;
+      };
+
+      const dConfirm = document.getElementById('dlg-confirm');
+      document.getElementById('open-confirm').addEventListener('click', () => { dConfirm.open = true; });
+      dConfirm.addEventListener('lui-confirm', () => notify('Release published.', 'success'));
+      dConfirm.addEventListener('lui-cancel', () => notify('Publish cancelled.', 'info'));
+
+      const dDelete = document.getElementById('dlg-delete');
+      document.getElementById('open-delete').addEventListener('click', () => { dDelete.open = true; });
+      dDelete.addEventListener('lui-confirm', () => notify('Workspace deleted.', 'danger'));
+
+      const dForm = document.getElementById('dlg-form');
+      document.getElementById('open-form').addEventListener('click', () => dForm.show());
+      document.getElementById('form-cancel').addEventListener('click', () => dForm.hide('cancel'));
+      document.getElementById('form-save').addEventListener('click', () => {
+        const name = document.getElementById('rec-name').value || 'Untitled';
+        dForm.hide('save');
+        notify(`Created "${name}".`, 'success');
+      });
+
+      const dProg = document.getElementById('dlg-progress');
+      document.getElementById('open-progress').addEventListener('click', () => dProg.show());
+      document.getElementById('prog-close').addEventListener('click', () => dProg.hide('close'));
+
+      const dErr = document.getElementById('dlg-error');
+      document.getElementById('open-error').addEventListener('click', () => dErr.show());
+      document.getElementById('err-close').addEventListener('click', () => dErr.hide('close'));
+
+      const dAbout = document.getElementById('dlg-about');
+      document.getElementById('open-about').addEventListener('click', () => dAbout.show());
+      document.getElementById('about-close').addEventListener('click', () => dAbout.hide('close'));
+
+      const dSet = document.getElementById('dlg-settings');
+      document.getElementById('open-settings-dlg').addEventListener('click', () => dSet.show());
+      document.getElementById('set-dlg-close').addEventListener('click', () => dSet.hide('close'));
+
+      const dFull = document.getElementById('dlg-full');
+      document.getElementById('open-full').addEventListener('click', () => dFull.show());
+      document.getElementById('full-close').addEventListener('click', () => dFull.hide('close'));
+
+      const dDrawer = document.getElementById('dlg-drawer');
+      document.getElementById('open-drawer').addEventListener('click', () => dDrawer.show());
+      document.getElementById('drawer-close').addEventListener('click', () => dDrawer.hide('close'));
+    </script>
+  </body>
+</html>
