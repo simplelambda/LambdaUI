@@ -1,0 +1,17 @@
+{
+  "properties": [],
+  "states": [],
+  "events": [],
+  "slots": [],
+  "styles": { "hostDisplay": "block", "tokens": [], "parts": [] },
+  "layout": {
+    "intrinsicSize": "content",
+    "sizingModes": ["auto"],
+    "canGrow": false,
+    "canShrink": true,
+    "flexGridBehavior": "Default block.",
+    "multiline": true,
+    "resizable": false,
+    "overflow": "visible"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "id": "invalid_id",
+    "name": "BadTag",
+    "description": "Invalid custom element tag name without hyphen.",
+    "category": "actions",
+    "contractVersion": "1.0.0",
+    "package": "@simplelambda/lambdaui",
+    "tagName": "badtag",
+    "entrypoint": "@simplelambda/lambdaui/bad",
+    "stability": "beta"
+  },
+  "properties": [],
+  "states": [],
+  "events": [],
+  "slots": [],
+  "styles": { "hostDisplay": "inline", "tokens": [], "parts": [] },
+  "layout": {
+    "intrinsicSize": "content",
+    "sizingModes": ["auto"],
+    "canGrow": false,
+    "canShrink": true,
+    "flexGridBehavior": "Inline.",
+    "multiline": false,
+    "resizable": false,
+    "overflow": "visible"
+  }
+}

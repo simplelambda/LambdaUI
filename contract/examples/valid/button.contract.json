@@ -1,0 +1,131 @@
+{
+  "identity": {
+    "id": "lui.button",
+    "name": "Button",
+    "description": "Triggers an action or submits a form.",
+    "category": "actions",
+    "contractVersion": "1.0.0",
+    "package": "@simplelambda/lambdaui",
+    "tagName": "lui-button",
+    "entrypoint": "@simplelambda/lambdaui/button",
+    "stability": "beta"
+  },
+  "properties": [
+    {
+      "name": "variant",
+      "concept": "variant",
+      "type": "enum",
+      "description": "Visual treatment of the button.",
+      "default": "solid",
+      "allowedValues": ["solid", "outline", "ghost", "link"],
+      "reflectsAttribute": true,
+      "bindable": true,
+      "visuallyEditable": true
+    },
+    {
+      "name": "tone",
+      "concept": "tone",
+      "type": "enum",
+      "description": "Semantic intent of the button.",
+      "default": "primary",
+      "allowedValues": ["primary", "neutral", "success", "warning", "danger"],
+      "reflectsAttribute": true,
+      "bindable": true,
+      "visuallyEditable": true
+    },
+    {
+      "name": "size",
+      "concept": "size",
+      "type": "enum",
+      "description": "Control size.",
+      "default": "md",
+      "allowedValues": ["sm", "md", "lg"],
+      "reflectsAttribute": true,
+      "bindable": true,
+      "visuallyEditable": true
+    },
+    {
+      "name": "disabled",
+      "concept": "state",
+      "type": "boolean",
+      "description": "Prevents user interaction.",
+      "default": false,
+      "reflectsAttribute": true,
+      "bindable": true,
+      "visuallyEditable": true
+    },
+    {
+      "name": "loading",
+      "concept": "state",
+      "type": "boolean",
+      "description": "Shows a busy indicator and suppresses activation without shifting layout.",
+      "default": false,
+      "reflectsAttribute": true,
+      "bindable": true,
+      "visuallyEditable": true
+    }
+  ],
+  "states": [
+    {
+      "name": "disabled",
+      "kind": "functional",
+      "description": "Button is disabled.",
+      "controllable": true,
+      "observable": true,
+      "previewable": true,
+      "property": "disabled"
+    },
+    {
+      "name": "loading",
+      "kind": "functional",
+      "description": "Button is busy.",
+      "controllable": true,
+      "observable": true,
+      "previewable": true,
+      "property": "loading",
+      "cssState": "loading"
+    },
+    {
+      "name": "focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus ring is visible.",
+      "controllable": false,
+      "observable": true,
+      "previewable": true
+    }
+  ],
+  "events": [],
+  "methods": [
+    { "name": "focus", "description": "Moves focus to the internal button element." },
+    { "name": "blur", "description": "Removes focus from the internal button element." }
+  ],
+  "slots": [
+    { "name": "", "description": "Primary button label.", "cardinality": "multiple" },
+    { "name": "start", "description": "Leading icon or visual.", "cardinality": "optional" },
+    { "name": "end", "description": "Trailing icon or visual.", "cardinality": "optional" }
+  ],
+  "styles": {
+    "hostDisplay": "inline-flex",
+    "tokens": [
+      {
+        "name": "--lui-button-radius",
+        "layer": "component",
+        "description": "Border radius override."
+      }
+    ],
+    "parts": [
+      { "name": "base", "description": "The native <button> element." },
+      { "name": "label", "description": "Wrapper around the default slot." }
+    ]
+  },
+  "layout": {
+    "intrinsicSize": "control-height",
+    "sizingModes": ["auto", "fixed", "fill"],
+    "canGrow": false,
+    "canShrink": true,
+    "flexGridBehavior": "Shrinks gracefully with ellipsis on long labels.",
+    "multiline": false,
+    "resizable": false,
+    "overflow": "ellipsis"
+  }
+}

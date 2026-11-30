@@ -1,0 +1,555 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://simplelambda.dev/schemas/lambdaui/contract/v1.1.0.json",
+  "title": "LambdaUI Component Contract Extension (x-lui) v1.1.0",
+  "description": "Formal schema for the x-lui extension attached to Custom Elements Manifest declarations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["identity", "properties", "states", "events", "slots", "styles", "layout"],
+  "properties": {
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "contractVersion",
+        "package",
+        "tagName",
+        "entrypoint",
+        "stability"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9.-]*$"
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 4 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "typography",
+            "content",
+            "actions",
+            "inputs",
+            "selection",
+            "forms",
+            "feedback",
+            "layout",
+            "overlays",
+            "navigation",
+            "data",
+            "other"
+          ]
+        },
+        "contractVersion": { "type": "string", "enum": ["1.0.0", "1.1.0"] },
+        "package": { "type": "string", "minLength": 1 },
+        "tagName": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*-[a-z0-9-]+$"
+        },
+        "entrypoint": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["primitive", "component", "composite", "layout", "template"]
+        },
+        "stability": {
+          "type": "string",
+          "enum": ["experimental", "beta", "stable", "deprecated"]
+        },
+        "deprecation": { "$ref": "#/definitions/deprecation" }
+      }
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "concept", "type", "description"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "concept": {
+            "type": "string",
+            "enum": [
+              "content",
+              "config",
+              "variant",
+              "tone",
+              "size",
+              "state",
+              "appearance",
+              "layout"
+            ]
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "content",
+              "appearance",
+              "layout",
+              "behavior",
+              "data",
+              "state",
+              "accessibility",
+              "advanced"
+            ]
+          },
+          "exposure": {
+            "type": "string",
+            "enum": ["configurable", "observable", "technical"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "enum",
+              "array",
+              "object",
+              "resource",
+              "color",
+              "length",
+              "schema"
+            ]
+          },
+          "description": { "type": "string", "minLength": 1 },
+          "default": {},
+          "required": { "type": "boolean" },
+          "allowedValues": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": ["string", "number"] }
+          },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "step": { "type": "number" },
+          "minLength": { "type": "integer", "minimum": 0 },
+          "maxLength": { "type": "integer", "minimum": 0 },
+          "pattern": { "type": "string" },
+          "unit": { "type": "string" },
+          "nullable": { "type": "boolean" },
+          "readonly": { "type": "boolean" },
+          "mutableAtRuntime": { "type": "boolean" },
+          "bindable": { "type": "boolean" },
+          "visuallyEditable": { "type": "boolean" },
+          "serializable": { "type": "boolean" },
+          "programmaticOnly": { "type": "boolean" },
+          "reflectsAttribute": { "type": "boolean" },
+          "attribute": { "type": "string" },
+          "translatable": { "type": "boolean" },
+          "deprecated": { "$ref": "#/definitions/deprecation" },
+          "schema": { "type": "object" },
+          "editor": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["control"],
+            "properties": {
+              "control": { "$ref": "#/definitions/editorControl" },
+              "optionLabels": {
+                "type": "object",
+                "additionalProperties": { "type": "string" }
+              },
+              "order": { "type": "integer" },
+              "constraints": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "lteProperty": { "type": "string" },
+                  "gteProperty": { "type": "string" },
+                  "uniqueItemKey": { "type": "string" },
+                  "relevantWhen": {
+                    "type": "object",
+                    "additionalProperties": { "type": ["string", "number", "boolean"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "kind", "description", "controllable", "observable", "previewable"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["functional", "interaction"] },
+          "description": { "type": "string", "minLength": 1 },
+          "controllable": { "type": "boolean" },
+          "observable": { "type": "boolean" },
+          "previewable": { "type": "boolean" },
+          "property": { "type": "string" },
+          "cssState": { "type": "string" }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "standard",
+          "description",
+          "when",
+          "bubbles",
+          "composed",
+          "cancelable",
+          "userInitiatedOnly",
+          "whenDisabledOrReadonly"
+        ],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "standard": { "type": "boolean" },
+          "description": { "type": "string", "minLength": 1 },
+          "when": { "type": "string", "minLength": 1 },
+          "type": { "type": "string" },
+          "hasPayload": { "type": "boolean" },
+          "payloadSchema": { "type": "object" },
+          "bubbles": { "type": "boolean" },
+          "composed": { "type": "boolean" },
+          "cancelable": { "type": "boolean" },
+          "updatesProperty": { "type": "string" },
+          "payloadProperty": { "type": "string" },
+          "valueSource": { "type": "string", "enum": ["payload", "property"] },
+          "userInitiatedOnly": { "type": "boolean" },
+          "whenDisabledOrReadonly": {
+            "type": "string",
+            "enum": ["suppressed", "allowed", "readonly-suppressed"]
+          }
+        }
+      }
+    },
+    "methods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "type", "description"],
+              "properties": {
+                "name": { "type": "string" },
+                "type": { "type": "string" },
+                "optional": { "type": "boolean" },
+                "description": { "type": "string" }
+              }
+            }
+          },
+          "returns": { "type": "string" },
+          "throws": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description", "cardinality"],
+        "properties": {
+          "name": { "type": "string" },
+          "label": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "allowedContent": { "type": "string" },
+          "allowedContentTypes": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["text", "element"] }
+          },
+          "allowsText": { "type": "boolean" },
+          "allowsElements": { "type": "boolean" },
+          "allowedElements": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "cardinality": { "type": "string", "enum": ["single", "multiple", "optional"] },
+          "minItems": { "type": "integer", "minimum": 0 },
+          "maxItems": { "type": "integer", "minimum": 1 },
+          "required": { "type": "boolean" },
+          "defaultContent": { "type": "string" },
+          "defaultNodes": {
+            "type": "array",
+            "items": { "$ref": "#/definitions/declarativeNode" }
+          },
+          "semanticConstraints": { "type": "string" }
+        }
+      }
+    },
+    "styles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hostDisplay", "tokens", "parts"],
+      "properties": {
+        "hostDisplay": {
+          "type": "string",
+          "enum": ["inline", "inline-block", "inline-flex", "block", "flex", "grid", "contents"]
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "layer", "description"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^--[a-z][a-z0-9-]*$" },
+              "label": { "type": "string", "minLength": 1 },
+              "layer": { "type": "string", "enum": ["global", "semantic", "component"] },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "color",
+                  "length",
+                  "number",
+                  "opacity",
+                  "font-family",
+                  "font-weight",
+                  "duration",
+                  "shadow",
+                  "spacing",
+                  "radius",
+                  "other"
+                ]
+              },
+              "description": { "type": "string", "minLength": 1 },
+              "default": { "type": "string" },
+              "unit": { "type": "string" },
+              "inheritsFrom": { "type": "string" },
+              "localOverride": { "type": "boolean" }
+            }
+          }
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "description"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "description": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intrinsicSize",
+        "sizingModes",
+        "canGrow",
+        "canShrink",
+        "flexGridBehavior",
+        "multiline",
+        "resizable",
+        "overflow"
+      ],
+      "properties": {
+        "intrinsicSize": {
+          "type": "string",
+          "enum": ["content", "control-height", "fill-inline", "fixed"]
+        },
+        "minWidth": { "type": "string" },
+        "maxWidth": { "type": "string" },
+        "minHeight": { "type": "string" },
+        "maxHeight": { "type": "string" },
+        "sizingModes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "enum": ["auto", "fixed", "fill"] }
+        },
+        "canGrow": { "type": "boolean" },
+        "canShrink": { "type": "boolean" },
+        "flexGridBehavior": { "type": "string" },
+        "multiline": { "type": "boolean" },
+        "resizable": { "type": "boolean" },
+        "interactiveResizable": { "type": "boolean" },
+        "editorResizable": { "type": "boolean" },
+        "overflow": {
+          "type": "string",
+          "enum": ["visible", "hidden", "ellipsis", "scroll", "wrap"]
+        }
+      }
+    },
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "components": { "type": "array", "items": { "type": "string" } },
+        "exportedParts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "part", "as"],
+            "properties": {
+              "from": { "type": "string" },
+              "part": { "type": "string" },
+              "as": { "type": "string" }
+            }
+          }
+        },
+        "replaceableRegions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "editor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "icon", "description"],
+      "properties": {
+        "category": { "type": "string" },
+        "icon": { "type": "string" },
+        "description": { "type": "string" },
+        "propertyGroups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "properties"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "properties": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "controls": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/editorControl" }
+        },
+        "defaultInsertProps": { "type": "object" },
+        "defaultSlotContent": { "type": "string" },
+        "defaultInsertSlots": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "array",
+                "items": {
+                  "oneOf": [{ "type": "string" }, { "$ref": "#/definitions/declarativeNode" }]
+                }
+              }
+            ]
+          }
+        },
+        "previewStates": { "type": "array", "items": { "type": "string" } },
+        "compositionConstraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allowedParents": { "type": "array", "items": { "type": "string" } },
+            "allowedChildren": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "code"],
+            "properties": {
+              "title": { "type": "string" },
+              "code": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "optional", "description", "fallbackBehavior"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "optional": { "type": "boolean" },
+          "description": { "type": "string", "minLength": 1 },
+          "fallbackBehavior": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "editorControl": {
+      "type": "string",
+      "enum": [
+        "text",
+        "textarea",
+        "number",
+        "integer",
+        "boolean",
+        "select",
+        "segmented",
+        "color",
+        "icon",
+        "length",
+        "resource",
+        "array",
+        "object",
+        "json",
+        "tree",
+        "reference"
+      ]
+    },
+    "deprecation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["since", "reason"],
+      "properties": {
+        "since": { "type": "string" },
+        "reason": { "type": "string" },
+        "replacement": { "type": "string" }
+      }
+    },
+    "declarativeNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tagName"],
+      "properties": {
+        "component": { "type": "string", "minLength": 1 },
+        "tagName": { "type": "string", "minLength": 1 },
+        "package": { "type": "string", "minLength": 1 },
+        "properties": { "type": "object" },
+        "slots": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "array",
+                "items": {
+                  "oneOf": [{ "type": "string" }, { "$ref": "#/definitions/declarativeNode" }]
+                }
+              }
+            ]
+          }
+        },
+        "tokens": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    }
+  }
+}
