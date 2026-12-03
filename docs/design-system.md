@@ -34,3 +34,17 @@ applyAccent('#d97706'); // automatically picks readable dark/light --lui-on-acce
 ```
 
 LambdaUI never writes to `localStorage` or persists theme state — the host application owns persistence.
+
+## Composing Workspaces
+
+Use AppShell's optional `sidebar`, `header`, `aside` and `footer` slots around the main workspace. Use Sidebar for navigation and SplitPane for adjacent resizable content. Use Surface for general-purpose inspectors and tool panels. Set a block size on the shell's container to give its scroll regions a height budget.
+
+Toolbar's default slot holds leading controls. Named `center` and `end` slots accept multiple items. With only a default slot, `justify` distributes the individual children. With named regions, it distributes the regions. A Toolbar can wrap, scroll in a constrained pane, or inherit the surrounding surface with `variant="plain"`. Read the [composition and icon guide](composition-and-icons.md) for executable patterns and editor integration.
+
+## Icon-First Actions
+
+Prefer a default-size ghost IconButton for familiar actions such as saving, copying, closing or zooming. Keep visible text for ambiguous, uncommon, primary or consequential actions. Provide an accessible `label` for every icon-only action. For a keyboard-visible hint, wrap the control in Tooltip and set `tooltip=""` on IconButton. Use a single icon collection for ordinary UI controls. Use the same theme tokens, focus treatment and density across action groups.
+
+The official [LambdaUI design skill](../skills/lambdaui-design/SKILL.md) ships in the npm package at `@simplelambda/lambdaui/skills/lambdaui-design/SKILL.md`.
+
+For project-level discovery, copy the packaged file to `.agents/skills/lambdaui-design/SKILL.md` in the consuming project.

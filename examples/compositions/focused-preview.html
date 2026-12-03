@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-lui-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focused Preview — LambdaUI</title>
+    <link rel="stylesheet" href="../../src/styles/lambdaui.css" />
+    <link rel="stylesheet" href="../../src/styles/fonts.css" />
+    <link rel="stylesheet" href="../shared/gallery.css" />
+    <style>
+      html, body { block-size: 100%; margin: 0; }
+      #preview-shell::part(footer) { padding: 0; }
+      #preview-shell::part(main) { scrollbar-gutter: stable both-edges; }
+      .document { padding-block-start: var(--lui-space-8); }
+      .document p { line-height: var(--lui-leading-relaxed); }
+      .document h2 { font-size: 1.15em; line-height: var(--lui-leading-snug); }
+      .document h2 + p { color: var(--lui-text-secondary); }
+      .reading-copy { max-inline-size: 66ch; text-align: start; }
+      .page-counter { font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <lui-app-shell id="preview-shell">
+      <lui-toolbar slot="header" label="Preview actions" variant="plain">
+        <lui-link href="../components/toolbar.html">Back to editor</lui-link>
+        <lui-text slot="center" weight="semibold">Publication Preview</lui-text>
+        <lui-stack slot="end" direction="row" align="center" gap="1" role="group" aria-label="Zoom">
+          <lui-icon-button id="zoom-out" icon="minus" label="Zoom out"></lui-icon-button>
+          <lui-text id="zoom-level" class="page-counter" role="status">100%</lui-text>
+          <lui-icon-button id="zoom-in" icon="plus" label="Zoom in"></lui-icon-button>
+        </lui-stack>
+      </lui-toolbar>
+      <lui-page-layout class="document" max-width="sm">
+        <lui-page-header slot="header" heading="December Release Notes"
+          description="Documentation · December 2026" variant="plain" direction="column" gap="2">
+          <lui-icon slot="icon" name="file" size="xl"></lui-icon>
+        </lui-page-header>
+        <article class="reading-copy">
+          <h2>Review changes side by side</h2>
+          <p>Resize the editor and inspector independently. Navigation stays in place while you compare schema changes and check the rendered document.</p>
+          <h2>A searchable icon catalog</h2>
+          <p>Search by name or category, preview results locally, and choose a recognizable action icon before adding it to a toolbar.</p>
+        </article>
+      </lui-page-layout>
+      <lui-status-bar slot="footer" variant="plain" wrap>
+        <span>Draft preview</span>
+        <span slot="end">1 page</span>
+      </lui-status-bar>
+    </lui-app-shell>
+    <script type="module">
+      import '../../src/index.ts';
+
+      let zoom = 100;
+      const copy = document.querySelector('.reading-copy');
+      const status = document.getElementById('zoom-level');
+      const changeZoom = (offset) => {
+        zoom = Math.min(175, Math.max(75, zoom + offset));
+        copy.style.fontSize = `${zoom}%`;
+        status.textContent = `${zoom}%`;
+      };
+      document.getElementById('zoom-in').addEventListener('click', () => changeZoom(25));
+      document.getElementById('zoom-out').addEventListener('click', () => changeZoom(-25));
+    </script>
+  </body>
+</html>

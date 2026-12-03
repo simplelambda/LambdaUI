@@ -1,5 +1,7 @@
 import { defineContract, CONTRACT_VERSION } from '../../contract/types.js';
 
+import { layoutAlignments, layoutDistributions, layoutGaps } from '../../core/layout.js';
+
 export const contract = defineContract({
   identity: {
     id: 'lui.stack',
@@ -15,10 +17,11 @@ export const contract = defineContract({
   },
   properties: [
     { name: 'direction', concept: 'layout', type: 'enum', description: 'Flex direction.', default: 'column', allowedValues: ['column', 'row'], reflectsAttribute: true, visuallyEditable: true },
-    { name: 'gap', concept: 'layout', type: 'enum', description: 'Spacing token between items.', default: '3', allowedValues: ['0', '1', '2', '3', '4', '5', '6', '8'], reflectsAttribute: true, visuallyEditable: true },
-    { name: 'align', concept: 'layout', type: 'enum', description: 'Cross-axis alignment.', default: 'stretch', allowedValues: ['stretch', 'start', 'center', 'end', 'baseline'], reflectsAttribute: true, visuallyEditable: true },
-    { name: 'justify', concept: 'layout', type: 'enum', description: 'Main-axis distribution.', default: 'start', allowedValues: ['start', 'center', 'end', 'between', 'around'], reflectsAttribute: true, visuallyEditable: true },
+    { name: 'gap', concept: 'layout', type: 'enum', description: 'Spacing token between items.', default: '3', allowedValues: layoutGaps, reflectsAttribute: true, visuallyEditable: true },
+    { name: 'align', concept: 'layout', type: 'enum', description: 'Cross-axis alignment.', default: 'stretch', allowedValues: layoutAlignments, reflectsAttribute: true, visuallyEditable: true },
+    { name: 'justify', concept: 'layout', type: 'enum', description: 'Main-axis distribution.', default: 'start', allowedValues: layoutDistributions, reflectsAttribute: true, visuallyEditable: true },
     { name: 'wrap', concept: 'layout', type: 'boolean', description: 'Allows items to wrap onto multiple lines.', default: false, reflectsAttribute: true, visuallyEditable: true },
+    { name: 'width', concept: 'layout', type: 'enum', description: 'Auto participates in the parent layout. Fit shrink-wraps to content.', default: 'auto', allowedValues: ['auto', 'fit'], reflectsAttribute: true, visuallyEditable: true },
   ],
   states: [],
   events: [],

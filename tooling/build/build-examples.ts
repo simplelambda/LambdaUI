@@ -91,6 +91,20 @@ buildSync({
   minify: true,
 });
 
+// Include the full icon catalog and previews only on the icon picker gallery page.
+for (const [dir, format] of [[staticDir, 'esm'], [standaloneDir, 'iife']] as const) {
+  buildSync({
+    entryPoints: [resolve(root, 'examples/shared/icon-picker-demo.js')],
+    outfile: join(dir, `assets/icon-picker-demo.${format}.js`),
+    bundle: true,
+    format,
+    globalName: format === 'iife' ? 'LuiIconPickerDemo' : undefined,
+    target: 'es2022',
+    minify: true,
+  });
+  cpSync(resolve(root, 'src/foundations/icons/LUCIDE-LICENSE.txt'), join(dir, 'assets/LUCIDE-LICENSE.txt'));
+}
+
 // 3. Copy local CSS, template-boot, and self-hosted fonts into both distributions
 buildSync({
   entryPoints: [resolve(root, 'templates/shared/template-boot.js')],
@@ -164,6 +178,7 @@ function transformHtml(htmlContent: string, relPath: string, mode: 'static' | 's
   out = out.replace(/<script\s+type="module">([\s\S]*?)<\/script>/gi, (_, rawBody: string) => {
     const usesAppendLog = rawBody.includes('appendEventLog');
     const usesListIcons = rawBody.includes('listIcons');
+    const usesIconPickerDemo = rawBody.includes('configureIconPicker');
 
     // Strip all static ES import lines
     const cleanedBody = rawBody
@@ -180,6 +195,10 @@ function transformHtml(htmlContent: string, relPath: string, mode: 'static' | 's
       if (usesListIcons) {
         imports.push(`import { listIcons } from '${prefix}assets/lambdaui.esm.js';`);
       }
+      if (usesIconPickerDemo) {
+        imports.push(`import { registerLucideIcon } from '${prefix}assets/lambdaui.esm.js';`);
+        imports.push(`import { configureIconPicker } from '${prefix}assets/icon-picker-demo.esm.js';`);
+      }
       return `<script type="module">\n${imports.join('\n')}\n${cleanedBody}\n    </script>`;
     }
 
@@ -187,13 +206,19 @@ function transformHtml(htmlContent: string, relPath: string, mode: 'static' | 's
     const helpers: string[] = [];
     if (usesAppendLog) helpers.push('const { appendEventLog } = window.LuiGallery;');
     if (usesListIcons) helpers.push('const { listIcons } = window.LambdaUI;');
+    if (usesIconPickerDemo) {
+      helpers.push('const { registerLucideIcon } = window.LambdaUI;', 'const { configureIconPicker } = window.LuiIconPickerDemo;');
+    }
+    const demoScript = usesIconPickerDemo
+      ? `\n    <script src="${prefix}assets/icon-picker-demo.iife.js"></script>`
+      : '';
 
     const inlineBlock =
       cleanedBody.length > 0
         ? `\n    <script>\n      window.addEventListener('DOMContentLoaded', () => {\n        ${helpers.join('\n        ')}\n        ${cleanedBody}\n      });\n    </script>`
         : '';
 
-    return `<script src="${prefix}assets/lambdaui.iife.js"></script>\n    <script src="${prefix}assets/gallery.iife.js"></script>${inlineBlock}`;
+    return `<script src="${prefix}assets/lambdaui.iife.js"></script>\n    <script src="${prefix}assets/gallery.iife.js"></script>${demoScript}${inlineBlock}`;
   });
 
   return out;

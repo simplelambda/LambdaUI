@@ -229,6 +229,8 @@
         "lui-app-shell",
         "lui-sidebar",
         "lui-toolbar",
+        "lui-icon",
+        "lui-icon-button",
         "lui-split-pane",
         "lui-tabs",
         "lui-chart",

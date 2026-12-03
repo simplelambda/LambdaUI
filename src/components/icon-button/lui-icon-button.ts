@@ -25,6 +25,14 @@ export class LuiIconButton extends LuiElement {
         width: var(--_height);
         padding: 0;
       }
+      button[aria-pressed='true'] {
+        background: var(--lui-accent-subtle);
+        border-color: var(--lui-accent-border);
+        color: var(--lui-accent-text);
+      }
+      button[aria-pressed='true']:hover:not(:disabled) {
+        background: var(--lui-accent-subtle-hover);
+      }
       .action-content {
         display: inline-flex;
         align-items: center;
@@ -40,6 +48,9 @@ export class LuiIconButton extends LuiElement {
   @property({ type: String, reflect: true }) size: ActionSize = 'md';
   @property({ type: Boolean, reflect: true }) disabled = false;
   @property({ type: Boolean, reflect: true }) loading = false;
+  @property({ type: Boolean, reflect: true }) toggle = false;
+  @property({ type: Boolean, reflect: true }) pressed = false;
+  @property({ type: String }) tooltip?: string;
 
   @query('button')
   private _button?: HTMLButtonElement;
@@ -79,6 +90,11 @@ export class LuiIconButton extends LuiElement {
     if (this.disabled || this.loading) {
       e.preventDefault();
       e.stopImmediatePropagation();
+      return;
+    }
+    if (this.toggle) {
+      this.pressed = !this.pressed;
+      this.emit('lui-change', { pressed: this.pressed });
     }
   };
 
@@ -92,7 +108,8 @@ export class LuiIconButton extends LuiElement {
         ?disabled=${this.disabled}
         aria-busy=${this.loading ? 'true' : nothing}
         aria-label=${this.label}
-        title=${this.label || nothing}
+        aria-pressed=${this.toggle ? String(this.pressed) : nothing}
+        title=${(this.tooltip ?? this.label) || nothing}
         @click=${this.handleClick}
       >
         <span class="action-content">

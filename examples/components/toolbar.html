@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toolbar Compositions — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+    <style>
+      .canvas { min-inline-size: 0; background: var(--lui-bg); }
+      .work-area { border-block: 1px solid var(--lui-border); }
+      .note {
+        padding: var(--lui-space-6);
+        max-inline-size: 40rem;
+        overflow-wrap: anywhere;
+      }
+      .note p { color: var(--lui-text-secondary); }
+      .editor-status { font-variant-numeric: tabular-nums; }
+      #mobile-commands { max-inline-size: 16rem; }
+    </style>
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Toolbar Compositions</h1>
+            <p>Document controls across an editor, its preview and its page header.</p>
+          </div>
+          <section class="demo-section" aria-labelledby="editor-heading">
+            <lui-page-header id="editor-heading" heading="Release Notes" heading-level="2"
+              description="Draft for the December release" variant="plain" align="center">
+              <lui-icon slot="icon" name="file" size="xl"></lui-icon>
+              <lui-toolbar slot="actions" label="Sharing actions" variant="plain" padding="none" justify="end">
+                <lui-icon-button icon="copy" label="Copy link" data-action="Link copied"></lui-icon-button>
+                <lui-icon-button icon="download" label="Export notes" data-action="Export ready"></lui-icon-button>
+                <lui-button variant="solid" data-action="Draft published">Publish notes</lui-button>
+              </lui-toolbar>
+            </lui-page-header>
+            <lui-surface class="canvas" padding="none">
+              <lui-toolbar id="document-toolbar" label="Document actions" variant="plain">
+                <div role="group" aria-label="Edit history">
+                  <lui-icon-button icon="undo" label="Undo last edit" data-action="Edit undone"></lui-icon-button>
+                  <lui-icon-button icon="redo" label="Redo last edit" disabled></lui-icon-button>
+                </div>
+                <lui-text slot="center" weight="semibold">December release</lui-text>
+                <lui-icon-button slot="end" icon="eye" label="Show preview" toggle pressed></lui-icon-button>
+                <lui-tooltip slot="end" text="Save draft">
+                  <lui-icon-button icon="save" label="Save draft" tooltip="" data-action="Draft saved"></lui-icon-button>
+                </lui-tooltip>
+              </lui-toolbar>
+              <lui-stack direction="row" gap="0" class="work-area">
+                <lui-toolbar orientation="vertical" variant="plain" padding="sm" label="Document tools">
+                  <lui-icon-button icon="type" label="Text tool" toggle pressed></lui-icon-button>
+                  <lui-icon-button icon="link" label="Link tool" toggle></lui-icon-button>
+                  <lui-icon-button icon="list-tree" label="Show outline" toggle></lui-icon-button>
+                </lui-toolbar>
+                <article class="note">
+                  <lui-heading level="3" size="lg">A faster review workflow</lui-heading>
+                  <p>Review and compare schema changes in a workspace with independent, resizable panels.</p>
+                </article>
+              </lui-stack>
+              <lui-status-bar variant="plain" wrap>
+                <span class="editor-status" id="editor-status">Draft saved</span>
+                <span slot="end">Markdown</span>
+                <span slot="end">UTF-8</span>
+              </lui-status-bar>
+            </lui-surface>
+          </section>
+          <section class="demo-section" aria-labelledby="preview-heading">
+            <h2 id="preview-heading">Preview Controls</h2>
+            <div class="demo-canvas">
+              <lui-toolbar label="Preview scale" justify="center">
+                <lui-icon-button icon="minus" label="Zoom out" id="preview-zoom-out"></lui-icon-button>
+                <lui-text id="preview-zoom" role="status">100%</lui-text>
+                <lui-icon-button icon="plus" label="Zoom in" id="preview-zoom-in"></lui-icon-button>
+              </lui-toolbar>
+            </div>
+          </section>
+          <p><lui-link href="../compositions/focused-preview.html">Open publication preview</lui-link></p>
+          <section class="demo-section" aria-labelledby="overflow-heading">
+            <h2 id="overflow-heading">Commands in a Narrow Pane</h2>
+            <div class="demo-canvas">
+              <lui-toolbar id="mobile-commands" label="Document commands" justify="start" wrap="nowrap" overflow="auto">
+                <lui-icon-button icon="plus" label="New document" data-action="New document opened"></lui-icon-button>
+                <lui-icon-button icon="folder" label="Open document" data-action="Document opened"></lui-icon-button>
+                <lui-icon-button icon="upload" label="Import file" data-action="File imported"></lui-icon-button>
+                <lui-icon-button icon="download" label="Download file" data-action="File downloaded"></lui-icon-button>
+                <lui-icon-button icon="settings" label="Settings" data-action="Settings opened"></lui-icon-button>
+                <lui-icon-button icon="help-circle" label="Help" data-action="Help opened"></lui-icon-button>
+              </lui-toolbar>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/index.ts';
+
+      const status = document.getElementById('editor-status');
+      document.querySelectorAll('[data-action]').forEach((action) => {
+        action.addEventListener('click', () => { status.textContent = action.dataset.action; });
+      });
+      const zoomLevel = document.getElementById('preview-zoom');
+      let zoom = 100;
+      const changeZoom = (offset) => {
+        zoom = Math.min(175, Math.max(75, zoom + offset));
+        zoomLevel.textContent = `${zoom}%`;
+      };
+      document.getElementById('preview-zoom-out').addEventListener('click', () => changeZoom(-25));
+      document.getElementById('preview-zoom-in').addEventListener('click', () => changeZoom(25));
+
+      const preview = document.querySelector('.note');
+      document.querySelector('lui-icon-button[icon="eye"]').addEventListener('lui-change', ({ detail }) => {
+        preview.hidden = !detail.pressed;
+      });
+    </script>
+  </body>
+</html>

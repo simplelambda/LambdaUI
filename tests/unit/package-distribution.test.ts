@@ -39,6 +39,10 @@ describe('Package distribution integrity (@simplelambda/lambdaui)', () => {
     const requiredFiles = [
       'dist/index.js',
       'dist/index.d.ts',
+      'dist/foundations/icons/lucide-catalog.json',
+      'dist/foundations/icons/catalog.js',
+      'dist/foundations/icons/LUCIDE-LICENSE.txt',
+      'dist/skills/lambdaui-design/SKILL.md',
       'dist/custom-elements.json',
       'dist/contract/index.js',
       'dist/contract/index.d.ts',
@@ -58,5 +62,6 @@ describe('Package distribution integrity (@simplelambda/lambdaui)', () => {
     const bundle = readFileSync(resolve(root, 'dist/bundle/lambdaui.js'), 'utf8');
     expect(bundle).not.toContain('ajv-formats');
     expect(bundle).not.toContain('compileSchema');
+    expect(bundle).not.toContain('circle-exclamation-point');
   });
 });

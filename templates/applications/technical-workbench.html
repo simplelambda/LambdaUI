@@ -72,27 +72,26 @@
   <body class="tpl-viewport">
     <lui-app-shell id="wb-shell" padding="none">
       <!-- Persistent Header -->
-      <lui-toolbar slot="header" label="Workbench toolbar">
+      <lui-toolbar slot="header" label="Workbench toolbar" variant="plain">
         <lui-icon-button
           id="wb-mobile-btn"
           class="mobile-menu-btn"
           icon="menu"
           label="Toggle navigation"
           variant="ghost"
-          size="sm"
         ></lui-icon-button>
         <lui-combobox id="wb-target" placeholder="Select runtime target..." style="width: 16rem;"></lui-combobox>
-        <lui-button slot="end" id="wb-run-btn" size="sm" variant="solid">Run Diagnostics</lui-button>
-        <lui-button slot="end" id="wb-theme-btn" size="sm" variant="ghost" tone="neutral">Dark mode</lui-button>
+        <lui-button slot="end" id="wb-run-btn" variant="solid">Run Diagnostics</lui-button>
+        <lui-icon-button slot="end" id="wb-theme-btn" icon="moon" label="Switch to dark mode"></lui-icon-button>
       </lui-toolbar>
 
       <!-- Persistent Sidebar -->
       <lui-sidebar id="wb-sidebar" slot="sidebar" value="workspace" collapsible resizable label="Workbench navigation">
         <div slot="header" class="brand-lockup">
-          <lui-badge tone="info" size="sm">WB</lui-badge>
+          <lui-icon name="terminal" size="lg"></lui-icon>
           <span>Workbench</span>
         </div>
-        <lui-badge slot="header-compact" tone="info" size="sm">WB</lui-badge>
+        <lui-icon slot="header-compact" name="terminal" size="lg"></lui-icon>
         <lui-sidebar-group heading="Tools">
           <lui-sidebar-item value="workspace" icon="code" selected>Workspace</lui-sidebar-item>
           <lui-sidebar-item value="monitoring" icon="activity">Monitoring</lui-sidebar-item>
@@ -309,7 +308,8 @@
       const themeBtn = document.getElementById('wb-theme-btn');
       const syncTheme = () => {
         const isDark = document.documentElement.getAttribute('data-lui-theme') === 'dark';
-        themeBtn.textContent = isDark ? 'Light mode' : 'Dark mode';
+        themeBtn.icon = isDark ? 'sun' : 'moon';
+        themeBtn.label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
       };
       syncTheme();
       themeBtn.addEventListener('click', () => {

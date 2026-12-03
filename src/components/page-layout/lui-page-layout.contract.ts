@@ -1,5 +1,7 @@
 import { defineContract, CONTRACT_VERSION } from '../../contract/types.js';
 
+import { layoutGaps } from '../../core/layout.js';
+
 export const contract = defineContract({
   identity: {
     id: 'lui.page-layout',
@@ -15,6 +17,8 @@ export const contract = defineContract({
   },
   properties: [
     { name: 'maxWidth', concept: 'layout', type: 'enum', description: 'Content measure preset.', default: 'lg', allowedValues: ['sm', 'md', 'lg', 'full'], attribute: 'max-width', reflectsAttribute: true, visuallyEditable: true },
+    { name: 'align', concept: 'layout', type: 'enum', description: 'Logical position of the constrained content.', default: 'center', allowedValues: ['start', 'center', 'end'], reflectsAttribute: true, visuallyEditable: true },
+    { name: 'gap', concept: 'layout', type: 'enum', description: 'Spacing token between page sections.', default: '6', allowedValues: layoutGaps, reflectsAttribute: true, visuallyEditable: true },
   ],
   states: [],
   events: [],
@@ -23,7 +27,7 @@ export const contract = defineContract({
     { name: '', description: 'Main page sections.', cardinality: 'multiple' },
     { name: 'footer', description: 'Optional bottom actions or notes.', cardinality: 'optional' },
   ],
-  styles: { hostDisplay: 'block', tokens: [{ name: '--lui-space-6', layer: 'global', description: 'Section gap.' }], parts: [{ name: 'base', description: 'Constrained page container.' }] },
+  styles: { hostDisplay: 'block', tokens: [{ name: '--lui-page-layout-gap', layer: 'component', description: 'Section gap.' }], parts: [{ name: 'base', description: 'Constrained page container.' }] },
   composition: { replaceableRegions: ['header', '', 'footer'] },
   layout: { intrinsicSize: 'fill-inline', sizingModes: ['fill'], canGrow: true, canShrink: true, flexGridBehavior: 'Centered max-width vertical stack.', multiline: true, resizable: false, overflow: 'visible' },
 });

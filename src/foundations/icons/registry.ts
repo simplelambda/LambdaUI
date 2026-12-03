@@ -82,13 +82,20 @@ export function registerIcons(icons: Record<string, IconDefinition | string>): v
  */
 export function registerLucideIcon(
   name: string,
-  iconNode: ReadonlyArray<readonly [string, Record<string, string | number>]>,
+  iconNode: ReadonlyArray<readonly [string, Readonly<Record<string, string | number | undefined>>]>,
 ): void {
   const body = iconNode
     .map(([tag, attrs]) => {
       const attrStr = Object.entries(attrs)
-        .filter(([k]) => k !== 'key')
-        .map(([k, v]) => `${k}="${String(v)}"`)
+        .filter(([key, value]) => key !== 'key' && value !== undefined)
+        .map(([key, value]) => {
+          if (!/^[a-zA-Z][\w:.-]*$/.test(key)) {
+            throw new Error(`LambdaUI icon "${name}" rejected: invalid SVG attribute name.`);
+          }
+          const escaped = String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+            .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+          return `${key}="${escaped}"`;
+        })
         .join(' ');
       return `<${tag} ${attrStr} />`;
     })

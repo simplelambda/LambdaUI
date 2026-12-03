@@ -92,3 +92,7 @@ Run `npm run build:examples` once to generate two self-contained outputs from `e
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Composition and Icons
+
+See the [composition and icon authoring guide](docs/composition-and-icons.md) for toolbar recipes, the offline Lucide catalog, selective imports and editor integration. The [LambdaUI design skill](skills/lambdaui-design/SKILL.md) is also distributed in the npm package.

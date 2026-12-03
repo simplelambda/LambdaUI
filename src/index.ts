@@ -34,6 +34,7 @@ export * from './components/grid/index.js';
 export * from './components/heading/index.js';
 export * from './components/icon/index.js';
 export * from './components/icon-button/index.js';
+export * from './components/icon-picker/index.js';
 export * from './components/input/index.js';
 export * from './components/kbd/index.js';
 export * from './components/label/index.js';

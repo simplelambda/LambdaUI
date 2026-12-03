@@ -252,8 +252,8 @@ test.describe('LambdaUI HTML Gallery, Layouts & Integrations E2E', () => {
     });
 
     await page.goto('/examples/inspector/index.html');
-    // All 73 LambdaUI components discovered from dist/custom-elements.json
-    await expect(page.locator('#insp-count')).toHaveText('73');
+    // All 74 LambdaUI components discovered from dist/custom-elements.json
+    await expect(page.locator('#insp-count')).toHaveText('74');
 
     // Select DataTable and verify array editor + declarative JSON export work generically
     await page.locator('.insp-cat-btn[data-tag="lui-data-table"]').click();
@@ -266,7 +266,7 @@ test.describe('LambdaUI HTML Gallery, Layouts & Integrations E2E', () => {
 
     // Load completely unknown external component purely via its standalone manifest + authorize execution
     await page.locator('#insp-load-ext').click();
-    await expect(page.locator('#insp-count')).toHaveText('74');
+    await expect(page.locator('#insp-count')).toHaveText('75');
     await page.locator('#insp-authorize-exec').click();
     await expect(page.locator('#insp-stage acme-kpi-board')).toBeVisible();
     await expect(page.locator('[data-ro-prop="metricCount"]')).toHaveText('2');

@@ -1,5 +1,7 @@
 import { defineContract, CONTRACT_VERSION } from '../../contract/types.js';
 
+import { layoutAlignments, layoutGaps } from '../../core/layout.js';
+
 export const contract = defineContract({
   identity: {
     id: 'lui.grid',
@@ -16,7 +18,10 @@ export const contract = defineContract({
   properties: [
     { name: 'columns', concept: 'layout', type: 'string', description: 'Number of equal columns (e.g. "3") or "auto".', default: 'auto', reflectsAttribute: true, visuallyEditable: true },
     { name: 'minItemWidth', concept: 'layout', type: 'length', description: 'Minimum track width when columns="auto".', default: '15rem', attribute: 'min-item-width', reflectsAttribute: true, visuallyEditable: true },
-    { name: 'gap', concept: 'layout', type: 'enum', description: 'Spacing token between cells.', default: '4', allowedValues: ['0', '1', '2', '3', '4', '5', '6', '8'], reflectsAttribute: true, visuallyEditable: true },
+    { name: 'gap', concept: 'layout', type: 'enum', description: 'Spacing token between cells.', default: '4', allowedValues: layoutGaps, reflectsAttribute: true, visuallyEditable: true },
+    { name: 'align', concept: 'layout', type: 'enum', description: 'Block-axis alignment of items within each grid cell.', default: 'stretch', allowedValues: layoutAlignments, reflectsAttribute: true, visuallyEditable: true },
+    { name: 'justify', concept: 'layout', type: 'enum', description: 'Inline-axis alignment of items within each grid cell.', default: 'stretch', allowedValues: ['start', 'center', 'end', 'stretch'], reflectsAttribute: true, visuallyEditable: true },
+    { name: 'width', concept: 'layout', type: 'enum', description: 'Auto participates in the parent layout. Fit shrink-wraps to content.', default: 'auto', allowedValues: ['auto', 'fit'], reflectsAttribute: true, visuallyEditable: true },
   ],
   states: [],
   events: [],
@@ -28,7 +33,7 @@ export const contract = defineContract({
   },
   layout: {
     intrinsicSize: 'fill-inline',
-    sizingModes: ['fill'],
+    sizingModes: ['auto', 'fill'],
     canGrow: true,
     canShrink: true,
     flexGridBehavior: 'Standard CSS Grid container.',

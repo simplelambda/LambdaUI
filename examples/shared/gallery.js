@@ -44,6 +44,7 @@ const NAV_GROUPS = [
       { label: 'Skeleton', href: '/examples/components/skeleton.html' },
       { label: 'Divider', href: '/examples/components/divider.html' },
       { label: 'Icon', href: '/examples/components/icon.html' },
+      { label: 'Icon Picker', href: '/examples/components/icon-picker.html' },
       { label: 'Spinner', href: '/examples/components/spinner.html' },
     ],
   },
@@ -58,6 +59,8 @@ const NAV_GROUPS = [
   {
     title: 'Composites & Layouts',
     items: [
+      { label: 'Toolbar Compositions', href: '/examples/components/toolbar.html' },
+      { label: 'Focused Preview', href: '/examples/compositions/focused-preview.html' },
       { label: 'AppShell & Sidebar Workspace', href: '/examples/compositions/app-shell.html' },
       { label: 'SplitPane, MasterDetail & Inputs', href: '/examples/compositions/split-pane-and-master-detail.html' },
       { label: 'Basic HTML Form', href: '/examples/compositions/basic-form.html' },

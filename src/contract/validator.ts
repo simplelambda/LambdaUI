@@ -86,8 +86,155 @@ const UNSAFE_CSS_VALUE_RE = /[;{}]|<\/|javascript:|expression\s*\(/i;
 const ajv = new Ajv({ allErrors: true, strict: false });
 addFormats(ajv);
 
+type CspValidateFn = ((data: unknown) => boolean) & {
+  errors?: Array<{ instancePath: string; message: string }> | null;
+};
+
+function resolveLocalRef(root: Record<string, unknown>, ref: string): Record<string, unknown> | null {
+  if (!ref.startsWith('#/')) return null;
+  const parts = ref.slice(2).split('/').map((p) => p.replace(/~1/g, '/').replace(/~0/g, '~'));
+  let cur: unknown = root;
+  for (const part of parts) {
+    if (cur && typeof cur === 'object' && part in (cur as Record<string, unknown>)) {
+      cur = (cur as Record<string, unknown>)[part];
+    } else {
+      return null;
+    }
+  }
+  return isPlainObject(cur) ? cur : null;
+}
+
+function evalJsonSchemaCspSafe(
+  value: unknown,
+  schema: Record<string, unknown>,
+  root: Record<string, unknown>,
+  instancePath: string,
+  errors: Array<{ instancePath: string; message: string }>,
+): void {
+  if (typeof schema.$ref === 'string') {
+    const resolved = resolveLocalRef(root, schema.$ref);
+    if (!resolved) {
+      errors.push({ instancePath, message: `unresolved $ref ${schema.$ref}` });
+      return;
+    }
+    evalJsonSchemaCspSafe(value, resolved, root, instancePath, errors);
+    return;
+  }
+
+  if (schema.const !== undefined && value !== schema.const) {
+    errors.push({ instancePath, message: `must be equal to constant` });
+    return;
+  }
+  if (Array.isArray(schema.enum) && !schema.enum.includes(value)) {
+    errors.push({ instancePath, message: `must be equal to one of the allowed values` });
+    return;
+  }
+
+  if (schema.type !== undefined) {
+    const types = Array.isArray(schema.type) ? schema.type : [schema.type];
+    const matchesType = types.some((t) => {
+      if (t === 'null') return value === null;
+      if (t === 'array') return Array.isArray(value);
+      if (t === 'object') return isPlainObject(value);
+      if (t === 'integer') return typeof value === 'number' && Number.isInteger(value);
+      if (t === 'number') return typeof value === 'number' && Number.isFinite(value);
+      return typeof value === t;
+    });
+    if (!matchesType) {
+      errors.push({ instancePath, message: `must be ${types.join(' or ')}` });
+      return;
+    }
+  }
+
+  if (typeof value === 'string') {
+    if (typeof schema.minLength === 'number' && value.length < schema.minLength) {
+      errors.push({ instancePath, message: `must NOT have fewer than ${schema.minLength} characters` });
+    }
+    if (typeof schema.maxLength === 'number' && value.length > schema.maxLength) {
+      errors.push({ instancePath, message: `must NOT have more than ${schema.maxLength} characters` });
+    }
+  }
+
+  if (typeof value === 'number') {
+    if (typeof schema.minimum === 'number' && value < schema.minimum) {
+      errors.push({ instancePath, message: `must be >= ${schema.minimum}` });
+    }
+    if (typeof schema.maximum === 'number' && value > schema.maximum) {
+      errors.push({ instancePath, message: `must be <= ${schema.maximum}` });
+    }
+  }
+
+  if (Array.isArray(value)) {
+    if (typeof schema.minItems === 'number' && value.length < schema.minItems) {
+      errors.push({ instancePath, message: `must NOT have fewer than ${schema.minItems} items` });
+    }
+    if (typeof schema.maxItems === 'number' && value.length > schema.maxItems) {
+      errors.push({ instancePath, message: `must NOT have more than ${schema.maxItems} items` });
+    }
+    if (isPlainObject(schema.items)) {
+      for (let i = 0; i < value.length; i++) {
+        evalJsonSchemaCspSafe(value[i], schema.items, root, `${instancePath}/${i}`, errors);
+      }
+    }
+  }
+
+  if (isPlainObject(value)) {
+    if (Array.isArray(schema.required)) {
+      for (const reqKey of schema.required) {
+        if (typeof reqKey === 'string' && !(reqKey in value)) {
+          errors.push({ instancePath, message: `must have required property '${reqKey}'` });
+        }
+      }
+    }
+    const props = isPlainObject(schema.properties) ? schema.properties : {};
+    for (const [k, v] of Object.entries(value)) {
+      if (k in props && isPlainObject(props[k])) {
+        evalJsonSchemaCspSafe(v, props[k] as Record<string, unknown>, root, `${instancePath}/${k}`, errors);
+      } else if (schema.additionalProperties === false) {
+        errors.push({ instancePath: `${instancePath}/${k}`, message: `must NOT have additional properties` });
+      }
+    }
+  }
+
+  if (Array.isArray(schema.allOf)) {
+    for (const sub of schema.allOf) {
+      if (isPlainObject(sub)) evalJsonSchemaCspSafe(value, sub, root, instancePath, errors);
+    }
+  }
+  if (Array.isArray(schema.anyOf)) {
+    const anyPassed = schema.anyOf.some((sub) => {
+      if (!isPlainObject(sub)) return false;
+      const subErrs: Array<{ instancePath: string; message: string }> = [];
+      evalJsonSchemaCspSafe(value, sub, root, instancePath, subErrs);
+      return subErrs.length === 0;
+    });
+    if (!anyPassed) errors.push({ instancePath, message: 'must match a schema in anyOf' });
+  }
+  if (Array.isArray(schema.oneOf)) {
+    let passCount = 0;
+    for (const sub of schema.oneOf) {
+      if (!isPlainObject(sub)) continue;
+      const subErrs: Array<{ instancePath: string; message: string }> = [];
+      evalJsonSchemaCspSafe(value, sub, root, instancePath, subErrs);
+      if (subErrs.length === 0) passCount += 1;
+    }
+    if (passCount !== 1) errors.push({ instancePath, message: 'must match exactly one schema in oneOf' });
+  }
+}
+
+function createCspSafeValidator(schema: Record<string, unknown>): CspValidateFn {
+  const fn: CspValidateFn = (data: unknown): boolean => {
+    const errors: Array<{ instancePath: string; message: string }> = [];
+    evalJsonSchemaCspSafe(data, schema, schema, '', errors);
+    fn.errors = errors.length > 0 ? errors : null;
+    return errors.length === 0;
+  };
+  fn.errors = null;
+  return fn;
+}
+
 type CompiledEntry =
-  | { ok: true; fn: ValidateFunction }
+  | { ok: true; fn: ValidateFunction | CspValidateFn }
   | { ok: false; error: string };
 
 const compiledSchemaCache = new WeakMap<object, CompiledEntry>();
@@ -102,6 +249,11 @@ function compileSchema(schema: Record<string, unknown>): CompiledEntry {
     return entry;
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
+    if (err instanceof EvalError || /unsafe-eval|Content Security Policy|Refused to evaluate/i.test(message)) {
+      const entry: CompiledEntry = { ok: true, fn: createCspSafeValidator(schema) };
+      compiledSchemaCache.set(schema, entry);
+      return entry;
+    }
     const entry: CompiledEntry = { ok: false, error: message };
     compiledSchemaCache.set(schema, entry);
     return entry;

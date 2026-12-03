@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Icon Picker — LambdaUI</title>
+    <link rel="stylesheet" href="../shared/gallery.css" />
+  </head>
+  <body>
+    <div class="gallery-shell">
+      <nav id="gallery-nav" class="gallery-nav" aria-label="Gallery navigation"></nav>
+      <div class="gallery-main">
+        <header id="gallery-toolbar" class="gallery-toolbar"></header>
+        <main class="gallery-content">
+          <div class="page-header">
+            <h1>Icon Picker (<code>&lt;lui-icon-picker&gt;</code>)</h1>
+            <p>Browse Lucide by name, category or keyword and select an icon for a workspace action.</p>
+          </div>
+          <section class="demo-section">
+            <h2>Workspace Action Icon</h2>
+            <div class="demo-canvas">
+              <lui-icon-picker id="action-icon" value="folder-open"></lui-icon-picker>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+      import '../shared/gallery.js';
+      import '../../src/components/icon-picker/index.ts';
+      import { registerLucideIcon } from '../../src/foundations/icons/index.ts';
+      import { configureIconPicker } from '../shared/icon-picker-demo.js';
+
+      configureIconPicker(document.getElementById('action-icon'), registerLucideIcon);
+    </script>
+  </body>
+</html>

@@ -26,18 +26,6 @@ body {
   min-height: 100vh;
 }
 
-@media (max-width: 820px) {
-  .gallery-shell {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .gallery-nav {
-    border-inline-end: 0;
-    border-bottom: 1px solid var(--lui-border);
-    position: static;
-    height: auto;
-  }
-}
-
 .gallery-nav {
   view-transition-name: gallery-nav;
   position: sticky;
@@ -124,6 +112,23 @@ body {
   padding: var(--lui-space-3) var(--lui-space-6);
   background: var(--lui-surface);
   border-bottom: 1px solid var(--lui-border);
+}
+
+@media (max-width: 820px) {
+  .gallery-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .gallery-nav {
+    position: static;
+    height: auto;
+    max-block-size: 12rem;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--lui-border);
+  }
+  .gallery-toolbar {
+    position: static;
+  }
 }
 
 .toolbar-control {

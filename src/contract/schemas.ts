@@ -261,3 +261,20 @@ export const STEP_ITEMS_SCHEMA: Record<string, unknown> = {
   description: 'Ordered workflow steps.',
   items: STEP_ITEM_SCHEMA,
 };
+
+export const ICON_CATALOG_SCHEMA: Record<string, unknown> = {
+  type: 'array',
+  title: 'Icon catalog',
+  items: {
+    type: 'object',
+    required: ['id', 'name'],
+    properties: {
+      id: { type: 'string', minLength: 1, description: 'Unique icon registry identifier.' },
+      name: { type: 'string', minLength: 1, 'x-translatable': true },
+      description: { type: 'string', 'x-translatable': true },
+      categories: { type: 'array', items: { type: 'string', minLength: 1 } },
+      keywords: { type: 'array', items: { type: 'string', minLength: 1 } },
+      aliases: { type: 'array', items: { type: 'string', minLength: 1 } },
+    },
+  },
+};

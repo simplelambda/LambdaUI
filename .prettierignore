@@ -10,3 +10,6 @@ package-lock.json
 skills-lock.json
 src/styles/
 src/index.ts
+
+# Compact generated metadata, one record per line
+src/foundations/icons/lucide-catalog.json

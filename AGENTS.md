@@ -17,6 +17,8 @@ This file defines permanent architectural rules and workflows for any AI agent w
 
 ## Conventions
 
+- **Icon-first**: Prefer a default-size ghost IconButton for familiar actions. Keep visible text when an action needs clarification. Consult the public icon catalog and the [LambdaUI design skill](skills/lambdaui-design/SKILL.md) before choosing IDs or composing editor chrome.
+
 - **Tag prefix**: First-party components use `lui-<kebab-name>` registered via `registerElement('lui-<name>', Lui<Name>)`.
 - **Events**: Native DOM events (`click`, `focus`, `blur`) when sufficient; `lui-*` custom events (`lui-input`, `lui-change`, `lui-open`, `lui-close`, `lui-clear`, `lui-remove`) for semantic payloads. Never emit duplicate equivalent events for one interaction.
 - **Forms**: Form controls extend `LuiFormControl` (`static formAssociated = true`, `delegatesFocus: true`). In `formDisabledCallback`, never mutate the host `disabled` attribute.

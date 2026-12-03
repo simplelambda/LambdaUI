@@ -8,10 +8,19 @@ export class LuiGrid extends LuiElement {
     css`
       :host {
         display: grid;
+        text-align: inherit;
         gap: var(--lui-space-4);
         min-width: 0;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_min-w, 15rem)), 1fr));
       }
+      :host([width='fit']) { inline-size: fit-content; max-inline-size: 100%; }
+      :host([align='start']) { align-items: start; }
+      :host([align='center']) { align-items: center; }
+      :host([align='end']) { align-items: end; }
+      :host([align='baseline']) { align-items: baseline; }
+      :host([justify='start']) { justify-items: start; }
+      :host([justify='center']) { justify-items: center; }
+      :host([justify='end']) { justify-items: end; }
       :host([gap='0']) { gap: 0; }
       :host([gap='1']) { gap: var(--lui-space-1); }
       :host([gap='2']) { gap: var(--lui-space-2); }
@@ -26,6 +35,10 @@ export class LuiGrid extends LuiElement {
   @property({ type: String, reflect: true }) columns = 'auto';
   @property({ type: String, reflect: true, attribute: 'min-item-width' }) minItemWidth = '15rem';
   @property({ type: String, reflect: true }) gap = '4';
+
+  @property({ type: String, reflect: true }) align: 'start' | 'center' | 'end' | 'stretch' | 'baseline' = 'stretch';
+  @property({ type: String, reflect: true }) justify: 'start' | 'center' | 'end' | 'stretch' = 'stretch';
+  @property({ type: String, reflect: true }) width: 'auto' | 'fit' = 'auto';
 
   protected override updated(changed: PropertyValues): void {
     if (changed.has('columns') || changed.has('minItemWidth')) {

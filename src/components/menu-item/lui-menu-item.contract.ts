@@ -15,7 +15,7 @@ export const contract = defineContract({
   },
   properties: [
     { name: 'value', concept: 'config', type: 'string', description: 'Action identifier emitted on select.', default: '', reflectsAttribute: true },
-    { name: 'icon', concept: 'content', type: 'string', description: 'Optional leading registered icon.', default: '', reflectsAttribute: true },
+    { name: 'icon', concept: 'content', type: 'string', description: 'Optional leading registered icon.', default: '', reflectsAttribute: true, visuallyEditable: true, editor: { control: 'icon' } },
     { name: 'tone', concept: 'tone', type: 'enum', description: 'Semantic intent.', default: 'neutral', allowedValues: ['neutral', 'danger'], reflectsAttribute: true },
     { name: 'disabled', concept: 'state', type: 'boolean', description: 'Disables activation.', default: false, reflectsAttribute: true },
   ],

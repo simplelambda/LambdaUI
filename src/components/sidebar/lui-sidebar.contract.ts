@@ -14,6 +14,7 @@ export const contract = defineContract({
     stability: 'beta',
   },
   properties: [
+    { name: 'position', concept: 'layout', type: 'enum', description: 'Logical edge occupied by the sidebar. Moves the border and resize handle to face the content.', default: 'start', allowedValues: ['start', 'end'], reflectsAttribute: true, visuallyEditable: true },
     { name: 'value', concept: 'state', type: 'string', description: 'Currently selected item value.', default: '', reflectsAttribute: true, bindable: true },
     { name: 'collapsed', concept: 'state', type: 'boolean', description: 'Compact icon-only mode.', default: false, reflectsAttribute: true, bindable: true, visuallyEditable: true },
     { name: 'collapsible', concept: 'config', type: 'boolean', description: 'Renders a collapse/expand toggle button in the header.', default: false, reflectsAttribute: true, visuallyEditable: true },
@@ -67,7 +68,7 @@ export const contract = defineContract({
       { name: 'resizer', description: 'Drag/keyboard resize separator.' },
     ],
   },
-  composition: { components: ['lui-sidebar-group', 'lui-sidebar-item', 'lui-icon-button'], replaceableRegions: ['header', '', 'footer'] },
+  composition: { components: ['lui-sidebar-group', 'lui-sidebar-item', 'lui-icon-button'], replaceableRegions: ['header', 'header-compact', '', 'footer'] },
   layout: { intrinsicSize: 'fixed', sizingModes: ['fixed'], canGrow: false, canShrink: false, flexGridBehavior: 'Fixed inline-size sidebar with independent vertical scroll.', multiline: false, resizable: true, interactiveResizable: true, editorResizable: true, overflow: 'scroll' },
   editor: {
     category: 'navigation',

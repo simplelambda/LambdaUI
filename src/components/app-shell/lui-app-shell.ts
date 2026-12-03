@@ -35,6 +35,7 @@ export class LuiAppShell extends LuiElement {
         align-items: stretch;
         z-index: 2;
       }
+      .sidebar[hidden] { display: none; }
       .backdrop {
         display: none;
         position: absolute;
@@ -45,7 +46,8 @@ export class LuiAppShell extends LuiElement {
         transition: opacity var(--lui-duration-layout) var(--lui-ease-standard);
       }
       @starting-style {
-        .backdrop { opacity: 0; }
+        .sidebar[hidden] { display: none; }
+      .backdrop { opacity: 0; }
       }
       /* Explicit overlay mode or auto mode on narrow containers (< 48rem / 768px) */
       :host([sidebar-mode='overlay']) .sidebar {
@@ -83,7 +85,7 @@ export class LuiAppShell extends LuiElement {
         :host([sidebar-mode='auto'][sidebar-open]) .backdrop {
           display: block;
         }
-        .aside {
+        :host(:not([aside-mode='inline'])) .aside {
           display: none;
         }
       }
@@ -117,11 +119,12 @@ export class LuiAppShell extends LuiElement {
       }
       .aside {
         flex-shrink: 0;
-        width: var(--lui-app-shell-aside-width, 18rem);
+        inline-size: var(--lui-app-shell-aside-width, 18rem);
+        max-inline-size: 100%;
         background: var(--lui-surface);
         border-inline-start: 1px solid var(--lui-border);
         overflow-y: auto;
-        padding: var(--lui-space-4);
+        padding: var(--lui-app-shell-aside-padding, var(--lui-space-4));
       }
       .footer {
         flex-shrink: 0;
@@ -144,6 +147,10 @@ export class LuiAppShell extends LuiElement {
   @property({ type: String, reflect: true })
   padding: AppShellPadding = 'default';
 
+  @property({ type: String, reflect: true, attribute: 'aside-mode' })
+  asideMode: 'auto' | 'inline' = 'auto';
+
+  @state() private _hasSidebar = false;
   @state() private _hasHeader = false;
   @state() private _hasAside = false;
   @state() private _hasFooter = false;
@@ -153,6 +160,7 @@ export class LuiAppShell extends LuiElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
+    this._hasSidebar = [...this.children].some((child) => child.slot === 'sidebar');
     document.addEventListener('keydown', this.handleKeyDown);
     if (typeof ResizeObserver !== 'undefined') {
       this._ro = new ResizeObserver((entries) => {
@@ -171,7 +179,7 @@ export class LuiAppShell extends LuiElement {
   }
 
   private handleKeyDown = (e: KeyboardEvent): void => {
-    if (e.key === 'Escape' && this.sidebarOpen) {
+    if (e.key === 'Escape' && !e.defaultPrevented && this._hasSidebar && this.isSidebarOverlay && this.sidebarOpen) {
       e.preventDefault();
       this.closeOverlay();
     }
@@ -187,13 +195,18 @@ export class LuiAppShell extends LuiElement {
     this.emit('lui-sidebar-close');
   };
 
+  private get isSidebarOverlay(): boolean {
+    return this.sidebarMode === 'overlay' || (this.sidebarMode === 'auto' && this._isNarrow);
+  }
+
   override render() {
-    const isOverlay = this.sidebarMode === 'overlay' || (this.sidebarMode === 'auto' && this._isNarrow);
-    const sidebarInert = isOverlay && !this.sidebarOpen;
+    const sidebarInert = this.isSidebarOverlay && !this.sidebarOpen;
     return html`
       <div part="base" class="shell">
-        <div class="sidebar" ?inert=${sidebarInert}><slot name="sidebar"></slot></div>
-        ${this.sidebarOpen
+        <div part="sidebar" class="sidebar" ?hidden=${!this._hasSidebar} ?inert=${sidebarInert}>
+          <slot name="sidebar" @slotchange=${(e: Event) => { this._hasSidebar = this.checkSlot(e); }}></slot>
+        </div>
+        ${this._hasSidebar && this.sidebarOpen
           ? html`<div class="backdrop" aria-hidden="true" @click=${this.closeOverlay}></div>`
           : nothing}
         <div class="body-col">

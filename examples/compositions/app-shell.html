@@ -6,12 +6,15 @@
     <title>AppShell &amp; Sidebar Workspace — LambdaUI</title>
     <link rel="stylesheet" href="../shared/gallery.css" />
     <style>
+      #resource-shell { --lui-app-shell-aside-width: 14rem; }
       .app-frame {
+        container-type: inline-size;
         height: 36rem;
         border: 1px solid var(--lui-border);
         border-radius: var(--lui-radius-lg);
         overflow: hidden;
       }
+      @container (max-width: 48rem) { #resource-inspector { display: none; } }
     </style>
   </head>
   <body>
@@ -23,18 +26,18 @@
           <div class="page-header">
             <h1>AppShell &amp; Collapsible Sidebar Workspace</h1>
             <p>
-              Demonstrates a complete multi-view application shell built exclusively with public
-              LambdaUI components (<code>&lt;lui-app-shell&gt;</code>, <code>&lt;lui-sidebar&gt;</code>,
-              <code>&lt;lui-page-header&gt;</code>, <code>&lt;lui-metric-card&gt;</code>,
-              <code>&lt;lui-tabs&gt;</code>, <code>&lt;lui-toolbar&gt;</code>) where shared chrome
-              stays completely stable across view switches.
+              Monitor production resources with resizable navigation and a toggleable environment panel.
             </p>
           </div>
 
           <div class="app-frame">
-            <lui-app-shell>
-              <lui-sidebar id="ws-sidebar" slot="sidebar" collapsible value="overview" label="Workspace navigation">
-                <lui-text slot="header" weight="semibold" size="md">Acme Console</lui-text>
+            <lui-app-shell id="resource-shell">
+              <lui-sidebar id="ws-sidebar" slot="sidebar" collapsible resizable value="overview" label="Workspace navigation">
+                <lui-stack slot="header" direction="row" align="center" gap="2">
+                  <lui-icon name="activity" size="lg"></lui-icon>
+                  <lui-text weight="semibold">Resource Console</lui-text>
+                </lui-stack>
+                <lui-icon slot="header-compact" name="activity" size="lg"></lui-icon>
                 <lui-sidebar-group heading="Workspace">
                   <lui-sidebar-item value="overview" icon="home">Overview</lui-sidebar-item>
                   <lui-sidebar-item value="projects" icon="folder">Projects</lui-sidebar-item>
@@ -44,15 +47,17 @@
                   <lui-sidebar-item value="settings" icon="settings">Settings</lui-sidebar-item>
                 </lui-sidebar-group>
                 <lui-stack slot="footer" direction="row" align="center" gap="2">
-                  <lui-avatar initials="AD" size="sm"></lui-avatar>
-                  <lui-text size="xs" tone="secondary" truncate>Ada Lovelace</lui-text>
+                  <lui-icon-button id="resource-settings" icon="settings" label="Open workspace settings"></lui-icon-button>
+                  <lui-text size="xs" tone="secondary" truncate>Production</lui-text>
                 </lui-stack>
               </lui-sidebar>
 
               <div slot="header" style="padding: var(--lui-space-2) var(--lui-space-4);">
-                <lui-toolbar label="Workspace actions">
-                  <lui-search-input style="width: 15rem" size="sm" placeholder="Filter resources…"></lui-search-input>
-                  <lui-button slot="end" size="sm">New deployment</lui-button>
+                <lui-toolbar label="Workspace actions" variant="plain" padding="none">
+                  <lui-icon-button id="resource-navigation" icon="panel-left" label="Toggle navigation"></lui-icon-button>
+                  <lui-text slot="center" size="sm" weight="semibold">Production</lui-text>
+                  <lui-icon-button id="resource-inspector" slot="end" icon="panel-right" label="Show environment details" toggle pressed></lui-icon-button>
+                  <lui-button slot="end" id="resource-deploy">New deployment</lui-button>
                 </lui-toolbar>
               </div>
 
@@ -61,14 +66,16 @@
                   id="ws-header"
                   slot="header"
                   heading="Overview"
-                  description="Live metrics and recent activity across your environments."
+                  description="Health and recent activity in production."
+                  align="center"
+                  variant="plain"
                 >
                   <lui-breadcrumbs id="ws-crumbs" slot="breadcrumbs"></lui-breadcrumbs>
                 </lui-page-header>
 
                 <div id="view-overview">
                   <lui-stack gap="4">
-                    <lui-grid columns="3" gap="4">
+                    <lui-grid min-item-width="8rem" gap="3">
                       <lui-metric-card label="Active Nodes" value="24" delta="+3" tone="success" caption="Across 3 regions"></lui-metric-card>
                       <lui-metric-card label="Error Rate" value="0.04%" delta="-0.02%" tone="info" caption="Last 24 hours"></lui-metric-card>
                       <lui-metric-card label="Build Time" value="18.4s" delta="+1.2s" tone="warning" caption="Median CI run"></lui-metric-card>
@@ -91,7 +98,17 @@
                 </div>
               </lui-page-layout>
 
-              <span slot="footer">Status: Connected · Region: EU-West</span>
+              <lui-stack slot="aside" id="environment-details" gap="3">
+                <lui-heading level="2" size="md">Environment Details</lui-heading>
+                <lui-divider></lui-divider>
+                <lui-text size="sm">Primary region</lui-text>
+                <lui-text tone="secondary" size="sm">Europe West</lui-text>
+                <lui-text size="sm">Deployment policy</lui-text>
+                <lui-text tone="secondary" size="sm">Review required</lui-text>
+              </lui-stack>
+              <lui-status-bar slot="footer" variant="plain" wrap>
+                <span>Connected</span><span slot="end">Europe West</span>
+              </lui-status-bar>
             </lui-app-shell>
           </div>
         </main>
@@ -126,6 +143,25 @@
 
       renderRoute('overview');
       sidebar.addEventListener('lui-change', (e) => renderRoute(e.detail.value));
+      document.getElementById('resource-settings').addEventListener('click', () => {
+        sidebar.value = 'settings';
+        renderRoute('settings');
+      });
+      const shell = document.getElementById('resource-shell');
+      document.getElementById('resource-navigation').addEventListener('click', () => {
+        const inline = shell.getBoundingClientRect().width > 768;
+        if (inline) sidebar.collapsed = !sidebar.collapsed;
+        else shell.sidebarOpen = !shell.sidebarOpen;
+      });
+      const inspector = document.getElementById('environment-details');
+      document.getElementById('resource-inspector').addEventListener('lui-change', ({ detail }) => {
+        if (detail.pressed) shell.append(inspector);
+        else inspector.remove();
+      });
+      document.getElementById('resource-deploy').addEventListener('click', () => {
+        sidebar.value = 'projects';
+        renderRoute('projects');
+      });
     </script>
   </body>
 </html>

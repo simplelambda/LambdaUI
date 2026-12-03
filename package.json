@@ -85,7 +85,13 @@
     "./*": {
       "types": "./dist/components/*/index.d.ts",
       "default": "./dist/components/*/index.js"
-    }
+    },
+    "./icons/catalog": {
+      "types": "./dist/foundations/icons/catalog.d.ts",
+      "default": "./dist/foundations/icons/catalog.js"
+    },
+    "./icons/catalog.json": "./dist/foundations/icons/lucide-catalog.json",
+    "./skills/lambdaui-design/SKILL.md": "./dist/skills/lambdaui-design/SKILL.md"
   },
   "scripts": {
     "generate": "node tooling/run.mjs tooling/tokens/generate-tokens.ts && node tooling/run.mjs tooling/codegen/generate-index.ts",
@@ -110,7 +116,8 @@
     "test:e2e": "playwright test --project=e2e-chromium --project=e2e-firefox",
     "test:visual": "playwright test --project=visual",
     "test:visual:update": "playwright test --project=visual --update-snapshots",
-    "check": "npm run lint && npm run typecheck && npm run build && npm test"
+    "check": "npm run lint && npm run typecheck && npm run build && npm test",
+    "icons:generate": "node tooling/run.mjs tooling/icons/generate-lucide-catalog.ts"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",
@@ -139,7 +146,7 @@
     "eslint-plugin-lit": "^2.3.1",
     "eslint-plugin-wc": "^3.1.0",
     "globals": "^17.14.0",
-    "lucide": "^1.84.0",
+    "lucide": "1.84.0",
     "playwright": "^1.65.1",
     "prettier": "^3.10.1",
     "react": "^19.3.1",

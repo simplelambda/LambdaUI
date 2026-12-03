@@ -9,11 +9,11 @@ test.describe('Generic Manifest Inspector — Acceptance Suite (v0.5.0)', () => 
     });
 
     await page.goto('/examples/inspector/index.html');
-    await expect(page.locator('#insp-count')).toHaveText('73');
+    await expect(page.locator('#insp-count')).toHaveText('74');
 
     // 12. Inspect external manifest (metadata only — execution blocked until authorized)
     await page.locator('#insp-load-ext').click();
-    await expect(page.locator('#insp-count')).toHaveText('74');
+    await expect(page.locator('#insp-count')).toHaveText('75');
     await expect(page.locator('#insp-auth-banner')).toBeVisible();
     await expect(page.locator('#insp-stage acme-kpi-board')).toHaveCount(0);
 

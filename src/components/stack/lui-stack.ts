@@ -15,6 +15,7 @@ export class LuiStack extends LuiElement {
         min-width: 0;
       }
       :host([direction='row']) { flex-direction: row; }
+      :host([width='fit']) { inline-size: fit-content; max-inline-size: 100%; }
       :host([wrap]) { flex-wrap: wrap; }
       :host([gap='0']) { gap: 0; }
       :host([gap='1']) { gap: var(--lui-space-1); }
@@ -32,6 +33,7 @@ export class LuiStack extends LuiElement {
       :host([justify='end']) { justify-content: flex-end; }
       :host([justify='between']) { justify-content: space-between; }
       :host([justify='around']) { justify-content: space-around; }
+      :host([justify='evenly']) { justify-content: space-evenly; }
     `,
   ];
 
@@ -40,6 +42,8 @@ export class LuiStack extends LuiElement {
   @property({ type: String, reflect: true }) align = 'stretch';
   @property({ type: String, reflect: true }) justify = 'start';
   @property({ type: Boolean, reflect: true }) wrap = false;
+
+  @property({ type: String, reflect: true }) width: 'auto' | 'fit' = 'auto';
 
   override render() {
     return html`<slot></slot>`;

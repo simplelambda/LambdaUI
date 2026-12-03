@@ -13,6 +13,7 @@ export default defineConfig({
         },
       },
       {
+        optimizeDeps: { include: ['lit/directives/repeat.js', 'lit/directives/style-map.js'] },
         test: {
           name: 'browser',
           include: ['src/**/*.browser.test.ts', 'tests/browser/**/*.browser.test.ts'],

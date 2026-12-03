@@ -15,7 +15,7 @@ export const contract = defineContract({
   },
   properties: [
     { name: 'value', concept: 'config', type: 'string', description: 'Stable item identifier.', default: '', reflectsAttribute: true },
-    { name: 'icon', concept: 'content', type: 'string', description: 'Optional registered icon name.', default: '', reflectsAttribute: true },
+    { name: 'icon', concept: 'content', type: 'string', description: 'Optional registered icon name.', default: '', reflectsAttribute: true, visuallyEditable: true, editor: { control: 'icon' } },
     { name: 'selected', concept: 'state', type: 'boolean', description: 'Marks item as active (aria-current="page").', default: false, reflectsAttribute: true, bindable: true },
     { name: 'disabled', concept: 'state', type: 'boolean', description: 'Disables activation.', default: false, reflectsAttribute: true },
     { name: 'collapsed', concept: 'state', type: 'boolean', description: 'Compact icon-only mode (synced by parent <lui-sidebar>).', default: false, reflectsAttribute: true },

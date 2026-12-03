@@ -14,7 +14,7 @@ export const contract = defineContract({
     stability: 'beta',
   },
   properties: [
-    { name: 'icon', concept: 'content', type: 'string', description: 'Optional registered icon name.', default: 'folder', reflectsAttribute: true },
+    { name: 'icon', concept: 'content', type: 'string', description: 'Optional registered icon name.', default: 'folder', reflectsAttribute: true, visuallyEditable: true, editor: { control: 'icon' } },
     { name: 'heading', concept: 'content', type: 'string', description: 'Primary empty-state title.', default: '', reflectsAttribute: true, translatable: true },
     { name: 'description', concept: 'content', type: 'string', description: 'Supporting guidance text.', default: '', reflectsAttribute: true, translatable: true },
   ],

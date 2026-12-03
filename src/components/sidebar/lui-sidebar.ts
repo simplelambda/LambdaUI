@@ -22,6 +22,10 @@ export class LuiSidebar extends LuiElement {
         border-inline-end: 1px solid var(--lui-border);
         transition: width var(--lui-duration-layout) var(--lui-ease-standard);
       }
+      :host([position='end']) {
+        border-inline-start: 1px solid var(--lui-border);
+        border-inline-end: 0;
+      }
       :host([data-resizing]) {
         transition: none;
         user-select: none;
@@ -126,6 +130,7 @@ export class LuiSidebar extends LuiElement {
         cursor: col-resize;
         touch-action: none;
       }
+      :host([position='end']) .resizer { inset-inline: -3px auto; }
       .resizer::after {
         content: '';
         position: absolute;
@@ -137,6 +142,10 @@ export class LuiSidebar extends LuiElement {
         transition: background-color var(--lui-duration-feedback) var(--lui-ease-standard);
       }
       .resizer:hover::after,
+      :host([position='end']) {
+        border-inline-start: 1px solid var(--lui-border);
+        border-inline-end: 0;
+      }
       :host([data-resizing]) .resizer::after {
         background: var(--lui-accent);
       }
@@ -146,6 +155,7 @@ export class LuiSidebar extends LuiElement {
     `,
   ];
 
+  @property({ type: String, reflect: true }) position: 'start' | 'end' = 'start';
   @property({ type: String, reflect: true }) value = '';
   @property({ type: Boolean, reflect: true }) collapsed = false;
   @property({ type: Boolean, reflect: true }) collapsible = false;
@@ -263,7 +273,7 @@ export class LuiSidebar extends LuiElement {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     const enabled = this.getOwnItems().filter((el) => !el.disabled);
     if (enabled.length < 2) return;
-    const idx = enabled.findIndex((el) => el === document.activeElement);
+    const idx = enabled.findIndex((el) => e.composedPath().includes(el));
     if (idx < 0) return;
     e.preventDefault();
     const next = enabled[(idx + (e.key === 'ArrowDown' ? 1 : -1) + enabled.length) % enabled.length];
@@ -285,8 +295,8 @@ export class LuiSidebar extends LuiElement {
 
   private handleResizeMove = (e: PointerEvent): void => {
     if (!this._dragging) return;
-    const isRtl = getComputedStyle(this).direction === 'rtl';
-    const delta = (e.clientX - this._dragStartX) * (isRtl ? -1 : 1);
+    const growsToLeft = this.isRtl !== (this.position === 'end');
+    const delta = (e.clientX - this._dragStartX) * (growsToLeft ? -1 : 1);
     const next = this.clampWidth(this._dragStartWidth + delta);
     if (next !== this.expandedWidth) {
       this.expandedWidth = next;
@@ -311,11 +321,11 @@ export class LuiSidebar extends LuiElement {
 
   private handleResizerKeyDown = (e: KeyboardEvent): void => {
     if (!this.resizable || this.collapsed) return;
-    const isRtl = getComputedStyle(this).direction === 'rtl';
+    const growsToLeft = this.isRtl !== (this.position === 'end');
     const step = e.shiftKey ? 32 : 12;
     let next = this.expandedWidth;
-    if (e.key === 'ArrowRight') next += isRtl ? -step : step;
-    else if (e.key === 'ArrowLeft') next += isRtl ? step : -step;
+    if (e.key === 'ArrowRight') next += growsToLeft ? -step : step;
+    else if (e.key === 'ArrowLeft') next += growsToLeft ? step : -step;
     else if (e.key === 'Home') next = this.minWidth;
     else if (e.key === 'End') next = this.maxWidth;
     else return;

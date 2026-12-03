@@ -12,9 +12,8 @@ LambdaUI incorporates or depends on the following open-source software and asset
    - Copyright (c) 2021 Floating UI contributors
    - Source: https://github.com/floating-ui/floating-ui
 
-3. **Lucide Icons** (subset of essential UI icon paths in `src/foundations/icons/builtins.ts`)
-   - License: ISC License
-   - Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+3. **Lucide Icons** (essential icons, versioned authoring metadata and optional gallery previews)
+   - License: ISC for Lucide and MIT for Feather-derived icons. Full notices are included in [LUCIDE-LICENSE.txt](src/foundations/icons/LUCIDE-LICENSE.txt) and shipped in `dist/foundations/icons/`.
    - Source: https://github.com/lucide-icons/lucide
 
 4. **Atkinson Hyperlegible Next & Atkinson Hyperlegible Mono** (optional self-hosted `.woff2` files distributed with `@simplelambda/lambdaui/fonts.css`)

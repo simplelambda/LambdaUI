@@ -23,6 +23,7 @@ export const contract = defineContract({
       reflectsAttribute: true,
       bindable: true,
       visuallyEditable: true,
+      editor: { control: 'icon' },
     },
     {
       name: 'size',
